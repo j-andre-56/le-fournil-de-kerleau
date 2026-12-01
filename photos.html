@@ -4,26 +4,101 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KERLEAU - Photos</title>
+<meta name="description" content="Kerleau à Crac'h (56950) - Album photos du fournil : levain Arrakis, pâte, cuisson bois et pain fini.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root { --fond: #F2E8CF; --encre: #000; }
+  /* ========== BASE ========== */
+  :root {
+    --fond: #F2E8CF;
+    --encre: #000;
+  }
 
-  body { margin: 0; background: var(--fond); color: var(--encre); font: 13px/1.6 'Source Code Pro', monospace; }
+    * { box-sizing: border-box; }
 
-  /* Photos */
-  main { padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  html { overflow-x: hidden; }
+
+  body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--encre);
+    font: 13px/1.6 'Source Code Pro', monospace;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  a:hover { font-weight: 700; }
+
+  /* ========== GRILLE PHOTOS ========== */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 20px 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
   figure { margin: 0; }
-  figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  figcaption { padding: 10px 12px; background: var(--encre); color: var(--fond); font-size: 11px; line-height: 1.6; }
 
-  footer { padding: 0 20px 80px; font-size: 11px; opacity: .7; }
+  figure img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--encre);
+  }
 
-  /* Bouton retour comme le bloc data */
-  .retour { position: fixed; right: 20px; bottom: 20px; padding: 12px; background: var(--encre); color: var(--fond); font-size: 11px; text-align: right; text-decoration: none; }
+  figcaption {
+    padding: 10px 12px;
+    background: var(--encre);
+    color: var(--fond);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    font-size: 11px;
+    opacity: .7;
+  }
+
+  footer p { margin: 0; }
+
+  /* ========== BOUTON RETOUR = BLOC DATA ========== */
+  .retour {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 30;
+    padding: 12px;
+    background: var(--encre);
+    color: var(--fond);
+    font-size: 11px;
+    text-align: right;
+    text-decoration: none;
+  }
+
   .retour:hover { font-weight: 700; }
 
-  @media (max-width: 550px) {
-    main { grid-template-columns: 1fr; }
+  /* ========== MOBILE ========== */
+  /* On garde le même visuel que PC.
+     Seule la grille passe en 1 colonne pour que les photos restent lisibles. */
+  @media (max-width: 600px) {
+    main {
+      grid-template-columns: 1fr;
+      padding: 20px 20px 100px;
+      gap: 20px;
+    }
+
+    .retour {
+      position: fixed;
+      right: 10px;
+      bottom: 10px;
+      z-index: 30;
+    }
   }
 </style>
 </head>
@@ -31,19 +106,22 @@
 
 <main>
   <figure>
-    <img src="assets/IMG_20261129_200242_MFNR.jpg" alt="Levain Arrakis">
+    <img src="assets/IMG_20261129_200242_MFNR.jpg" alt="Levain Arrakis" loading="lazy">
     <figcaption>Le levain tout point prêt à être utilisé. On dit que c'est le trésor du boulanger. Je lui ai donné le nom d'Arrakis, comme la planète de Dune du roman de Frank Herbert. Le plus précieux ne se voit pas au premier regard. Désert en apparence, il cache des levures sauvages qui ont le pouvoir de faire lever le pain.</figcaption>
   </figure>
+
   <figure>
-    <img src="assets/photo-2.jpg" alt="Pâte au levain">
+    <img src="assets/photo-2.jpg" alt="Pâte au levain" loading="lazy">
     <figcaption>La pâte au levain Arrakis</figcaption>
   </figure>
+
   <figure>
-    <img src="assets/photo-3.jpg" alt="Cuisson">
+    <img src="assets/photo-3.jpg" alt="Cuisson" loading="lazy">
     <figcaption>La cuisson</figcaption>
   </figure>
+
   <figure>
-    <img src="assets/photo-4.jpg" alt="Pain fini">
+    <img src="assets/photo-4.jpg" alt="Pain fini" loading="lazy">
     <figcaption>Le pain fini</figcaption>
   </figure>
 </main>
