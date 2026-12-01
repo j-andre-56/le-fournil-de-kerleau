@@ -7,62 +7,142 @@
 <meta name="description" content="Kerleau à Crac'h (56950) - Pain et pâtisserie boulangère, cuisson bois et four solaire en projet.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root { --fond: #F2E8CF; --encre: #000; }
+  /* ========== BASE ========== */
+  :root {
+    --fond: #F2E8CF;
+    --encre: #000;
+  }
 
-  body { margin: 0; background: var(--fond); color: var(--encre); font: 13px/1.6 'Source Code Pro', monospace; }
+    * { box-sizing: border-box; }
+
+  html { overflow-x: hidden; }
+
+  body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--encre);
+    font: 13px/1.6 'Source Code Pro', monospace;
+    overflow-x: hidden;
+  }
+
   a { color: inherit; text-decoration: none; }
   a:hover { font-weight: 700; }
 
-  /* Header */
-  header { position: fixed; inset: 20px 0 auto; display: flex; justify-content: center; }
-  header img { width: 120px; height: 120px; animation: rotation 20s linear infinite; }
-  header img:hover { animation-duration: 4s; }
-  @keyframes rotation { to { transform: rotate(360deg); } }
+  /* ========== HEADER / LOGO ========== */
+  header {
+    position: fixed;
+    inset: 20px 0 auto 0;
+    display: flex;
+    justify-content: center;
+    z-index: 20;
+    pointer-events: none;
+  }
 
-  /* Contenu */
-  main { max-width: 550px; padding: 170px 30px 220px; }
+  header img {
+    width: 120px;
+    height: 120px;
+    display: block;
+    animation: rotation 20s linear infinite;
+  }
+
+  header img:hover { animation-duration: 4s; }
+
+  @keyframes rotation {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ========== CONTENU ========== */
+  main {
+    max-width: 550px;
+    padding: 170px 30px 220px;
+  }
+
   main p, main a { margin-top: 24px; }
   main p { max-width: 400px; margin-bottom: 0; }
   main > a { display: inline-block; }
+
   h1, h2, h3 { font-size: 13px; }
   h1 { margin: 0 0 12px; }
-  h2 { margin: 50px 0 12px; padding-top: 12px; border-top: 1px solid var(--encre); }
+
+  h2 {
+    margin: 50px 0 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--encre);
+  }
+
   h3 { margin: 24px 0 8px; }
   h3:first-of-type { margin-top: 0; }
 
-  .horaires p { padding-bottom: 8px; border-bottom: 1px dashed var(--encre); }
+  .horaires p {
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--encre);
+  }
 
-  .btn-whatsapp { display: inline-block; margin-top: 14px; padding: 12px 16px; border: 1px solid var(--encre); font-size: 12px; font-weight: 700; }
+  .btn-whatsapp {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 12px 16px;
+    border: 1px solid var(--encre);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
   .btn-whatsapp:hover { background: var(--encre); color: var(--fond); }
+
   address { font-style: normal; }
 
-  /* Boîte météo */
-  aside { position: fixed; right: 20px; bottom: 20px; width: 200px; padding: 12px; background: var(--encre); color: var(--fond); font-size: 11px; text-align: right; }
+  /* ========== BOITE DATA / METEO ========== */
+  aside {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 30;
+    width: 200px;
+    padding: 12px;
+    background: var(--encre);
+    color: var(--fond);
+    font-size: 11px;
+    text-align: right;
+  }
+
   aside p { max-width: none; margin: 0; }
   aside p + p { margin-top: 8px; }
-  aside .titre { padding-bottom: 6px; border-bottom: 1px solid var(--fond); }
-  aside .source { padding-top: 6px; border-top: 1px solid var(--fond); font-size: 9px; opacity: .7; }
+
+  aside .titre {
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--fond);
+  }
+
+  aside .source {
+    padding-top: 6px;
+    border-top: 1px solid var(--fond);
+    font-size: 9px;
+    opacity: .7;
+  }
 
   #f-icon { display: inline-block; vertical-align: middle; margin-left: 6px; }
   #f-icon svg { width: 26px; height: 26px; display: none; }
   #f-icon svg.active { display: block; }
   #f-icon .tourne { transform-origin: center; }
 
-  /* VERSION MOBILE = COMME PC */
+  /* ========== MOBILE = PC ========== */
+  /* On garde exactement le même visuel que PC.
+     On ne change que les marges pour ne pas casser sur petit écran. */
   @media (max-width: 600px) {
-    header img { width: 80px; height: 80px; }
-    main { padding: 120px 20px 220px; }
+    header img { width: 120px; height: 120px; }
+
+    main { padding: 170px 20px 220px; }
+
     aside {
       position: fixed;
       right: 10px;
       bottom: 10px;
-      left: auto;
-      top: auto;
       width: 180px;
       margin: 0;
       text-align: right;
       z-index: 30;
     }
+
     #f-icon svg { width: 22px; height: 22px; }
   }
 </style>
@@ -70,7 +150,7 @@
 <body>
 
 <header>
-  <img src="assets/le-fournil-de-kerleau-logo.svg" alt="Kerleau">
+  <img src="assets/le-fournil-de-kerleau-logo.svg" alt="Kerleau" width="120" height="120">
 </header>
 
 <main>
@@ -102,20 +182,20 @@
     <h2>EN SAVOIR +</h2>
     <address>Julien ANDRÉ<br>SAS Goûts et Couleurs<br>2, Kerleau<br>56950 Crac'h</address>
   </section>
-<section>
-  <p>Ce site a été créé en conscience avec l'aide de Meta AI.</p>
-</section>
 
+  <section>
+    <p>Ce site a été créé en conscience avec l'aide de Meta AI.</p>
+  </section>
 </main>
 
-<aside>
+<aside aria-label="Données cuisson solaire">
   <p class="titre">CUISSON SOLAIRE - EN PROJET</p>
   <p id="f-time">HEURE --:--:--</p>
   <p>COUVERTURE NUAGEUSE <span id="f-icon">
-    <svg id="icon-1" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5"><g class="tourne"><circle cx="12" cy="12" r="4" fill="#F2E8CF" stroke="none"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></g></svg>
-    <svg id="icon-2" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5"><circle cx="9" cy="9" r="3.2" fill="#F2E8CF" stroke="none"/><path d="M9 3v1.5M3.5 9H5M13 9h1.5M5 5l1 1"/><path d="M10 19a2.5 2.5 0 0 1-.4-4.97A3.2 3.2 0 0 1 15.8 13.6 2.2 2.2 0 0 1 15.5 19Z" fill="#F2E8CF" stroke="none"/></svg>
-    <svg id="icon-3" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5"><circle cx="7.5" cy="7.5" r="2.8" fill="#F2E8CF" stroke="none"/><path d="M7.5 2.5v1.5M2.5 7.5H4M11.5 7.5h1.5M4 4l1 1"/><path d="M7 18.5a3.5 3.5 0 0 1-.6-6.95A4.2 4.2 0 0 1 14.6 11 3 3 0 0 1 15 18.5Z" fill="#F2E8CF" stroke="none"/></svg>
-    <svg id="icon-4" viewBox="0 0 24 24" fill="#F2E8CF"><path d="M7 18a4 4 0 0 1-.6-7.95A5 5 0 0 1 16.2 9.3 3.5 3.5 0 0 1 17 18Z"/></svg>
+    <svg id="icon-1" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5" aria-hidden="true"><g class="tourne"><circle cx="12" cy="12" r="4" fill="#F2E8CF" stroke="none"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></g></svg>
+    <svg id="icon-2" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="3.2" fill="#F2E8CF" stroke="none"/><path d="M9 3v1.5M3.5 9H5M13 9h1.5M5 5l1 1"/><path d="M10 19a2.5 2.5 0 0 1-.4-4.97A3.2 3.2 0 0 1 15.8 13.6 2.2 2.2 0 0 1 15.5 19Z" fill="#F2E8CF" stroke="none"/></svg>
+    <svg id="icon-3" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5" aria-hidden="true"><circle cx="7.5" cy="7.5" r="2.8" fill="#F2E8CF" stroke="none"/><path d="M7.5 2.5v1.5M2.5 7.5H4M11.5 7.5h1.5M4 4l1 1"/><path d="M7 18.5a3.5 3.5 0 0 1-.6-6.95A4.2 4.2 0 0 1 14.6 11 3 3 0 0 1 15 18.5Z" fill="#F2E8CF" stroke="none"/></svg>
+    <svg id="icon-4" viewBox="0 0 24 24" fill="#F2E8CF" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.95A5 5 0 0 1 16.2 9.3 3.5 3.5 0 0 1 17 18Z"/></svg>
   </span></p>
   <p id="f-proba">PROBA. CUISSON --%</p>
   <p class="source">SOURCE : OPEN-METEO</p>
@@ -124,14 +204,25 @@
 <script>
   const $ = id => document.getElementById(id);
   const icones = ['icon-1', 'icon-2', 'icon-3', 'icon-4'];
-  const majHeure = () => $('f-time').textContent = 'HEURE ' + new Date().toLocaleTimeString('fr-FR');
-  majHeure(); setInterval(majHeure, 1000);
+
+  const majHeure = () => {
+    const el = $('f-time');
+    if (el) el.textContent = 'HEURE ' + new Date().toLocaleTimeString('fr-FR');
+  };
+  majHeure();
+  setInterval(majHeure, 1000);
+
   function majIcone(couverture) {
     const index = couverture <= 25 ? 0 : couverture <= 50 ? 1 : couverture <= 75 ? 2 : 3;
     const proba = [90, 60, 20, 0][index];
-    icones.forEach((id, i) => $(id).classList.toggle('active', i === index));
-    $('f-proba').textContent = 'PROBA. CUISSON ' + proba + '%';
+    icones.forEach((id, i) => {
+      const svg = $(id);
+      if (svg) svg.classList.toggle('active', i === index);
+    });
+    const elProba = $('f-proba');
+    if (elProba) elProba.textContent = 'PROBA. CUISSON ' + proba + '%';
   }
+
   async function majMeteo() {
     try {
       const reponse = await fetch('https://api.open-meteo.com/v1/forecast?latitude=47.651201&longitude=-3.029765&current=cloud_cover&timezone=Europe%2FParis');
@@ -139,7 +230,8 @@
       majIcone(data.current.cloud_cover);
     } catch { majIcone(50); }
   }
-  majMeteo(); setInterval(majMeteo, 600000);
+  majMeteo();
+  setInterval(majMeteo, 600000);
 </script>
 
 </body>
