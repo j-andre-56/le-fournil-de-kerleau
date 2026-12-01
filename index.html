@@ -15,7 +15,8 @@
 
   /* Header */
   header { position: fixed; inset: 20px 0 auto; display: flex; justify-content: center; }
-  header img { width: 120px; height: 120px; animation: rotation 4s linear infinite; }
+  header img { width: 120px; height: 120px; animation: rotation 60s linear infinite; }
+  header img:hover { animation-duration: 5s; }
   @keyframes rotation { to { transform: rotate(360deg); } }
 
   /* Contenu */
@@ -45,7 +46,7 @@
   #f-icon { display: inline-block; vertical-align: middle; margin-left: 6px; }
   #f-icon svg { width: 26px; height: 26px; display: none; }
   #f-icon svg.active { display: block; }
-  #f-icon .tourne { animation: rotation 4s linear infinite; transform-origin: center; }
+  #f-icon .tourne { transform-origin: center; }
 </style>
 </head>
 <body>
