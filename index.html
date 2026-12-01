@@ -15,8 +15,9 @@
 
   /* Header */
   header { position: fixed; inset: 20px 0 auto; display: flex; justify-content: center; }
- header img { width: 120px; height: 120px; animation: rotation 20s linear infinite; }
-header img:hover { animation-duration: 4s; }
+  header img { width: 120px; height: 120px; animation: rotation 20s linear infinite; }
+  header img:hover { animation-duration: 4s; }
+  @keyframes rotation { to { transform: rotate(360deg); } }
 
   /* Contenu */
   main { max-width: 550px; padding: 170px 30px 220px; }
@@ -105,19 +106,14 @@ header img:hover { animation-duration: 4s; }
 <script>
   const $ = id => document.getElementById(id);
   const icones = ['icon-1', 'icon-2', 'icon-3', 'icon-4'];
-
-  // Horloge
   const majHeure = () => $('f-time').textContent = 'HEURE ' + new Date().toLocaleTimeString('fr-FR');
   majHeure(); setInterval(majHeure, 1000);
-
-  // Météo : couverture nuageuse -> icône + proba
   function majIcone(couverture) {
     const index = couverture <= 25 ? 0 : couverture <= 50 ? 1 : couverture <= 75 ? 2 : 3;
     const proba = [90, 60, 20, 0][index];
     icones.forEach((id, i) => $(id).classList.toggle('active', i === index));
     $('f-proba').textContent = 'PROBA. CUISSON ' + proba + '%';
   }
-
   async function majMeteo() {
     try {
       const reponse = await fetch('https://api.open-meteo.com/v1/forecast?latitude=47.651201&longitude=-3.029765&current=cloud_cover&timezone=Europe%2FParis');
