@@ -1,141 +1,285 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KERLEAU - Cuisson Bois Soleil</title>
-<meta name="description" content="Kerleau à Crac'h (56950) - Pain et pâtisserie boulangère, cuisson bois et four solaire en projet.">
-<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  :root { --fond: #F2E8CF; --encre: #000; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  body { margin: 0; background: var(--fond); color: var(--encre); font: 13px/1.6 'Source Code Pro', monospace; }
-  a { color: inherit; text-decoration: none; }
-  a:hover { font-weight: 700; }
+  <title>Le Fournil de Kerléau - Cuisson Bois Soleil Crac'h</title>
+  <meta name="description" content="Le Fournil de Kerleau à Crac'h (56950) - Pain au levain, farine locale T80 sur meule de pierre, cuisson bois et four solaire. Retrait le vendredi au fournil.">
+  <link rel="canonical" href="https://lefournildekerleau.fr/">
 
-  /* Header */
-  header { position: fixed; inset: 20px 0 auto; display: flex; justify-content: center; }
-  header img { width: 120px; height: 120px; animation: rotation 20s linear infinite; }
-  header img:hover { animation-duration: 4s; }
-  @keyframes rotation { to { transform: rotate(360deg); } }
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 
-  /* Contenu */
-  main { max-width: 550px; padding: 170px 30px 220px; }
-  main p, main a { margin-top: 24px; }
-  main p { max-width: 400px; margin-bottom: 0; }
-  main > a { display: inline-block; }
-  h1, h2, h3 { font-size: 13px; }
-  h1 { margin: 0 0 12px; }
-  h2 { margin: 50px 0 12px; padding-top: 12px; border-top: 1px solid var(--encre); }
-  h3 { margin: 24px 0 8px; }
-  h3:first-of-type { margin-top: 0; }
-
-  .horaires p { padding-bottom: 8px; border-bottom: 1px dashed var(--encre); }
-
-  .btn-whatsapp { display: inline-block; margin-top: 14px; padding: 12px 16px; border: 1px solid var(--encre); font-size: 12px; font-weight: 700; }
-  .btn-whatsapp:hover { background: var(--encre); color: var(--fond); }
-  address { font-style: normal; }
-
-  /* Boîte météo */
-  aside { position: fixed; right: 20px; bottom: 20px; width: 200px; padding: 12px; background: var(--encre); color: var(--fond); font-size: 11px; text-align: right; }
-  aside p { max-width: none; margin: 0; }
-  aside p + p { margin-top: 8px; }
-  aside .titre { padding-bottom: 6px; border-bottom: 1px solid var(--fond); }
-  aside .source { padding-top: 6px; border-top: 1px solid var(--fond); font-size: 9px; opacity: .7; }
-
-  #f-icon { display: inline-block; vertical-align: middle; margin-left: 6px; }
-  #f-icon svg { width: 26px; height: 26px; display: none; }
-  #f-icon svg.active { display: block; }
-  #f-icon .tourne { transform-origin: center; }
-
-  /* VERSION MOBILE */
-  @media (max-width: 600px) {
-    header img { width: 80px; height: 80px; }
-    main { padding: 120px 20px 30px; }
-    aside {
-      position: static;
-      width: auto;
-      margin: 30px 20px 20px;
-      text-align: left;
+  <style>
+    :root {
+      --bg: #F2E8CF;
+      --ink: #000;
+      --font: 'Source Code Pro', monospace;
+      --text: 13px;
+      --text-mini: 11px;
+      --gap: 30px;
     }
-    #f-icon svg { width: 22px; height: 22px; }
-  }
-</style>
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 550px;
+      padding: 170px 30px 220px;
+    }
+
+    p { max-width: 400px; margin: 0; }
+
+    h1, h2 {
+      font-size: var(--text);
+      font-weight: 700;
+    }
+
+    h1 { margin: 0 0 12px; }
+
+    h2 {
+      margin: 50px 0 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--ink);
+    }
+
+    address { font-style: normal; }
+
+    a {
+      color: inherit;
+      font-weight: 400;
+      text-decoration: none;
+    }
+
+    a:hover {
+      font-weight: 700;
+    }
+
+    /* Logo fixe */
+    .header-fixed {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 20;
+    }
+
+    .logo-wrapper {
+      display: flex;
+      justify-content: center;
+      padding: 20px 30px;
+    }
+
+    .logo-top {
+      width: 120px;
+      height: 120px;
+      animation: sunRotate 4s linear infinite;
+    }
+
+    @keyframes sunRotate {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Pains */
+    .pains {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+      max-width: 400px;
+    }
+
+    .pain-title { font-weight: 600; }
+    .pain-desc { margin-top: 8px; }
+
+    /* Horaires */
+    .horaire {
+      display: flex;
+      justify-content: space-between;
+      max-width: 400px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--ink);
+    }
+
+    /* Flottant */
+    .floating-stack {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 200px;
+    }
+
+    .floating-data {
+      padding: 12px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: var(--text-mini);
+      text-align: right;
+    }
+
+    .floating-data .title {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--bg);
+    }
+
+    .fd-line {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* WhatsApp */
+    .btn-wa-float {
+      display: block;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 12px 0;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    .wa-track {
+      display: flex;
+      width: max-content;
+      animation: waScroll 8s linear infinite;
+    }
+
+    @keyframes waScroll {
+      to { transform: translateX(-50%); }
+    }
+
+    /* MOBILE = COMME PC, par dessus le texte en bas à droite */
+    @media (max-width: 600px) {
+      .floating-stack {
+        position: fixed;
+        right: 10px;
+        bottom: 10px;
+        left: auto;
+        top: auto;
+        width: 180px;
+        z-index: 30;
+      }
+
+      .floating-data {
+        font-size: 10px;
+        padding: 10px;
+      }
+
+      .container {
+        padding-bottom: 220px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <img src="assets/le-fournil-de-kerleau-logo.svg" alt="Kerleau">
-</header>
+  <header class="header-fixed">
+    <div class="logo-wrapper">
+      <img class="logo-top" src="assets/le-fournil-de-kerleau-logo.svg" alt="Le Fournil de Kerleau">
+    </div>
+  </header>
 
-<main>
-  <h1>BIENVENUE, AU FOURNIL DE KERLEAU</h1>
-  <p>Fabrications boulangères sur commande cuites au bois dans un four à chaleur indirecte. Un four solaire est en projet pour le printemps 2027.</p>
-  <a href="photos.html">Album photos &gt;&gt;&gt;</a>
+  <main class="container">
 
-  <section>
-    <h2>FABRICATION BOULANGÈRE</h2>
-    <h3>01 / PAIN D'ÉPICES</h3>
-    <p>Farine de tradition française "Label Rouge", miel toutes fleurs, mélange d'épices maison<br>Prix à venir</p>
-    <h3>02 / GALETTE DES ROIS "FRANGIPANE"</h3>
-    <p>Farine de tradition française "Label Rouge", beurre Montaigu "AOP"<br>Cuisson bois<br>18€ / 6 pers.<br>22€ / 8 pers.</p>
-  </section>
+    <h1>KERLEAU / Pain et Pâtisserie Boulangère</h1>
+    <p>
+      Kerleau est un petit labo de production, une sorte de néo-fournil. On y fabrique du pain et des pâtisseries boulangères, cuits au bois ou à l'énergie du soleil, à un prix accessible, pour les gens qui vivent autour.<br><br>
+      Le prix des matières premières bouge de plus en plus et les récoltes sont de moins en moins régulières. On cherche à s'adapter au mieux. Pour ça, on préfère faire comme le pain, prendre notre temps pour pousser...
+    </p>
+    <br>
+    <a href="photos.html">Album photos >>></a>
 
-  <section class="horaires">
-    <h2>HORAIRES ET RETRAIT</h2>
-    <p>Le Mardi — Au fournil de 17h à 19h<br>Commande avant lundi (16h)</p>
-    <p>Le Vendredi — Au fournil de 17h à 19h<br>Commande avant jeudi (16h)</p>
-  </section>
+    <section>
+      <h2>Production</h2>
+      <div class="pains">
+        <div>
+          <div class="pain-title">01 / Quotidien</div>
+          <div class="pain-desc">
+            T80 sur meule de pierre, Levain, Sel de Guérande, 75% hydra.<br>
+            Cuisson bois<br>
+            2,50 € / Kg
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <section>
-    <h2>COMMANDE</h2>
-    <p>Pré-commande par WhatsApp uniquement.</p>
-    <a class="btn-whatsapp" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20pour%20vendredi%20!">PRÉ-COMMANDE WHATSAPP &gt;&gt;&gt;</a>
-  </section>
+    <section>
+      <h2>Horaires et point de retrait</h2>
+      <div class="horaire">
+        <span>Le Mardi</span>
+        <span>Au fournil 17h - 19h</span>
+      </div>
+    </section>
 
-  <section>
-    <h2>EN SAVOIR +</h2>
-    <address>Julien ANDRÉ<br>SAS Goûts et Couleurs<br>2, Kerleau<br>56950 Crac'h</address>
-  </section>
-<section>
-  <p>Ce site a été créé en conscience avec l'aide de Meta AI.</p>
-</section>
+    <section>
+      <h2>Commande</h2>
+      <p>Pré-commande par WhatsApp pour le vendredi.</p>
+    </section>
 
-</main>
+    <section>
+      <h2>Informations complémentaires</h2>
+      <address>
+        Julien ANDRÉ<br>
+        SAS Goûts et Couleurs<br>
+        2, Kerleau<br>
+        56950 Crac'h
+      </address>
+    </section>
 
-<aside>
-  <p class="titre">CUISSON SOLAIRE - EN PROJET</p>
-  <p id="f-time">HEURE --:--:--</p>
-  <p>COUVERTURE NUAGEUSE <span id="f-icon">
-    <svg id="icon-1" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5"><g class="tourne"><circle cx="12" cy="12" r="4" fill="#F2E8CF" stroke="none"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></g></svg>
-    <svg id="icon-2" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5"><circle cx="9" cy="9" r="3.2" fill="#F2E8CF" stroke="none"/><path d="M9 3v1.5M3.5 9H5M13 9h1.5M5 5l1 1"/><path d="M10 19a2.5 2.5 0 0 1-.4-4.97A3.2 3.2 0 0 1 15.8 13.6 2.2 2.2 0 0 1 15.5 19Z" fill="#F2E8CF" stroke="none"/></svg>
-    <svg id="icon-3" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5"><circle cx="7.5" cy="7.5" r="2.8" fill="#F2E8CF" stroke="none"/><path d="M7.5 2.5v1.5M2.5 7.5H4M11.5 7.5h1.5M4 4l1 1"/><path d="M7 18.5a3.5 3.5 0 0 1-.6-6.95A4.2 4.2 0 0 1 14.6 11 3 3 0 0 1 15 18.5Z" fill="#F2E8CF" stroke="none"/></svg>
-    <svg id="icon-4" viewBox="0 0 24 24" fill="#F2E8CF"><path d="M7 18a4 4 0 0 1-.6-7.95A5 5 0 0 1 16.2 9.3 3.5 3.5 0 0 1 17 18Z"/></svg>
-  </span></p>
-  <p id="f-proba">PROBA. CUISSON --%</p>
-  <p class="source">SOURCE : OPEN-METEO</p>
-</aside>
+  </main>
 
-<script>
-  const $ = id => document.getElementById(id);
-  const icones = ['icon-1', 'icon-2', 'icon-3', 'icon-4'];
-  const majHeure = () => $('f-time').textContent = 'HEURE ' + new Date().toLocaleTimeString('fr-FR');
-  majHeure(); setInterval(majHeure, 1000);
-  function majIcone(couverture) {
-    const index = couverture <= 25 ? 0 : couverture <= 50 ? 1 : couverture <= 75 ? 2 : 3;
-    const proba = [90, 60, 20, 0][index];
-    icones.forEach((id, i) => $(id).classList.toggle('active', i === index));
-    $('f-proba').textContent = 'PROBA. CUISSON ' + proba + '%';
-  }
-  async function majMeteo() {
-    try {
-      const reponse = await fetch('https://api.open-meteo.com/v1/forecast?latitude=47.651201&longitude=-3.029765&current=cloud_cover&timezone=Europe%2FParis');
-      const data = await reponse.json();
-      majIcone(data.current.cloud_cover);
-    } catch { majIcone(50); }
-  }
-  majMeteo(); setInterval(majMeteo, 600000);
-</script>
+  <div class="floating-stack">
+    <div class="floating-data">
+      <div class="title">CUISSON SOLAIRE - DATA</div>
+      <div class="fd-line"><span>HEURE</span><span id="f-time">--:--:--</span></div>
+      <div class="fd-line"><span>COUVERTURE NUAGEUSE</span><span id="f-cloud">--%</span></div>
+      <div class="fd-line"><span>PROBA. CUISSON</span><span>70%</span></div>
+    </div>
+
+    <a class="btn-wa-float" href="https://wa.me/33600000000?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20pour%20vendredi%20!">
+      <div class="wa-track">
+        <span>PRÉ-COMMANDE WHATSAPP | PRÉ-COMMANDE WHATSAPP |&nbsp;</span>
+        <span>PRÉ-COMMANDE WHATSAPP | PRÉ-COMMANDE WHATSAPP |&nbsp;</span>
+      </div>
+    </a>
+  </div>
+
+  <script>
+    const LAT = 47.651201;
+    const LON = -3.029765;
+
+    function tickClock() {
+      const el = document.getElementById('f-time');
+      if (el) el.textContent = new Date().toLocaleTimeString('fr-FR');
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    async function updateCloud() {
+      const el = document.getElementById('f-cloud');
+      if (!el) return;
+      try {
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=cloud_cover&timezone=Europe%2FParis`);
+        const data = await res.json();
+        el.textContent = data.current.cloud_cover + '%';
+      } catch (e) {
+        el.textContent = '--%';
+      }
+    }
+    updateCloud();
+    setInterval(updateCloud, 600000);
+  </script>
 
 </body>
 </html>
