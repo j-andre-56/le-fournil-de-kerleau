@@ -148,6 +148,15 @@
 </style>
 </head>
 <body>
+<script>
+  // Change ton mot de passe ici
+  const MOT_DE_PASSE = "kerleau";
+
+  if (prompt("KERLEAU - Code d'accès :") !== MOT_DE_PASSE) {
+    document.documentElement.innerHTML = "<body style='margin:0;background:#F2E8CF;color:#000;font-family:monospace;padding:20px'>Site en préparation.</body>";
+    throw new Error("Accès refusé");
+  }
+</script>
 
 <header>
   <img src="assets/le-fournil-de-kerleau-logo.svg" alt="Kerleau" width="120" height="120">
