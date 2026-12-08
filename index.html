@@ -58,21 +58,30 @@
   h3 { margin: 24px 0 8px; }
   h3:first-of-type { margin-top: 0; }
 
-  /* DESCRIPTIF - SIMPLE, SANS ENCADREMENT, SANS GRAISSE */
+  /* TITRE H3 CLIQUABLE + FLÈCHE SUR LE CÔTÉ */
   details { margin-top: 8px; }
   details summary {
     cursor: pointer;
     list-style: none;
     display: block;
-    margin-top: 8px;
     padding: 0;
     border: none;
     background: none;
-    font-size: 13px;
-    font-weight: 400;
   }
   details summary::-webkit-details-marker { display: none; }
-  details[open] summary { background: none; color: var(--encre); }
+  details summary h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 24px 0 0 0;
+    font-weight: 400;
+  }
+  details summary .fleche {
+    font-size: 11px;
+    margin-left: 12px;
+    flex-shrink: 0;
+  }
+  details[open] summary .fleche { transform: rotate(180deg); }
   details p { margin-top: 8px; }
 
   .horaires p {
@@ -149,24 +158,21 @@
   <section>
     <h2>FABRICATION BOULANGÈRE</h2>
 
-    <h3>01 / PAIN D'ÉPICES</h3><summary>▽</summary>
-    
     <details>
+      <summary><h3>01 / PAIN D'ÉPICES <span class="fleche">▽</span></h3></summary>
       <p>Pain d'épices maison<br>Prix à venir</p>
       <p>Farine de tradition française, miel toutes fleurs, mélange d'épices maison</p>
     </details>
 
-    <h3>02 / GALETTE DES ROIS à la "FRANGIPANE"</h3>
-    <p>Galette des rois à la frangipane<br>18€ / 6 pers.<br>22€ / 8 pers.</p>
     <details>
-      <summary>DESCRIPTIF ▽</summary>
+      <summary><h3>02 / GALETTE DES ROIS à la "FRANGIPANE" <span class="fleche">▽</span></h3></summary>
+      <p>Galette des rois à la frangipane<br>18€ / 6 pers.<br>22€ / 8 pers.</p>
       <p>Farine de tradition française, beurre Montaigu "AOP"<br>Cuisson bois</p>
     </details>
 
-    <h3>03 / PAIN DES DUNES</h3>
-    <p>Pain rond individuel du Moyen-Orient - 180g<br>2,30€ / pièce</p>
     <details>
-      <summary>DESCRIPTIF ▽</summary>
+      <summary><h3>03 / PAIN DES DUNES <span class="fleche">▽</span></h3></summary>
+      <p>Pain rond individuel du Moyen-Orient - 180g<br>2,30€ / pièce</p>
       <p>Farine de tradition T65, semoule de blé dur très fine<br>Levain semi-pâteux Arrakis, huile d'olive, sel de Guérande<br>Hydratation 80%<br>Cuisson bois</p>
     </details>
   </section>
