@@ -13,7 +13,6 @@
   <style>
     :root { --fond: #F2E8CF; --encre: #000; }
     * { box-sizing: border-box; }
-    html { overflow-x: hidden; }
     body { margin: 0; background: var(--fond); color: var(--encre); font: 13px/1.6 'Source Code Pro', monospace; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
     a:hover { font-weight: 600; }
@@ -22,42 +21,37 @@
     header img:hover { animation-duration: 4s; }
     @keyframes rotation { to { transform: rotate(360deg); } }
     main { max-width: 550px; padding: 170px 30px 220px; }
-    main p, main a { margin: 0; }
     main > a { display: inline-block; margin-top: 24px; }
     main p { max-width: 400px; margin: 0 0 24px; }
-    main p:last-child { margin-bottom: 0; }
     h1, h2, h3 { font-size: 13px; font-weight: 700; }
     h1 { margin: 0 0 24px; }
     h2 { margin: 48px 0 24px; padding-top: 12px; border-top: 1px solid var(--encre); }
     h3 { margin: 0; }
     details { margin: 0 0 24px; }
-    details:last-child { margin-bottom: 0; }
-    details summary { cursor: pointer; list-style: none; display: block; padding: 0; border: none; background: none; }
+    details summary { cursor: pointer; list-style: none; }
     details summary::-webkit-details-marker { display: none; }
-    details summary h3 { display: flex; justify-content: space-between; align-items: center; margin: 0; font-weight: 700; }
-    details summary .fleche { font-size: 15px; line-height: 1; margin-left: 12px; flex-shrink: 0; color: #000; font-weight: 700; }
-    details[open] summary .fleche { transform: rotate(45deg); }
+    details summary h3 { display: flex; justify-content: space-between; align-items: center; }
+    details summary .plus { margin-left: 12px; flex-shrink: 0; }
+    details[open] summary .plus { transform: rotate(45deg); }
     details p { margin: 24px 0 0 0; }
     details p + p { margin-top: 12px; }
     .horaires p { padding-bottom: 8px; border-bottom: 1px dashed var(--encre); }
-    .triangle { font-size: 15px; line-height: 1; color: #000; font-weight: 700; }
+    .plus { font-size: 15px; line-height: 1; color: #000; font-weight: 700; }
     .btn-whatsapp { display: inline-block; margin-top: 24px; padding: 12px 16px; border: 1px solid var(--encre); font-size: 12px; font-weight: 700; }
     .btn-whatsapp:hover { background: var(--encre); color: var(--fond); }
-    .btn-whatsapp:hover .triangle { color: var(--fond); }
+    .btn-whatsapp:hover .plus { color: var(--fond); }
     address { font-style: normal; }
     aside { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 200px; padding: 12px; background: var(--encre); color: var(--fond); font-size: 11px; text-align: right; }
-    aside p { max-width: none; margin: 0; }
+    aside p { margin: 0; }
     aside p + p { margin-top: 8px; }
     aside .titre { padding-bottom: 6px; border-bottom: 1px solid var(--fond); }
     aside .source { padding-top: 6px; border-top: 1px solid var(--fond); font-size: 9px; opacity: .7; }
     #f-icon { display: inline-block; vertical-align: middle; margin-left: 6px; }
     #f-icon svg { width: 26px; height: 26px; display: none; }
     #f-icon svg.active { display: block; }
-    #f-icon .tourne { transform-origin: center; }
     @media (max-width: 600px) {
-      header img { width: 120px; height: 120px; }
       main { padding: 170px 20px 220px; }
-      aside { position: fixed; right: 10px; bottom: 10px; width: 180px; margin: 0; text-align: right; z-index: 30; }
+      aside { right: 10px; bottom: 10px; width: 180px; }
       #f-icon svg { width: 22px; height: 22px; }
     }
   </style>
@@ -74,7 +68,7 @@
     <!-- INTRO -->
     <h1>BIENVENUE, AU FOURNIL DE KERLÉAU</h1>
     <p>Fabrications boulangères sur commande cuites au bois dans un four à chaleur indirecte. Kerléau est un micro fournil destiné aux gens qui vivent autour. Un four solaire est en projet de construction.</p>
-    <a href="photos.html">Album photos <span class="triangle">+</span></a>
+    <a href="photos.html">Album photos <span class="plus">+</span></a>
 
     <!-- PAINS -->
     <section>
@@ -82,14 +76,14 @@
 
       <!-- 01 / PAIN D'ÉPICES -->
       <details>
-        <summary><h3>01 / PAIN D'ÉPICES <span class="fleche">+</span></h3></summary>
+        <summary><h3>01 / PAIN D'ÉPICES <span class="plus">+</span></h3></summary>
         <p>Pain d'épices maison<br>Prix à venir</p>
         <p>Farine de tradition française, miel toutes fleurs, mélange d'épices maison</p>
       </details>
 
       <!-- 02 / GALETTE DES ROIS -->
       <details>
-        <summary><h3>02 / GALETTE DES ROIS <span class="fleche">+</span></h3></summary>
+        <summary><h3>02 / GALETTE DES ROIS <span class="plus">+</span></h3></summary>
         <p>À partir du 6 Janvier "Épiphanie" jusqu'à la fin du mois. Commande par WhatsApp uniquement.</p>
         <p>
           Farine de tradition française: Type 65<br>
@@ -102,7 +96,7 @@
 
       <!-- 03 / PAIN DES DUNES -->
       <details>
-        <summary><h3>03 / PAIN DES DUNES <span class="fleche">+</span></h3></summary>
+        <summary><h3>03 / PAIN DES DUNES <span class="plus">+</span></h3></summary>
         <p>Pain rond pour 2 pers., façon Moyen-Orient.</p>
         <p>
           Farine de tradition: T65<br>
@@ -129,7 +123,7 @@
     <section>
       <h2>COMMANDE</h2>
       <p>Pré-commande par WhatsApp uniquement.</p>
-      <a class="btn-whatsapp" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20pour%20vendredi%20!">PRÉ-COMMANDE WHATSAPP <span class="triangle">+</span></a>
+      <a class="btn-whatsapp" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20pour%20vendredi%20!">PRÉ-COMMANDE WHATSAPP <span class="plus">+</span></a>
     </section>
 
     <!-- ADRESSE -->
