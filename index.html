@@ -36,7 +36,8 @@
     details p + p { margin-top: 12px; }
     .horaires p { padding-bottom: 8px; border-bottom: 1px dashed var(--encre); }
     .plus { font-size: 15px; line-height: 1; color: #000; font-weight: 700; }
-    details summary .plus { display: inline-block; transform: rotate(90deg); }
+    details summary .plus { display: inline-block; transform: rotate(90deg); transition: transform 0.2s; }
+    details[open] summary .plus { transform: rotate(-90deg); }
     .btn-whatsapp { display: inline-block; margin-top: 24px; padding: 12px 16px; border: 1px solid var(--encre); font-size: 12px; font-weight: 700; }
     .btn-whatsapp:hover { background: var(--encre); color: var(--fond); }
     .btn-whatsapp:hover .plus { color: var(--fond); }
