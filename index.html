@@ -32,11 +32,11 @@
     details summary::-webkit-details-marker { display: none; }
     details summary h3 { display: flex; justify-content: space-between; align-items: center; }
     details summary .plus { margin-left: 12px; flex-shrink: 0; }
-    details[open] summary .plus { transform: rotate(45deg); }
     details p { margin: 24px 0 0 0; }
     details p + p { margin-top: 12px; }
     .horaires p { padding-bottom: 8px; border-bottom: 1px dashed var(--encre); }
     .plus { font-size: 15px; line-height: 1; color: #000; font-weight: 700; }
+    details summary .plus { display: inline-block; transform: rotate(90deg); }
     .btn-whatsapp { display: inline-block; margin-top: 24px; padding: 12px 16px; border: 1px solid var(--encre); font-size: 12px; font-weight: 700; }
     .btn-whatsapp:hover { background: var(--encre); color: var(--fond); }
     .btn-whatsapp:hover .plus { color: var(--fond); }
@@ -69,7 +69,7 @@
     <!-- INTRO -->
     <h1>BIENVENUE, AU FOURNIL DE KERLÉAU</h1>
     <p>Fabrications boulangères sur commande cuites au bois dans un four à chaleur indirecte. Kerléau est un micro fournil destiné aux gens qui vivent autour. Un four solaire est en projet de construction.</p>
-    <a href="photos.html">Album photos <span class="plus">+</span></a>
+    <a href="photos.html">Album photos <span class="plus">&gt;</span></a>
 
     <!-- PAINS -->
     <section>
@@ -77,14 +77,14 @@
 
       <!-- 01 / PAIN D'ÉPICES -->
       <details>
-        <summary><h3>01 / PAIN D'ÉPICES <span class="plus">+</span></h3></summary>
+        <summary><h3>01 / PAIN D'ÉPICES <span class="plus">&gt;</span></h3></summary>
         <p>Pain d'épices maison<br>Prix à venir</p>
         <p>Farine de tradition française, miel toutes fleurs, mélange d'épices maison</p>
       </details>
 
       <!-- 02 / GALETTE DES ROIS -->
       <details>
-        <summary><h3>02 / GALETTE DES ROIS<span class="plus">+</span></h3></summary>
+        <summary><h3>02 / GALETTE DES ROIS<span class="plus">&gt;</span></h3></summary>
         <p>À partir du 6 Janvier "Épiphanie" jusqu'à la fin du mois. Commande par WhatsApp uniquement.</p>
         <p>
           Farine de tradition française: Type 65<br>
@@ -98,7 +98,7 @@
 
       <!-- 03 / PAIN DES DUNES -->
       <details>
-        <summary><h3>03 / PAIN DES DUNES <span class="plus">+</span></h3></summary>
+        <summary><h3>03 / PAIN DES DUNES <span class="plus">&gt;</span></h3></summary>
         <p>Pain rond pour 2 pers., façon Moyen-Orient.</p>
         <p>
           Farine de tradition: T65<br>
@@ -125,7 +125,7 @@
     <section>
       <h2>COMMANDE</h2>
       <p>Pré-commande par WhatsApp uniquement.</p>
-      <a class="btn-whatsapp" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20pour%20vendredi%20!">PRÉ-COMMANDE WHATSAPP <span class="plus">+</span></a>
+      <a class="btn-whatsapp" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20pour%20vendredi%20!">PRÉ-COMMANDE WHATSAPP <span class="plus">&gt;</span></a>
     </section>
 
     <!-- ADRESSE -->
