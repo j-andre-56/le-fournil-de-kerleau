@@ -1,15 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <!-- META -->
   <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Le Fournil De Kerléau - Fabrication Boulangère</title>
   <meta name="description" content="Kerléau à Crac'h (56950) - Pain et pâtisserie boulangère">
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
-
-  <!-- STYLE -->
   <style>
     :root { --fond: #F2E8CF; --encre: #000; }
     * { box-sizing: border-box; }
@@ -17,30 +14,28 @@
     a { color: inherit; text-decoration: none; }
     a:hover { font-weight: 600; }
     header { position: fixed; inset: 20px 0 auto 0; display: flex; justify-content: center; z-index: 20; pointer-events: none; }
-    header img { width: 120px; height: 120px; display: block; animation: rotation 20s linear infinite; }
+    header img { width: 120px; height: 120px; animation: rotation 20s linear infinite; }
     header img:hover { animation-duration: 4s; }
     @keyframes rotation { to { transform: rotate(360deg); } }
     main { max-width: 550px; padding: 170px 30px 220px; }
     main > a { display: inline-block; margin-top: 24px; }
+    main > a::after { content: " >"; font-size: 15px; font-weight: 700; }
     main p { max-width: 400px; margin: 0 0 24px; }
     h1, h2, h3 { font-size: 13px; font-weight: 700; }
     h1 { margin: 0 0 24px; }
     h2 { margin: 48px 0 24px; padding-top: 12px; border-top: 1px solid var(--encre); }
-    h3 { margin: 0; }
-    details { margin: 0 0 24px; }
+    h3 { margin: 0; display: flex; justify-content: space-between; align-items: center; }
+    details { margin-bottom: 24px; }
     details summary { cursor: pointer; list-style: none; }
     details summary::-webkit-details-marker { display: none; }
-    details summary h3 { display: flex; justify-content: space-between; align-items: center; }
-    details summary .plus { margin-left: 12px; flex-shrink: 0; }
-    details p { margin: 24px 0 0 0; }
+    details summary h3::after { content: ">"; display: inline-block; margin-left: 12px; font-size: 15px; font-weight: 700; transform: rotate(90deg); transition: transform .2s; }
+    details[open] summary h3::after { transform: rotate(-90deg); }
+    details p { margin: 24px 0 0; }
     details p + p { margin-top: 12px; }
     .horaires p { padding-bottom: 8px; border-bottom: 1px dashed var(--encre); }
-    .plus { font-size: 15px; line-height: 1; color: #000; font-weight: 700; }
-    details summary .plus { display: inline-block; transform: rotate(90deg); transition: transform 0.2s; }
-    details[open] summary .plus { transform: rotate(-90deg); }
     .btn-whatsapp { display: inline-block; margin-top: 24px; padding: 12px 16px; border: 1px solid var(--encre); font-size: 12px; font-weight: 700; }
+    .btn-whatsapp::after { content: " >"; font-size: 15px; font-weight: 700; }
     .btn-whatsapp:hover { background: var(--encre); color: var(--fond); }
-    .btn-whatsapp:hover .plus { color: var(--fond); }
     address { font-style: normal; }
     .credit { margin-top: 48px; }
     aside { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 200px; padding: 12px; background: var(--encre); color: var(--fond); font-size: 11px; text-align: right; }
@@ -60,32 +55,26 @@
 </head>
 <body>
 
-  <!-- LOGO -->
   <header>
     <img src="assets/le-fournil-de-kerleau-logo.svg" alt="Kerleau" width="120" height="120">
   </header>
 
   <main>
-
-    <!-- INTRO -->
     <h1>BIENVENUE, AU FOURNIL DE KERLÉAU</h1>
     <p>Fabrications boulangères sur commande cuites au bois dans un four à chaleur indirecte. Kerléau est un micro fournil destiné aux gens qui vivent autour. Un four solaire est en projet de construction.</p>
-    <a href="photos.html">Album photos <span class="plus">&gt;</span></a>
+    <a href="photos.html">Album photos</a>
 
-    <!-- PAINS -->
     <section>
       <h2>FABRICATION BOULANGÈRE</h2>
 
-      <!-- 01 / PAIN D'ÉPICES -->
       <details>
-        <summary><h3>01 / PAIN D'ÉPICES <span class="plus">&gt;</span></h3></summary>
+        <summary><h3>01 / PAIN D'ÉPICES</h3></summary>
         <p>Pain d'épices maison<br>Prix à venir</p>
         <p>Farine de tradition française, miel toutes fleurs, mélange d'épices maison</p>
       </details>
 
-      <!-- 02 / GALETTE DES ROIS -->
       <details>
-        <summary><h3>02 / GALETTE DES ROIS<span class="plus">&gt;</span></h3></summary>
+        <summary><h3>02 / GALETTE DES ROIS</h3></summary>
         <p>À partir du 6 Janvier "Épiphanie" jusqu'à la fin du mois. Commande par WhatsApp uniquement.</p>
         <p>
           Farine de tradition française: Type 65<br>
@@ -97,9 +86,8 @@
         <p><strong>CONSEILS :</strong> Idéale le jour même. 24h à température ambiante, bien couverte. Au-delà, 2 jours au réfrigérateur. 5 min au four à 150°C, pas de micro-ondes.</p>
       </details>
 
-      <!-- 03 / PAIN DES DUNES -->
       <details>
-        <summary><h3>03 / PAIN DES DUNES <span class="plus">&gt;</span></h3></summary>
+        <summary><h3>03 / PAIN DES DUNES</h3></summary>
         <p>Pain rond pour 2 pers., façon Moyen-Orient.</p>
         <p>
           Farine de tradition: T65<br>
@@ -115,21 +103,18 @@
       </details>
     </section>
 
-    <!-- HORAIRES -->
     <section class="horaires">
       <h2>HORAIRES ET RETRAIT (POUR LE PAIN)</h2>
       <p>Le Mardi — Au fournil de 17h à 19h<br>Commande avant lundi (12h)</p>
       <p>Le Vendredi — Au fournil de 17h à 19h<br>Commande avant jeudi (12h)</p>
     </section>
 
-    <!-- COMMANDE -->
     <section>
       <h2>COMMANDE</h2>
       <p>Pré-commande par WhatsApp uniquement.</p>
-      <a class="btn-whatsapp" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20pour%20vendredi%20!">PRÉ-COMMANDE WHATSAPP <span class="plus">&gt;</span></a>
+      <a class="btn-whatsapp" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20pour%20vendredi%20!">PRÉ-COMMANDE WHATSAPP</a>
     </section>
 
-    <!-- ADRESSE -->
     <section>
       <h2>EN SAVOIR +</h2>
       <address>
@@ -140,14 +125,11 @@
       </address>
     </section>
 
-    <!-- CRÉDIT -->
     <section class="credit">
       <p>Ce site a été créé en conscience avec l'aide de Meta AI et Github.</p>
     </section>
-
   </main>
 
-  <!-- ENCADRÉ NOIR -->
   <aside aria-label="Données cuisson solaire">
     <p class="titre">CUISSON SOLAIRE - EN PROJET</p>
     <p id="f-time">HEURE --:--:--</p>
@@ -161,7 +143,6 @@
     <p class="source">SOURCE : OPEN-METEO</p>
   </aside>
 
-  <!-- SCRIPT MÉTÉO -->
   <script>
     const $ = id => document.getElementById(id);
     const icones = ['icon-1', 'icon-2', 'icon-3', 'icon-4'];
