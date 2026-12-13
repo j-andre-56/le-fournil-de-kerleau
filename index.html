@@ -93,12 +93,15 @@
       font-weight: 700;
     }
     details summary .fleche {
-      font-size: 11px;
+      font-size: 13px;
+      font-weight: 700;
       margin-left: 12px;
       flex-shrink: 0;
       color: #000;
+      display: inline-block;
+      transition: transform 0.2s;
     }
-    details[open] summary .fleche { transform: rotate(180deg); }
+    details[open] summary .fleche { transform: rotate(90deg); }
     details p { margin: 24px 0 0 0; }
     details p + p { margin-top: 12px; }
 
@@ -108,9 +111,10 @@
       border-bottom: 1px dashed var(--encre);
     }
 
-    /* --- 6. TRIANGLES + BOUTON WHATSAPP --- */
+    /* --- 6. CHEVRON + BOUTON WHATSAPP --- */
     .triangle {
-      font-size: 11px;
+      font-size: 13px;
+      font-weight: 700;
       color: #000;
     }
     .btn-whatsapp {
@@ -226,19 +230,19 @@
       <h2>NOS FABRICATIONS BOULANGÈRES A LA VENTE</h2>
 
       <details>
-        <summary><h3>01 / PAIN D'ÉPICES <span class="fleche">▼</span></h3></summary>
+        <summary><h3>01 / PAIN D'ÉPICES <span class="fleche">&gt;</span></h3></summary>
         <p>Pain d'épices maison<br>Prix à venir</p>
         <p>Farine de tradition française, miel toutes fleurs, mélange d'épices maison</p>
       </details>
 
       <details>
-        <summary><h3>02 / GALETTE DES ROIS <span class="fleche">▼</span></h3></summary>
+        <summary><h3>02 / GALETTE DES ROIS <span class="fleche">&gt;</span></h3></summary>
         <p>Galette des rois à la frangipane<br>18€ / 6 pers.<br>22€ / 8 pers.</p>
         <p>Farine de tradition française, beurre Montaigu "AOP"<br>Cuisson bois</p>
       </details>
 
       <details>
-        <summary><h3>03 / PAIN DES DUNES <span class="fleche">▼</span></h3></summary>
+        <summary><h3>03 / PAIN DES DUNES <span class="fleche">&gt;</span></h3></summary>
         <p>Pain rond individuel inspiré par les pains du Moyen-Orient</p>
         <p>
           Farine de tradition: T65<br>
@@ -256,7 +260,7 @@
       <!-- BOUTON UNIQUE : JUSTE APRÈS LES PRODUCTIONS -->
       <p style="margin-top: 24px;">Vous avez choisi ?<br>
       Envoyez-moi votre commande.</p>
-      <a class="btn-whatsapp" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">COMMANDER SUR WHATSAPP <span class="triangle">▶</span></a>
+      <a class="btn-whatsapp" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">COMMANDER SUR WHATSAPP <span class="triangle">&gt;</span></a>
     </section>
 
     <!-- ADRESSE -->
