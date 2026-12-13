@@ -5,15 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Le Fournil De Kerléau - Fabrication Boulangère</title>
-  <meta name="description" content="Kerleau à Crac'h (56950) - Pain et pâtisserie boulangère">
+  <meta name="description" content="Kerléau à Crac'h (56950) - Pain et pâtisserie boulangère">
 
-  <!-- ========== TYPO ========== -->
+  <!-- TYPO -->
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
 
-  <!-- ========== STYLE ========== -->
   <style>
-
-    /* --- 1. COULEURS / BASE --- */
+    /* --- 1. BASE --- */
     :root {
       --fond: #F2E8CF;
       --encre: #000;
@@ -30,7 +28,7 @@
     a { color: inherit; text-decoration: none; }
     a:hover { font-weight: 600; }
 
-    /* --- 2. LOGO QUI TOURNE --- */
+    /* --- 2. LOGO --- */
     header {
       position: fixed;
       inset: 20px 0 auto 0;
@@ -48,15 +46,10 @@
     header img:hover { animation-duration: 4s; }
     @keyframes rotation { to { transform: rotate(360deg); } }
 
-    /* --- 3. MISE EN PAGE PRINCIPALE --- */
+    /* --- 3. MISE EN PAGE --- */
     main {
       max-width: 550px;
       padding: 170px 30px 220px;
-    }
-    main p, main a { margin: 0; }
-    main > a {
-      display: inline-block;
-      margin-top: 24px;
     }
     main p {
       max-width: 400px;
@@ -73,7 +66,7 @@
     }
     h3 { margin: 0; }
 
-    /* --- 4. PAINS / ACCORDÉONS --- */
+    /* --- 4. ACCORDÉONS --- */
     details { margin: 0 0 24px; }
     details:last-child { margin-bottom: 0; }
     details summary {
@@ -97,7 +90,6 @@
       font-weight: 700;
       margin-left: 12px;
       flex-shrink: 0;
-      color: #000;
       display: inline-block;
       transition: transform 0.2s;
     }
@@ -105,17 +97,10 @@
     details p { margin: 24px 0 0 0; }
     details p + p { margin-top: 12px; }
 
-    /* --- 5. HORAIRES --- */
-    .horaires p {
-      padding-bottom: 8px;
-      border-bottom: 1px dashed var(--encre);
-    }
-
-    /* --- 6. CHEVRON + BOUTON WHATSAPP --- */
-    .triangle {
+    /* --- 5. BOUTON WHATSAPP --- */
+    .chevron {
       font-size: 13px;
       font-weight: 700;
-      color: #000;
     }
     .btn-whatsapp {
       display: inline-block;
@@ -129,11 +114,11 @@
       background: var(--encre);
       color: var(--fond);
     }
-    .btn-whatsapp:hover .triangle { color: var(--fond); }
+    .btn-whatsapp:hover .chevron { color: var(--fond); }
 
     address { font-style: normal; }
 
-    /* --- 7. ENCADRÉ NOIR / CUISSON SOLAIRE --- */
+    /* --- 6. ENCADRÉ NOIR / CUISSON SOLAIRE --- */
     aside {
       position: fixed;
       right: 20px;
@@ -169,20 +154,15 @@
       display: none;
     }
     #f-icon svg.active { display: block; }
-    #f-icon .tourne { transform-origin: center; }
 
-    /* --- 8. MOBILE --- */
+    /* --- 7. MOBILE --- */
     @media (max-width: 600px) {
-      header img { width: 120px; height: 120px; }
       main { padding: 170px 20px 220px; }
       aside {
-        position: fixed;
         right: 10px;
         bottom: 10px;
         width: 180px;
         margin: 0;
-        text-align: right;
-        z-index: 30;
       }
       #f-icon svg { width: 22px; height: 22px; }
     }
@@ -191,12 +171,11 @@
 
 <body>
 
-  <!-- ========== LOGO ========== -->
+  <!-- LOGO -->
   <header>
-    <img src="assets/le-fournil-de-kerleau-logo.svg" alt="Kerleau" width="120" height="120">
+    <img src="assets/le-fournil-de-kerleau-logo.svg" alt="Kerléau" width="120" height="120">
   </header>
 
-  <!-- ========== CONTENU ========== -->
   <main>
 
     <!-- INTRO -->
@@ -204,7 +183,7 @@
     <p>Ce micro-fournil bois/soleil est destiné aux gens qui vivent autour. Nous fabriquons du pain, des pâtisseries boulangères et des produits à base de pâte à pain (pizzas, focaccia...). Une partie de la fabrication est cuite au bois dans un four à chaleur indirecte et l'autre dans un four solaire.</p>
     <p>Il n'y a pas de boutique ouverte toute la journée. Il faut commander avant, puis venir chercher votre commande.</p>
 
-    <!-- COMMENT COMMANDER - HORAIRES + RETRAIT REGROUPÉS -->
+    <!-- COMMENT ÇA MARCHE -->
     <section>
       <h2>COMMENT ÇA MARCHE ? EN 3 ÉTAPES</h2>
 
@@ -225,7 +204,7 @@
       Vous payez quand vous venez chercher votre commande.</p>
     </section>
 
-    <!-- PAINS -->
+    <!-- FABRICATIONS -->
     <section>
       <h2>NOS FABRICATIONS BOULANGÈRES A LA VENTE</h2>
 
@@ -257,10 +236,10 @@
         </p>
       </details>
 
-      <!-- BOUTON UNIQUE : JUSTE APRÈS LES PRODUCTIONS -->
+      <!-- BOUTON UNIQUE -->
       <p style="margin-top: 24px;">Vous avez choisi ?<br>
       Envoyez-moi votre commande.</p>
-      <a class="btn-whatsapp" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">COMMANDER SUR WHATSAPP <span class="triangle">&gt;</span></a>
+      <a class="btn-whatsapp" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">COMMANDER SUR WHATSAPP <span class="chevron">&gt;</span></a>
     </section>
 
     <!-- ADRESSE -->
@@ -269,7 +248,7 @@
       <address>
         Julien ANDRÉ<br>
         SAS Goûts et Couleurs<br>
-        2, Kerleau<br>
+        2, Kerléau<br>
         56950 Crac'h
       </address>
     </section>
@@ -281,19 +260,15 @@
 
   </main>
 
-  <!-- ========== ENCADRÉ NOIR ========== -->
+  <!-- ENCADRÉ NOIR -->
   <aside aria-label="Données cuisson solaire">
     <p class="titre">CUISSON SOLAIRE</p>
     <p id="f-time">HEURE --:--:--</p>
     <p>COUVERTURE NUAGEUSE
       <span id="f-icon">
-        <!-- Soleil -->
-        <svg id="icon-1" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5" aria-hidden="true"><g class="tourne"><circle cx="12" cy="12" r="4" fill="#F2E8CF" stroke="none"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></g></svg>
-        <!-- Peu nuageux -->
+        <svg id="icon-1" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5" aria-hidden="true"><g><circle cx="12" cy="12" r="4" fill="#F2E8CF" stroke="none"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></g></svg>
         <svg id="icon-2" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="3.2" fill="#F2E8CF" stroke="none"/><path d="M9 3v1.5M3.5 9H5M13 9h1.5M5 5l1 1"/><path d="M10 19a2.5 2.5 0 0 1-.4-4.97A3.2 3.2 0 0 1 15.8 13.6 2.2 2.2 0 0 1 15.5 19Z" fill="#F2E8CF" stroke="none"/></svg>
-        <!-- Nuageux -->
         <svg id="icon-3" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5" aria-hidden="true"><circle cx="7.5" cy="7.5" r="2.8" fill="#F2E8CF" stroke="none"/><path d="M7.5 2.5v1.5M2.5 7.5H4M11.5 7.5h1.5M4 4l1 1"/><path d="M7 18.5a3.5 3.5 0 0 1-.6-6.95A4.2 4.2 0 0 1 14.6 11 3 3 0 0 1 15 18.5Z" fill="#F2E8CF" stroke="none"/></svg>
-        <!-- Couvert -->
         <svg id="icon-4" viewBox="0 0 24 24" fill="#F2E8CF" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.95A5 5 0 0 1 16.2 9.3 3.5 3.5 0 0 1 17 18Z"/></svg>
       </span>
     </p>
@@ -301,7 +276,7 @@
     <p class="source">SOURCE : OPEN-METEO</p>
   </aside>
 
-  <!-- ========== SCRIPT MÉTÉO ========== -->
+  <!-- SCRIPT MÉTÉO -->
   <script>
     const $ = id => document.getElementById(id);
     const icones = ['icon-1', 'icon-2', 'icon-3', 'icon-4'];
