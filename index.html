@@ -66,7 +66,6 @@
     }
 
     @layer composants {
-      /* LOGO */
       header {
         position: fixed;
         inset: 20px 0 auto 0;
@@ -83,14 +82,12 @@
       header img:hover { animation-duration: 4s; }
       @keyframes rotation { to { transform: rotate(360deg); } }
 
-      /* MISE EN PAGE */
       main { max-width: var(--largeur); padding: 170px 30px 220px; }
       main p { max-width: 400px; margin: 0 0 var(--espace); font-weight: var(--graisse-texte); }
       .bloc-etape + .bloc-etape { margin-block-start: var(--espace); }
       .bloc-etape p:last-child { margin-block-end: 0; }
       address { font-style: normal; font-weight: var(--graisse-texte); }
 
-      /* ACCORDÉONS */
       details { margin-block-end: var(--espace); }
       details:last-child { margin-block-end: 0; }
       details summary { cursor: pointer; list-style: none; }
@@ -109,7 +106,6 @@
       details p { margin: var(--espace) 0 0; }
       details p + p { margin-block-start: var(--petit); }
 
-      /* BOUTONS */
       .bouton {
         display: inline-block;
         padding: var(--petit) 16px;
@@ -119,7 +115,6 @@
       }
       .bouton:hover { background: var(--encre); color: var(--fond); }
 
-      /* BLOC FIXE COMMANDE */
       .bloc-commande {
         position: fixed;
         right: 20px;
@@ -147,19 +142,16 @@
       }
       .bloc-commande .bouton:hover { background: var(--fond); color: var(--encre); }
 
-      /* MOBILE */
       @media (max-width: 600px) {
         main { padding: 170px 20px 220px; }
         .bloc-commande { right: 10px; bottom: 10px; width: 180px; }
       }
 
-      /* MOUVEMENT RÉDUIT */
       @media (prefers-reduced-motion: reduce) {
         header img { animation: none; }
         .fleche { transition: none; }
       }
 
-      /* IMPRESSION */
       @media print {
         header, .bloc-commande { display: none; }
         main { padding: 0; max-width: none; }
@@ -178,7 +170,7 @@
   <main>
 
     <h1>BIENVENUE, AU FOURNIL DE KERLÉAU</h1>
-    <p>Ce micro-fournil a été crée pour les gens qui vivent autour, nos voisins et les ami(e)s. Je fabrique du pain au levain, des pâtisseries boulangères et des produits à base de pâte à pain (pizzas, focaccia...)</p>
+    <p>Ce micro-fournil a été créé pour les gens qui vivent autour, nos voisins et les ami(e)s. Je fabrique du pain au levain, des pâtisseries boulangères et des produits à base de pâte à pain (pizzas, focaccia...)</p>
     <p>Il n'y a pas de boutique ouverte toute la journée. Il faut commander avant, puis venir chercher votre commande.</p>
 
     <section>
@@ -261,7 +253,7 @@
   <aside class="bloc-commande" aria-label="Commander sur WhatsApp">
     <p class="titre">VOUS AVEZ CHOISI ?</p>
     <p>Envoyez-moi votre commande.</p>
-    <p><a class="bouton" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">COMMANDE SUR WHATSAPP &gt;</a></p>
+    <p><a class="bouton" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">COMMANDER SUR WHATSAPP &gt;</a></p>
   </aside>
 
 </body>
