@@ -6,122 +6,162 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Le Fournil de Kerléau - Fabrication Boulangère</title>
   <meta name="description" content="Kerléau à Crac'h (56950) - Pain et pâtisserie boulangère">
+  <meta name="theme-color" content="#F2E8CF">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Le Fournil de Kerléau",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2, Kerléau",
+      "postalCode": "56950",
+      "addressLocality": "Crac'h",
+      "addressCountry": "FR"
+    }
+  }
+  </script>
+
   <style>
-    :root {
-      --fond: #F2E8CF;
-      --encre: #000;
-      --graisse: 600;
-    }
-    * { box-sizing: border-box; }
-    html, body { overflow-x: hidden; }
-    body {
-      margin: 0;
-      background: var(--fond);
-      color: var(--encre);
-      font: var(--graisse) 13px/1.6 'Source Code Pro', monospace;
-    }
-    h1, h2 { font-size: 13px; margin: 0; }
-    h1 { margin-bottom: 24px; }
-    h2 {
-      margin: 48px 0 24px;
-      padding-top: 12px;
-      border-top: 1px solid var(--encre);
-    }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible, summary:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
+    @layer base, composants;
 
-    /* LOGO */
-    header {
-      position: fixed;
-      inset: 20px 0 auto 0;
-      display: flex;
-      justify-content: center;
-      z-index: 20;
-      pointer-events: none;
+    @layer base {
+      :root {
+        --fond: #F2E8CF;
+        --encre: #000;
+        --graisse: 600;
+        --taille: 13px;
+        --interligne: 1.6;
+        --espace: 24px;
+        --petit: 12px;
+        --largeur: 550px;
+        --logo: 120px;
+        --bordure: 1px solid var(--encre);
+        --bordure-claire: 1px solid var(--fond);
+      }
+      * { box-sizing: border-box; }
+      html, body { overflow-x: clip; }
+      body {
+        margin: 0;
+        background: var(--fond);
+        color: var(--encre);
+        font: var(--graisse) var(--taille)/var(--interligne) 'Source Code Pro', monospace;
+      }
+      h1, h2, h3 { font-size: var(--taille); margin: 0; }
+      h1 { margin-block-end: var(--espace); }
+      h2 {
+        margin-block: 48px var(--espace);
+        padding-block-start: var(--petit);
+        border-block-start: var(--bordure);
+      }
+      a { color: inherit; text-decoration: none; }
+      a:focus-visible, summary:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
+      ul { list-style: none; margin: 0 0 var(--espace); padding: 0; }
+      li + li { margin-block-start: var(--petit); }
     }
-    header img {
-      width: 120px;
-      height: 120px;
-      animation: rotation 20s linear infinite;
-    }
-    header img:hover { animation-duration: 4s; }
-    @keyframes rotation { to { transform: rotate(360deg); } }
 
-    /* MISE EN PAGE */
-    main { max-width: 550px; padding: 170px 30px 220px; }
-    main p { max-width: 400px; margin: 0 0 24px; }
-    main p:last-child { margin-bottom: 0; }
-    .mt-24 { margin-top: 24px; }
-    .etape { margin-bottom: 0; }
-    .etape + p { margin-top: 0; }
-    .retrait { margin-bottom: 0; }
-    .retrait + p { margin-top: 0; }
-    address { font-style: normal; }
+    @layer composants {
+      /* LOGO */
+      header {
+        position: fixed;
+        inset: 20px 0 auto 0;
+        display: flex;
+        justify-content: center;
+        z-index: 20;
+        pointer-events: none;
+      }
+      header img {
+        width: var(--logo);
+        height: var(--logo);
+        animation: rotation 20s linear infinite;
+      }
+      header img:hover { animation-duration: 4s; }
+      @keyframes rotation { to { transform: rotate(360deg); } }
 
-    /* ACCORDÉONS */
-    details { margin-bottom: 24px; }
-    details:last-child { margin-bottom: 0; }
-    details summary { cursor: pointer; list-style: none; }
-    details summary::-webkit-details-marker { display: none; }
-    details summary h3 {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      margin: 0;
-    }
-    .fleche {
-      margin-left: 12px;
-      display: inline-block;
-      transition: transform .2s;
-    }
-    details[open] .fleche { transform: rotate(90deg); }
-    details p { margin: 24px 0 0; }
-    details p + p { margin-top: 12px; }
+      /* MISE EN PAGE */
+      main { max-width: var(--largeur); padding: 170px 30px 220px; }
+      main p { max-width: 400px; margin: 0 0 var(--espace); }
+      .bloc-etape + .bloc-etape { margin-block-start: var(--espace); }
+      .bloc-etape p:last-child { margin-block-end: 0; }
+      address { font-style: normal; }
 
-    /* BOUTON WHATSAPP */
-    .bouton-whatsapp {
-      display: inline-block;
-      margin-top: 24px;
-      padding: 12px 16px;
-      border: 1px solid var(--encre);
-      font-size: 12px;
-    }
-    .bouton-whatsapp:hover { background: var(--encre); color: var(--fond); }
+      /* ACCORDÉONS */
+      details { margin-block-end: var(--espace); }
+      details:last-child { margin-block-end: 0; }
+      details summary { cursor: pointer; list-style: none; }
+      details summary::-webkit-details-marker { display: none; }
+      details summary h3 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .fleche {
+        margin-inline-start: var(--petit);
+        display: inline-block;
+        transition: transform .2s;
+      }
+      details[open] .fleche { transform: rotate(90deg); }
+      details p { margin: var(--espace) 0 0; }
+      details p + p { margin-block-start: var(--petit); }
 
-    /* BLOC FIXE COMMANDE */
-    .bloc-commande {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 30;
-      width: 200px;
-      padding: 12px;
-      background: var(--encre);
-      color: var(--fond);
-      font-size: 11px;
-      text-align: right;
-    }
-    .bloc-commande p { margin: 0; }
-    .bloc-commande p + p { margin-top: 8px; }
-    .bloc-commande .titre {
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--fond);
-    }
-    .bloc-commande a {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 8px 10px;
-      border: 1px solid var(--fond);
-    }
-    .bloc-commande a:hover { background: var(--fond); color: var(--encre); }
+      /* BOUTONS */
+      .bouton {
+        display: inline-block;
+        padding: var(--petit) 16px;
+        border: var(--bordure);
+        font-size: 12px;
+      }
+      .bouton:hover { background: var(--encre); color: var(--fond); }
 
-    /* MOBILE */
-    @media (max-width: 600px) {
-      main { padding: 170px 20px 220px; }
-      .bloc-commande { right: 10px; bottom: 10px; width: 180px; }
+      /* BLOC FIXE COMMANDE */
+      .bloc-commande {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 30;
+        width: 200px;
+        padding: var(--petit);
+        background: var(--encre);
+        color: var(--fond);
+        font-size: 11px;
+        text-align: right;
+      }
+      .bloc-commande p { margin: 0; }
+      .bloc-commande p + p { margin-block-start: 8px; }
+      .bloc-commande .titre {
+        padding-block-end: 6px;
+        border-block-end: var(--bordure-claire);
+      }
+      .bloc-commande .bouton {
+        margin-block-start: 8px;
+        padding: 8px 10px;
+        border-color: var(--fond);
+        font-size: 11px;
+      }
+      .bloc-commande .bouton:hover { background: var(--fond); color: var(--encre); }
+
+      /* MOBILE */
+      @media (max-width: 600px) {
+        main { padding: 170px 20px 220px; }
+        .bloc-commande { right: 10px; bottom: 10px; width: 180px; }
+      }
+
+      /* MOUVEMENT RÉDUIT */
+      @media (prefers-reduced-motion: reduce) {
+        header img { animation: none; }
+        .fleche { transition: none; }
+      }
+
+      /* IMPRESSION */
+      @media print {
+        header, .bloc-commande { display: none; }
+        main { padding: 0; max-width: none; }
+        body { background: #fff; }
+      }
     }
   </style>
 </head>
@@ -141,34 +181,38 @@
     <section>
       <h2>COMMENT ÇA MARCHE ? EN 3 ÉTAPES</h2>
 
-      <p class="etape">ÉTAPE 1. VOUS COMMANDEZ</p>
-      <p>Vous m'envoyez un message sur WhatsApp pour me dire ce que vous voulez.</p>
-      <p>C'est une pré-commande !</p>
+      <div class="bloc-etape">
+        <h3>ÉTAPE 1. VOUS COMMANDEZ</h3>
+        <p>Vous m'envoyez un message sur WhatsApp pour me dire ce que vous voulez.</p>
+        <p>C'est une pré-commande !</p>
+      </div>
 
-      <p class="etape mt-24">ÉTAPE 2. VOUS VENEZ CHERCHER</p>
-      <p>Vous venez chercher votre commande au fournil, à Kerléau, à Crac'h.</p>
+      <div class="bloc-etape">
+        <h3>ÉTAPE 2. VOUS VENEZ CHERCHER</h3>
+        <p>Vous venez chercher votre commande au fournil, à Kerléau, à Crac'h.</p>
+        <ul>
+          <li>Le mardi : retrait de <time datetime="17:00">17h</time> à <time datetime="19:00">19h</time><br>Commande avant : lundi avant 12h</li>
+          <li>Le vendredi : retrait de <time datetime="17:00">17h</time> à <time datetime="19:00">19h</time><br>Commande avant : jeudi avant 12h</li>
+        </ul>
+      </div>
 
-      <p class="retrait">Le mardi : retrait de 17h à 19h</p>
-      <p>Commande avant : lundi avant 12h</p>
-
-      <p class="retrait">Le vendredi : retrait de 17h à 19h</p>
-      <p>Commande avant : jeudi avant 12h</p>
-
-      <p class="etape">ÉTAPE 3. VOUS PAYEZ SUR PLACE</p>
-      <p>Vous payez quand vous venez chercher votre commande.</p>
+      <div class="bloc-etape">
+        <h3>ÉTAPE 3. VOUS PAYEZ SUR PLACE</h3>
+        <p>Vous payez quand vous venez chercher votre commande.</p>
+      </div>
     </section>
 
     <section>
       <h2>MES FABRICATIONS BOULANGÈRES À LA VENTE</h2>
 
-      <details>
+      <details name="fabrications">
         <summary><h3>01 / PAIN D'ÉPICES <span class="fleche">&gt;</span></h3></summary>
         <p>Pain d'épices maison</p>
         <p>Prix à venir</p>
         <p>Farine de tradition française, miel toutes fleurs, mélange d'épices maison</p>
       </details>
 
-      <details>
+      <details name="fabrications">
         <summary><h3>02 / GALETTE DES ROIS <span class="fleche">&gt;</span></h3></summary>
         <p>Galette des rois à la frangipane</p>
         <p>18 € / 6 pers.</p>
@@ -177,7 +221,7 @@
         <p>Cuisson bois</p>
       </details>
 
-      <details>
+      <details name="fabrications">
         <summary><h3>03 / PAIN DES DUNES <span class="fleche">&gt;</span></h3></summary>
         <p>Pain rond individuel inspiré par les pains du Moyen-Orient</p>
         <p>Farine de tradition : T65</p>
@@ -191,9 +235,9 @@
         <p>Prix : 2,30 € / pièce</p>
       </details>
 
-      <p class="mt-24">Vous avez choisi ?</p>
+      <p>Vous avez choisi ?</p>
       <p>Envoyez-moi votre commande.</p>
-      <a class="bouton-whatsapp" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">COMMANDER SUR WHATSAPP &gt;</a>
+      <a class="bouton" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">COMMANDER SUR WHATSAPP &gt;</a>
     </section>
 
     <section>
@@ -206,16 +250,16 @@
       </address>
     </section>
 
-    <section>
+    <footer>
       <p>Ce site a été créé en conscience avec l'aide de Meta AI et Github.</p>
-    </section>
+    </footer>
 
   </main>
 
   <aside class="bloc-commande" aria-label="Commander sur WhatsApp">
     <p class="titre">VOUS AVEZ CHOISI ?</p>
     <p>Envoyez-moi votre commande.</p>
-    <p><a href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">COMMANDER &gt;</a></p>
+    <p><a class="bouton" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">COMMANDER &gt;</a></p>
   </aside>
 
 </body>
