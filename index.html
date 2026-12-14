@@ -7,6 +7,7 @@
   <title>Le Fournil de Kerléau - Fabrication Boulangère</title>
   <meta name="description" content="Kerléau à Crac'h (56950) - Pain et pâtisserie boulangère">
   <meta name="theme-color" content="#F2E8CF">
+  <link rel="icon" href="assets/le-fournil-de-kerleau-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
@@ -27,136 +28,137 @@
   </script>
 
   <style>
-    @layer base, composants;
+    :root {
+      --fond: #F2E8CF;
+      --encre: #000;
+      --graisse-titre: 700;
+      --graisse-texte: 400;
+      --taille: 13px;
+      --taille-petite: 11px;
+      --interligne: 1.6;
+      --espace: 24px;
+      --espace-section: 48px;
+      --petit: 12px;
+      --mini: 8px;
+      --epaisseur: 1px;
+      --largeur: 550px;
+      --largeur-texte: 400px;
+      --logo: 120px;
+      --haut: 170px;
+      --bas: 220px;
+      --cote: 30px;
+      --cote-mobile: 20px;
+      --decalage: 20px;
+      --decalage-mobile: 10px;
+      --largeur-bloc: 200px;
+      --largeur-bloc-mobile: 180px;
+      color-scheme: light;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    body {
+      background: var(--fond);
+      color: var(--encre);
+      font: var(--graisse-texte) var(--taille)/var(--interligne) 'Source Code Pro', monospace;
+    }
+    ::selection { background: var(--encre); color: var(--fond); }
+    h1, h2, h3 { font-size: var(--taille); font-weight: var(--graisse-titre); text-wrap: balance; }
+    h2 {
+      padding-block-start: var(--petit);
+      border-block-start: var(--epaisseur) solid var(--encre);
+    }
+    p { text-wrap: pretty; }
+    a { color: inherit; text-decoration: none; font-weight: var(--graisse-titre); }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
+    ul { list-style: none; display: grid; gap: var(--petit); }
+    li { display: grid; }
 
-    @layer base {
-      :root {
-        --fond: #F2E8CF;
-        --encre: #000;
-        --graisse-titre: 700;
-        --graisse-texte: 400;
-        --taille: 13px;
-        --interligne: 1.6;
-        --espace: 24px;
-        --petit: 12px;
-        --largeur: 550px;
-        --logo: 120px;
-        --bordure: 1px solid var(--encre);
-        --bordure-claire: 1px solid var(--fond);
-      }
-      * { box-sizing: border-box; }
-      html, body { overflow-x: clip; }
-      body {
-        margin: 0;
-        background: var(--fond);
-        color: var(--encre);
-        font: var(--graisse-texte) var(--taille)/var(--interligne) 'Source Code Pro', monospace;
-      }
-      h1, h2, h3 { font-size: var(--taille); font-weight: var(--graisse-titre); margin: 0; }
-      h1 { margin-block-end: var(--espace); }
-      h2 {
-        margin-block: 48px var(--espace);
-        padding-block-start: var(--petit);
-        border-block-start: var(--bordure);
-      }
-      a { color: inherit; text-decoration: none; font-weight: var(--graisse-titre); }
-      a:focus-visible, summary:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
-      ul { list-style: none; margin: 0 0 var(--espace); padding: 0; }
-      li + li { margin-block-start: var(--petit); }
+    header {
+      position: fixed;
+      inset: var(--decalage) 0 auto 0;
+      display: flex;
+      justify-content: center;
+      z-index: 20;
+      pointer-events: none;
+    }
+    header img {
+      width: var(--logo);
+      aspect-ratio: 1;
+      animation: rotation 20s linear infinite;
+    }
+    @keyframes rotation { to { transform: rotate(360deg); } }
+
+    main {
+      max-width: var(--largeur);
+      padding: var(--haut) var(--cote) var(--espace-section);
+      display: grid;
+      gap: var(--espace-section);
+    }
+    main p, footer p { max-width: var(--largeur-texte); }
+    section { display: grid; gap: var(--espace); }
+    .bloc-etape { display: grid; gap: var(--petit); }
+    address { font-style: normal; }
+
+    details { display: grid; gap: var(--petit); }
+    details summary { cursor: pointer; list-style: none; }
+    details[open] summary { margin-block-end: var(--petit); }
+    details summary::-webkit-details-marker { display: none; }
+    details summary h3 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .fleche {
+      margin-inline-start: var(--petit);
+      display: inline-block;
+      transition: transform .2s;
+    }
+    details[open] .fleche { transform: rotate(90deg); }
+
+    .bouton {
+      display: inline-block;
+      padding: var(--mini) 10px;
+      border: var(--epaisseur) solid var(--fond);
+      font-size: var(--taille-petite);
+      font-weight: var(--graisse-titre);
+    }
+    .bouton:hover { background: var(--fond); color: var(--encre); }
+
+    .bloc-commande {
+      position: fixed;
+      right: var(--decalage);
+      bottom: var(--decalage);
+      z-index: 30;
+      width: var(--largeur-bloc);
+      padding: var(--petit);
+      background: var(--encre);
+      color: var(--fond);
+      font-size: var(--taille-petite);
+      text-align: right;
+      display: grid;
+      gap: var(--mini);
     }
 
-    @layer composants {
-      header {
-        position: fixed;
-        inset: 20px 0 auto 0;
-        display: flex;
-        justify-content: center;
-        z-index: 20;
-        pointer-events: none;
-      }
-      header img {
-        width: var(--logo);
-        height: var(--logo);
-        animation: rotation 20s linear infinite;
-      }
-      header img:hover { animation-duration: 4s; }
-      @keyframes rotation { to { transform: rotate(360deg); } }
+    footer {
+      max-width: var(--largeur);
+      padding: 0 var(--cote) var(--bas);
+    }
 
-      main { max-width: var(--largeur); padding: 170px 30px 220px; }
-      main p { max-width: 400px; margin: 0 0 var(--espace); font-weight: var(--graisse-texte); }
-      .bloc-etape + .bloc-etape { margin-block-start: var(--espace); }
-      .bloc-etape p:last-child { margin-block-end: 0; }
-      address { font-style: normal; font-weight: var(--graisse-texte); }
+    @media (max-width: 600px) {
+      main { padding: var(--haut) var(--cote-mobile) var(--espace-section); }
+      footer { padding: 0 var(--cote-mobile) var(--bas); }
+      .bloc-commande { right: var(--decalage-mobile); bottom: var(--decalage-mobile); width: var(--largeur-bloc-mobile); }
+    }
 
-      details { margin-block-end: var(--espace); }
-      details:last-child { margin-block-end: 0; }
-      details summary { cursor: pointer; list-style: none; }
-      details summary::-webkit-details-marker { display: none; }
-      details summary h3 {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .fleche {
-        margin-inline-start: var(--petit);
-        display: inline-block;
-        transition: transform .2s;
-      }
-      details[open] .fleche { transform: rotate(90deg); }
-      details p { margin: var(--espace) 0 0; }
-      details p + p { margin-block-start: var(--petit); }
+    @media (prefers-reduced-motion: reduce) {
+      header img { animation: none; }
+      .fleche { transition: none; }
+    }
 
-      .bouton {
-        display: inline-block;
-        padding: var(--petit) 16px;
-        border: var(--bordure);
-        font-size: 12px;
-        font-weight: var(--graisse-titre);
-      }
-      .bouton:hover { background: var(--encre); color: var(--fond); }
-
-      .bloc-commande {
-        position: fixed;
-        right: 20px;
-        bottom: 20px;
-        z-index: 30;
-        width: 200px;
-        padding: var(--petit);
-        background: var(--encre);
-        color: var(--fond);
-        font-size: 11px;
-        text-align: right;
-      }
-      .bloc-commande p { margin: 0; font-weight: var(--graisse-texte); }
-      .bloc-commande p + p { margin-block-start: 8px; }
-      .bloc-commande .titre {
-        padding-block-end: 6px;
-        border-block-end: var(--bordure-claire);
-        font-weight: var(--graisse-titre);
-      }
-      .bloc-commande .bouton {
-        margin-block-start: 8px;
-        padding: 8px 10px;
-        border-color: var(--fond);
-        font-size: 11px;
-      }
-      .bloc-commande .bouton:hover { background: var(--fond); color: var(--encre); }
-
-      @media (max-width: 600px) {
-        main { padding: 170px 20px 220px; }
-        .bloc-commande { right: 10px; bottom: 10px; width: 180px; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        header img { animation: none; }
-        .fleche { transition: none; }
-      }
-
-      @media print {
-        header, .bloc-commande { display: none; }
-        main { padding: 0; max-width: none; }
-        body { background: #fff; }
-      }
+    @media print {
+      header, .bloc-commande { display: none; }
+      main, footer { padding: 0; max-width: none; }
+      body { background: #fff; }
     }
   </style>
 </head>
@@ -164,14 +166,16 @@
 <body>
 
   <header>
-    <img src="assets/le-fournil-de-kerleau-logo.svg" alt="Kerléau" width="120" height="120">
+    <img src="assets/le-fournil-de-kerleau-logo.svg" alt="Le Fournil de Kerléau" width="120" height="120" fetchpriority="high" decoding="async">
   </header>
 
   <main>
 
-    <h1>BIENVENUE, AU FOURNIL DE KERLÉAU</h1>
-    <p>Ce micro-fournil a été créé pour les gens qui vivent autour, nos voisins et les ami(e)s. Je fabrique du pain au levain, des pâtisseries boulangères et des produits à base de pâte à pain (pizzas, focaccia...)</p>
-    <p>Il n'y a pas de boutique ouverte toute la journée. Il faut commander avant, puis venir chercher votre commande.</p>
+    <section>
+      <h1>BIENVENUE, AU FOURNIL DE KERLÉAU</h1>
+      <p>Ce micro-fournil a été créé pour les gens qui vivent autour, nos voisins et les ami(e)s. Je fabrique du pain au levain, des pâtisseries boulangères et des produits à base de pâte à pain (pizzas, focaccia...)</p>
+      <p>Il n'y a pas de boutique ouverte toute la journée. Il faut commander avant, puis venir chercher votre commande.</p>
+    </section>
 
     <section>
       <h2>COMMENT ÇA MARCHE ? EN 3 ÉTAPES</h2>
@@ -185,8 +189,8 @@
         <h3>ÉTAPE 2. VOUS VENEZ CHERCHER</h3>
         <p>Vous venez chercher votre commande au fournil, à Kerléau, à Crac'h.</p>
         <ul>
-          <li>Le mardi : retrait de <time datetime="17:00">17h</time> à <time datetime="19:00">19h</time><br>Commande avant : lundi avant 12h</li>
-          <li>Le vendredi : retrait de <time datetime="17:00">17h</time> à <time datetime="19:00">19h</time><br>Commande avant : jeudi avant 12h</li>
+          <li><span>Le mardi : retrait de <time datetime="17:00">17h</time> à <time datetime="19:00">19h</time></span><span>Commande avant : lundi avant <time datetime="12:00">12h</time></span></li>
+          <li><span>Le vendredi : retrait de <time datetime="17:00">17h</time> à <time datetime="19:00">19h</time></span><span>Commande avant : jeudi avant <time datetime="12:00">12h</time></span></li>
         </ul>
       </div>
 
@@ -228,10 +232,6 @@
         <p>Poids : 180 g</p>
         <p>Prix : 2,30 € / pièce</p>
       </details>
-
-      <p>Vous avez choisi ?</p>
-      <p>Envoyez-moi votre commande.</p>
-      <a class="bouton" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">COMMANDER SUR WHATSAPP &gt;</a>
     </section>
 
     <section>
@@ -244,15 +244,15 @@
       </address>
     </section>
 
-    <footer>
-      <p>Ce site a été créé en conscience avec l'aide de Meta AI et Github.</p>
-    </footer>
-
   </main>
+
+  <footer>
+    <p>Ce site a été créé en conscience avec l'aide de Meta AI et Github.</p>
+  </footer>
 
   <aside class="bloc-commande" aria-label="Commander sur WhatsApp">
     <p>Envoyez-moi votre commande.</p>
-    <p><a class="bouton" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">COMMANDER SUR WHATSAPP &gt;</a></p>
+    <a class="bouton" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">COMMANDER SUR WHATSAPP &gt;</a>
   </aside>
 
 </body>
