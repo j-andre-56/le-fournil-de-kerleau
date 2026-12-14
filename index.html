@@ -6,29 +6,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Le Fournil De Kerléau - Fabrication Boulangère</title>
   <meta name="description" content="Kerléau à Crac'h (56950) - Pain et pâtisserie boulangère">
-
-  <!-- TYPO -->
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
 
   <style>
-    /* --- 1. BASE --- */
-    :root {
-      --fond: #F2E8CF;
-      --encre: #000;
-    }
+    :root { --fond: #F2E8CF; --encre: #000; }
     * { box-sizing: border-box; }
-    html { overflow-x: hidden; }
+    html, body { overflow-x: hidden; }
     body {
       margin: 0;
       background: var(--fond);
       color: var(--encre);
-      font: 13px/1.6 'Source Code Pro', monospace;
-      overflow-x: hidden;
+      font: 500 13px/1.6 'Source Code Pro', monospace;
     }
     a { color: inherit; text-decoration: none; }
-    a:hover { font-weight: 500; }
+    h1, h2, h3 { font-size: 13px; font-weight: 500; margin: 0; }
+    h1 { margin-bottom: 24px; }
+    h2 {
+      margin: 48px 0 24px;
+      padding-top: 12px;
+      border-top: 1px solid var(--encre);
+    }
 
-    /* --- 2. LOGO --- */
+    /* LOGO */
     header {
       position: fixed;
       inset: 20px 0 auto 0;
@@ -40,86 +39,49 @@
     header img {
       width: 120px;
       height: 120px;
-      display: block;
       animation: rotation 20s linear infinite;
     }
     header img:hover { animation-duration: 4s; }
     @keyframes rotation { to { transform: rotate(360deg); } }
 
-    /* --- 3. MISE EN PAGE --- */
-    main {
-      max-width: 550px;
-      padding: 170px 30px 220px;
-    }
-    main p {
-      max-width: 400px;
-      margin: 0 0 24px;
-    }
+    /* MISE EN PAGE */
+    main { max-width: 550px; padding: 170px 30px 220px; }
+    main p { max-width: 400px; margin: 0 0 24px; }
     main p:last-child { margin-bottom: 0; }
+    address { font-style: normal; }
 
-    h1, h2, h3 { font-size: 13px; font-weight: 600; }
-    h1 { margin: 0 0 24px; }
-    h2 {
-      margin: 48px 0 24px;
-      padding-top: 12px;
-      border-top: 1px solid var(--encre);
-    }
-    h3 { margin: 0; }
-
-    /* --- 4. ACCORDÉONS --- */
-    details { margin: 0 0 24px; }
+    /* ACCORDÉONS */
+    details { margin-bottom: 24px; }
     details:last-child { margin-bottom: 0; }
-    details summary {
-      cursor: pointer;
-      list-style: none;
-      display: block;
-      padding: 0;
-      border: none;
-      background: none;
-    }
+    details summary { cursor: pointer; list-style: none; }
     details summary::-webkit-details-marker { display: none; }
     details summary h3 {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 0;
-      font-weight: 500;
     }
-    details summary .fleche {
-      font-size: 13px;
-      font-weight: 600;
+    .fleche {
       margin-left: 12px;
-      flex-shrink: 0;
       display: inline-block;
-      transition: transform 0.2s;
+      transition: transform .2s;
     }
-    details[open] summary .fleche { transform: rotate(90deg); }
-    details p { margin: 24px 0 0 0; }
+    details[open] .fleche { transform: rotate(90deg); }
+    details p { margin: 24px 0 0; }
     details p + p { margin-top: 12px; }
 
-    /* --- 5. BOUTON WHATSAPP --- */
-    .chevron {
-      font-size: 13px;
-      font-weight: 500;
-    }
+    /* BOUTON WHATSAPP */
     .btn-whatsapp {
       display: inline-block;
       margin-top: 24px;
       padding: 12px 16px;
       border: 1px solid var(--encre);
       font-size: 12px;
-      font-weight: 500;
     }
-    .btn-whatsapp:hover {
-      background: var(--encre);
-      color: var(--fond);
-    }
+    .btn-whatsapp:hover { background: var(--encre); color: var(--fond); }
     .btn-whatsapp:hover .chevron { color: var(--fond); }
 
-    address { font-style: normal; }
-
-    /* --- 6. ENCADRÉ NOIR / CUISSON SOLAIRE --- */
-    aside {
+    /* BLOC FIXE COMMANDE */
+    .bloc-commande {
       position: fixed;
       right: 20px;
       bottom: 20px;
@@ -131,59 +93,40 @@
       font-size: 11px;
       text-align: right;
     }
-    aside p { max-width: none; margin: 0; }
-    aside p + p { margin-top: 8px; }
-    aside .titre {
+    .bloc-commande p { margin: 0; }
+    .bloc-commande p + p { margin-top: 8px; }
+    .bloc-commande .titre {
       padding-bottom: 6px;
       border-bottom: 1px solid var(--fond);
     }
-    aside .source {
-      padding-top: 6px;
-      border-top: 1px solid var(--fond);
-      font-size: 9px;
-      opacity: .7;
-    }
-    #f-icon {
+    .bloc-commande a {
       display: inline-block;
-      vertical-align: middle;
-      margin-left: 6px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--fond);
     }
-    #f-icon svg {
-      width: 26px;
-      height: 26px;
-      display: none;
-    }
-    #f-icon svg.active { display: block; }
+    .bloc-commande a:hover { background: var(--fond); color: var(--encre); }
 
-    /* --- 7. MOBILE --- */
+    /* MOBILE */
     @media (max-width: 600px) {
       main { padding: 170px 20px 220px; }
-      aside {
-        right: 10px;
-        bottom: 10px;
-        width: 180px;
-        margin: 0;
-      }
-      #f-icon svg { width: 22px; height: 22px; }
+      .bloc-commande { right: 10px; bottom: 10px; width: 180px; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- LOGO -->
   <header>
     <img src="assets/le-fournil-de-kerleau-logo.svg" alt="Kerléau" width="120" height="120">
   </header>
 
   <main>
 
-    <!-- INTRO -->
     <h1>BIENVENUE, AU FOURNIL DE KERLÉAU</h1>
-    <p>J'ai crée ce micro-fournil pour les gens qui vivent autour. Je fabrique du pain au levain, des pâtisseries boulangères et des produits à base de pâte à pain (pizzas, focaccia...)</p>
+    <p>J'ai créé ce micro-fournil pour les gens qui vivent autour. Je fabrique du pain au levain, des pâtisseries boulangères et des produits à base de pâte à pain (pizzas, focaccia...)</p>
     <p>Il n'y a pas de boutique ouverte toute la journée. Il faut commander avant, puis venir chercher votre commande.</p>
 
-    <!-- COMMENT ÇA MARCHE -->
     <section>
       <h2>COMMENT ÇA MARCHE ? EN 3 ÉTAPES</h2>
 
@@ -204,7 +147,6 @@
       Vous payez quand vous venez chercher votre commande.</p>
     </section>
 
-    <!-- FABRICATIONS -->
     <section>
       <h2>MES FABRICATIONS BOULANGÈRES A LA VENTE</h2>
 
@@ -236,13 +178,11 @@
         </p>
       </details>
 
-      <!-- BOUTON UNIQUE -->
       <p style="margin-top: 24px;">Vous avez choisi ?<br>
       Envoyez-moi votre commande.</p>
       <a class="btn-whatsapp" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">COMMANDER SUR WHATSAPP <span class="chevron">&gt;</span></a>
     </section>
 
-    <!-- ADRESSE -->
     <section>
       <h2>EN SAVOIR +</h2>
       <address>
@@ -253,62 +193,17 @@
       </address>
     </section>
 
-    <!-- CRÉDIT -->
     <section>
       <p>Ce site a été créé en conscience avec l'aide de Meta AI et Github.</p>
     </section>
 
   </main>
 
-  <!-- ENCADRÉ NOIR -->
-  <aside aria-label="Données cuisson solaire">
-    <p class="titre">CUISSON SOLAIRE</p>
-    <p id="f-time">HEURE --:--:--</p>
-    <p>COUVERTURE NUAGEUSE
-      <span id="f-icon">
-        <svg id="icon-1" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5" aria-hidden="true"><g><circle cx="12" cy="12" r="4" fill="#F2E8CF" stroke="none"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></g></svg>
-        <svg id="icon-2" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="3.2" fill="#F2E8CF" stroke="none"/><path d="M9 3v1.5M3.5 9H5M13 9h1.5M5 5l1 1"/><path d="M10 19a2.5 2.5 0 0 1-.4-4.97A3.2 3.2 0 0 1 15.8 13.6 2.2 2.2 0 0 1 15.5 19Z" fill="#F2E8CF" stroke="none"/></svg>
-        <svg id="icon-3" viewBox="0 0 24 24" fill="none" stroke="#F2E8CF" stroke-width="1.5" aria-hidden="true"><circle cx="7.5" cy="7.5" r="2.8" fill="#F2E8CF" stroke="none"/><path d="M7.5 2.5v1.5M2.5 7.5H4M11.5 7.5h1.5M4 4l1 1"/><path d="M7 18.5a3.5 3.5 0 0 1-.6-6.95A4.2 4.2 0 0 1 14.6 11 3 3 0 0 1 15 18.5Z" fill="#F2E8CF" stroke="none"/></svg>
-        <svg id="icon-4" viewBox="0 0 24 24" fill="#F2E8CF" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.95A5 5 0 0 1 16.2 9.3 3.5 3.5 0 0 1 17 18Z"/></svg>
-      </span>
-    </p>
-    <p id="f-proba">PROBA. CUISSON --%</p>
-    <p class="source">SOURCE : OPEN-METEO</p>
+  <aside class="bloc-commande" aria-label="Commander sur WhatsApp">
+    <p class="titre">VOUS AVEZ CHOISI ?</p>
+    <p>Envoyez-moi votre commande.</p>
+    <p><a href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">COMMANDER &gt;</a></p>
   </aside>
-
-  <!-- SCRIPT MÉTÉO -->
-  <script>
-    const $ = id => document.getElementById(id);
-    const icones = ['icon-1', 'icon-2', 'icon-3', 'icon-4'];
-
-    const majHeure = () => {
-      const el = $('f-time');
-      if (el) el.textContent = 'HEURE ' + new Date().toLocaleTimeString('fr-FR');
-    };
-    majHeure();
-    setInterval(majHeure, 1000);
-
-    function majIcone(couverture) {
-      const index = couverture <= 25 ? 0 : couverture <= 50 ? 1 : couverture <= 75 ? 2 : 3;
-      const proba = [90, 60, 20, 0][index];
-      icones.forEach((id, i) => {
-        const svg = $(id);
-        if (svg) svg.classList.toggle('active', i === index);
-      });
-      const elProba = $('f-proba');
-      if (elProba) elProba.textContent = 'PROBA. CUISSON ' + proba + '%';
-    }
-
-    async function majMeteo() {
-      try {
-        const reponse = await fetch('https://api.open-meteo.com/v1/forecast?latitude=47.651201&longitude=-3.029765&current=cloud_cover&timezone=Europe%2FParis');
-        const data = await reponse.json();
-        majIcone(data.current.cloud_cover);
-      } catch { majIcone(50); }
-    }
-    majMeteo();
-    setInterval(majMeteo, 600000);
-  </script>
 
 </body>
 </html>
