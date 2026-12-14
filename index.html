@@ -40,7 +40,11 @@
       --espace-section: 48px;
       --petit: 12px;
       --mini: 8px;
+      --cote-bouton: 10px;
       --epaisseur: 1px;
+      --epaisseur-focus: 2px;
+      --duree: .2s;
+      --duree-rotation: 20s;
       --largeur: 550px;
       --largeur-texte: 400px;
       --logo: 120px;
@@ -69,7 +73,7 @@
     }
     p { text-wrap: pretty; }
     a { color: inherit; text-decoration: none; font-weight: var(--graisse-titre); }
-    a:focus-visible, summary:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
+    a:focus-visible, summary:focus-visible { outline: var(--epaisseur-focus) solid var(--encre); outline-offset: var(--epaisseur-focus); }
     ul { list-style: none; display: grid; gap: var(--petit); }
     li { display: grid; }
 
@@ -84,7 +88,7 @@
     header img {
       width: var(--logo);
       aspect-ratio: 1;
-      animation: rotation 20s linear infinite;
+      animation: rotation var(--duree-rotation) linear infinite;
     }
     @keyframes rotation { to { transform: rotate(360deg); } }
 
@@ -111,13 +115,13 @@
     .fleche {
       margin-inline-start: var(--petit);
       display: inline-block;
-      transition: transform .2s;
+      transition: transform var(--duree);
     }
     details[open] .fleche { transform: rotate(90deg); }
 
     .bouton {
       display: inline-block;
-      padding: var(--mini) 10px;
+      padding: var(--mini) var(--cote-bouton);
       border: var(--epaisseur) solid var(--fond);
       font-size: var(--taille-petite);
       font-weight: var(--graisse-titre);
