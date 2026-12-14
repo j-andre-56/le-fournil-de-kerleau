@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#F2E8CF">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
   {
@@ -33,7 +33,8 @@
       :root {
         --fond: #F2E8CF;
         --encre: #000;
-        --graisse: 600;
+        --graisse-titre: 600;
+        --graisse-texte: 400;
         --taille: 13px;
         --interligne: 1.6;
         --espace: 24px;
@@ -49,16 +50,16 @@
         margin: 0;
         background: var(--fond);
         color: var(--encre);
-        font: var(--graisse) var(--taille)/var(--interligne) 'Source Code Pro', monospace;
+        font: var(--graisse-texte) var(--taille)/var(--interligne) 'Source Code Pro', monospace;
       }
-      h1, h2, h3 { font-size: var(--taille); margin: 0; }
+      h1, h2, h3 { font-size: var(--taille); font-weight: var(--graisse-titre); margin: 0; }
       h1 { margin-block-end: var(--espace); }
       h2 {
         margin-block: 48px var(--espace);
         padding-block-start: var(--petit);
         border-block-start: var(--bordure);
       }
-      a { color: inherit; text-decoration: none; }
+      a { color: inherit; text-decoration: none; font-weight: var(--graisse-titre); }
       a:focus-visible, summary:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
       ul { list-style: none; margin: 0 0 var(--espace); padding: 0; }
       li + li { margin-block-start: var(--petit); }
@@ -84,10 +85,10 @@
 
       /* MISE EN PAGE */
       main { max-width: var(--largeur); padding: 170px 30px 220px; }
-      main p { max-width: 400px; margin: 0 0 var(--espace); }
+      main p { max-width: 400px; margin: 0 0 var(--espace); font-weight: var(--graisse-texte); }
       .bloc-etape + .bloc-etape { margin-block-start: var(--espace); }
       .bloc-etape p:last-child { margin-block-end: 0; }
-      address { font-style: normal; }
+      address { font-style: normal; font-weight: var(--graisse-texte); }
 
       /* ACCORDÉONS */
       details { margin-block-end: var(--espace); }
@@ -114,6 +115,7 @@
         padding: var(--petit) 16px;
         border: var(--bordure);
         font-size: 12px;
+        font-weight: var(--graisse-titre);
       }
       .bouton:hover { background: var(--encre); color: var(--fond); }
 
@@ -130,11 +132,12 @@
         font-size: 11px;
         text-align: right;
       }
-      .bloc-commande p { margin: 0; }
+      .bloc-commande p { margin: 0; font-weight: var(--graisse-texte); }
       .bloc-commande p + p { margin-block-start: 8px; }
       .bloc-commande .titre {
         padding-block-end: 6px;
         border-block-end: var(--bordure-claire);
+        font-weight: var(--graisse-titre);
       }
       .bloc-commande .bouton {
         margin-block-start: 8px;
