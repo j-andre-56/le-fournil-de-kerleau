@@ -56,9 +56,9 @@
     .bloc-etape { display: grid; gap: var(--petit); }
     address { font-style: normal; }
 
+    .fabrications { display: grid; gap: var(--petit); }
     details { display: grid; gap: var(--petit); }
     details summary { cursor: pointer; list-style: none; }
-    details ul { line-height: 1.4; margin-block: 0; }
     details[open] summary { margin-bottom: var(--petit); }
     details summary::-webkit-details-marker { display: none; }
     details summary h3 { display: flex; justify-content: space-between; align-items: center; }
@@ -129,46 +129,48 @@
     <section>
       <h2>LES FABRICATIONS BOULANGÈRES DU MOMENT</h2>
 
-      <details name="fabrications">
-        <summary><h3>01 / PAIN D'ÉPICES <span class="fleche">&gt;</span></h3></summary>
-        <p>Pain d'épices maison</p>
-        <ul>
-          <li>Farine de tradition "Label Rouge"</li>
-          <li>Miel toutes fleurs</li>
-          <li>Épices : Cannelle, anis, gingembre, cardamome, coriandre, girofle et badiane.</li>
-          <li>Cuisson four ventilé</li>
-          <li>Prix : 12 € / 500g</li>
-        </ul>
-      </details>
+      <div class="fabrications">
+        <details name="fabrications">
+          <summary><h3>01 / PAIN D'ÉPICES <span class="fleche">&gt;</span></h3></summary>
+          <p>Pain d'épices maison</p>
+          <ul>
+            <li>Farine de tradition "Label Rouge"</li>
+            <li>Miel toutes fleurs</li>
+            <li>Épices : Cannelle, anis, gingembre, cardamome, coriandre, girofle et badiane.</li>
+            <li>Cuisson four ventilé</li>
+            <li>Prix : 12 € / 500g</li>
+          </ul>
+        </details>
 
-      <details name="fabrications">
-        <summary><h3>02 / GALETTE DES ROIS <span class="fleche">&gt;</span></h3></summary>
-        <p>Galette des rois à la frangipane disponible à partir du 6 Janvier "Épiphanie" jusqu'à la fin du mois.</p>
-        <ul>
-          <li>Farine de tradition "Label Rouge"</li>
-          <li>Beurre de tourage doux "AOP Poitou Charentes"</li>
-          <li>Cuisson four ventilé</li>
-          <li>Prix : 18 € / 6 pers.</li>
-          <li>Prix : 22 € / 8 pers.</li>
-        </ul>
-        <p>Conseils : Consommer idéalement le jour même. 24h à température ambiante, bien couverte. Au-delà, 2 jours au réfrigérateur. 5 min au four à 150°C, pas de micro-ondes.</p>
-      </details>
+        <details name="fabrications">
+          <summary><h3>02 / GALETTE DES ROIS <span class="fleche">&gt;</span></h3></summary>
+          <p>Galette des rois à la frangipane disponible à partir du 6 Janvier "Épiphanie" jusqu'à la fin du mois.</p>
+          <ul>
+            <li>Farine de tradition "Label Rouge"</li>
+            <li>Beurre de tourage doux "AOP Poitou Charentes"</li>
+            <li>Cuisson four ventilé</li>
+            <li>Prix : 18 € / 6 pers.</li>
+            <li>Prix : 22 € / 8 pers.</li>
+          </ul>
+          <p>Conseils : Consommer idéalement le jour même. 24h à température ambiante, bien couverte. Au-delà, 2 jours au réfrigérateur. 5 min au four à 150°C, pas de micro-ondes.</p>
+        </details>
 
-      <details name="fabrications">
-        <summary><h3>03 / PAIN DES DUNES <span class="fleche">&gt;</span></h3></summary>
-        <p>Pain rond individuel inspiré par les pains du Moyen-Orient</p>
-        <ul>
-          <li>Farine de tradition "Label Rouge"</li>
-          <li>Semoule de blé dur très fine</li>
-          <li>Levure fraîche boulangère</li>
-          <li>Huile d'olive</li>
-          <li>Sel de Guérande</li>
-          <li>Hydra. 80%</li>
-          <li>Cuisson bois</li>
-          <li>180g pièce</li>
-          <li>Prix : 2,30 €</li>
-        </ul>
-      </details>
+        <details name="fabrications">
+          <summary><h3>03 / PAIN DES DUNES <span class="fleche">&gt;</span></h3></summary>
+          <p>Pain rond individuel inspiré par les pains du Moyen-Orient</p>
+          <ul>
+            <li>Farine de tradition "Label Rouge"</li>
+            <li>Semoule de blé dur très fine</li>
+            <li>Levure fraîche boulangère</li>
+            <li>Huile d'olive</li>
+            <li>Sel de Guérande</li>
+            <li>Hydra. 80%</li>
+            <li>Cuisson bois</li>
+            <li>180g pièce</li>
+            <li>Prix : 2,30 €</li>
+          </ul>
+        </details>
+      </div>
     </section>
 
     <section>
