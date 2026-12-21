@@ -9,19 +9,31 @@
   <link rel="icon" href="assets/le-fournil-de-kerleau-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
   <style>
-    :root { --fond:#F2E8CF; --encre:#000; --taille:13px; }
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body { background:var(--fond); color:var(--encre); font:400 var(--taille)/1.6 'Source Code Pro',monospace; }
-    ::selection { background:var(--encre); color:var(--fond); }
-    main { max-width:550px; padding:40px 30px 80px; display:grid; gap:48px; }
-    section { display:grid; gap:24px; }
-    h1, h2 { font-size:var(--taille); font-weight:600; }
-    h2 { padding-top:12px; border-top:1px solid var(--encre); }
-    input, button { width:100%; padding:12px; font:inherit; font-size:var(--taille); border:1px solid var(--encre); border-radius:0; background:transparent; color:var(--encre); }
-    button { background:var(--encre); color:var(--fond); cursor:pointer; font-weight:600; }
-    @media (max-width:600px) { main { padding:40px 20px 80px; } }
+    :root {
+      --fond: #F2E8CF;
+      --encre: #000;
+      --petit: 12px;
+      --espace: 24px;
+      --section: 48px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--fond); color: var(--encre); font: 13px/1.6 'Source Code Pro', monospace; }
+    ::selection { background: var(--encre); color: var(--fond); }
+    h1, h2 { font: inherit; }
+    h2 { padding-top: var(--petit); border-top: 1px solid var(--encre); }
+
+    main { max-width: 550px; padding: var(--section) 30px; display: grid; gap: var(--section); }
+    section { display: grid; gap: var(--espace); }
+
+    input, button { width: 100%; padding: var(--petit); font: inherit; border: 1px solid var(--encre); border-radius: 0; background: transparent; color: inherit; }
+    button { background: var(--encre); color: var(--fond); cursor: pointer; }
+    input:focus-visible, button:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
+
+    @media (max-width: 600px) {
+      main { padding: var(--section) 20px; }
+    }
   </style>
 </head>
 <body>
@@ -31,7 +43,7 @@
       <h1>RECETTES</h1>
     </section>
 
-    <!-- data-poids = poids cru d'1 pain -->
+    <!-- DUPLIQUER CE BLOC POUR UN AUTRE PAIN. data-poids = poids cru d'1 pain -->
     <section data-poids="1200">
       <h2>PAIN DE LA SEMAINE</h2>
       <div>
