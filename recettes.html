@@ -31,56 +31,55 @@
       <h1>RECETTES</h1>
     </section>
 
-    <!-- DUPLIQUER CE BLOC POUR UN AUTRE PAIN -->
-    <section>
+    <!-- data-poids = poids cru d'1 pain -->
+    <section data-poids="1200">
       <h2>PAIN DE LA SEMAINE</h2>
-      <p>
-        Farine T80 : 1000 g<br>
-        Eau : 850 g<br>
-        Sel : 20 g<br>
-        Levain : 500 g<br>
-        Total : 2370 g<br>
-        1 pain : 1200 g cru / 1000 g cuit
-      </p>
+      <div>
+        <p data-nom="Farine T80" data-qte="1000">Farine T80 : 1000 g</p>
+        <p data-nom="Eau" data-qte="850">Eau : 850 g</p>
+        <p data-nom="Sel" data-qte="20">Sel : 20 g</p>
+        <p data-nom="Levain" data-qte="500">Levain : 500 g</p>
+        <p>1 pain : 1200 g cru / 1000 g cuit</p>
+      </div>
       <p>Nombre de pains</p>
       <input type="number" placeholder="Ex : 12">
-      <!-- calculer(bouton, poids 1 pain, total recette, farine, eau, sel, levain) -->
-      <button onclick="calculer(this, 1200, 2370, 1000, 850, 20, 500)">CALCULER</button>
+      <button onclick="calculer(this)">CALCULER</button>
       <p class="resultat"></p>
     </section>
 
-<!-- DUPLIQUER CE BLOC POUR UN AUTRE PAIN -->
-    <section>
-      <h2>RAFRAICHI LEVAIN</h2>
-      <p>
-        Farine T80 : 1000 g<br>
-        Eau : 500 g<br>
-        Soucje : 500 g<br>
-        Levain : 500 g<br>
-        Total : 2370 g<br>
-        Poids pâte : 2000 g cru
-      </p>
-      <p>LEVAIN NECESSAIRE</p>
-      <input type="number" placeholder="Ex : 12">
-      <!-- calculer(bouton, poids 1 pain, total recette, farine, eau, sel, levain) -->
-      <button onclick="calculer(this, 1200, 2370, 1000, 850, 20, 500)">CALCULER</button>
+    <!-- data-poids="1" car on rentre directement des grammes -->
+    <section data-poids="1">
+      <h2>RAFRAÎCHI LEVAIN</h2>
+      <div>
+        <p data-nom="Farine T80" data-qte="1000">Farine T80 : 1000 g</p>
+        <p data-nom="Eau" data-qte="500">Eau : 500 g</p>
+        <p data-nom="Souche" data-qte="500">Souche : 500 g</p>
+      </div>
+      <p>Levain nécessaire (g)</p>
+      <input type="number" placeholder="Ex : 6000">
+      <button onclick="calculer(this)">CALCULER</button>
       <p class="resultat"></p>
     </section>
 
   </main>
 
 <script>
-function calculer(bouton, poidsPain, totalRecette, farine, eau, sel, levain) {
+function calculer(bouton) {
   let section = bouton.parentElement;
-  let pains = section.querySelector('input').value;
-  let total = pains * poidsPain;
+  let ingredients = section.querySelectorAll('[data-qte]');
 
-  section.querySelector('.resultat').innerHTML =
-    'Farine : ' + Math.round(total * farine / totalRecette) + ' g<br>' +
-    'Eau : ' + Math.round(total * eau / totalRecette) + ' g<br>' +
-    'Sel : ' + Math.round(total * sel / totalRecette) + ' g<br>' +
-    'Levain : ' + Math.round(total * levain / totalRecette) + ' g<br>' +
-    'Total pâte : ' + total + ' g';
+  let totalRecette = 0;
+  ingredients.forEach(i => totalRecette += Number(i.dataset.qte));
+
+  let total = section.querySelector('input').value * section.dataset.poids;
+
+  let texte = '';
+  ingredients.forEach(i => {
+    texte += i.dataset.nom + ' : ' + Math.round(total * i.dataset.qte / totalRecette) + ' g<br>';
+  });
+  texte += 'Total : ' + total + ' g';
+
+  section.querySelector('.resultat').innerHTML = texte;
 }
 </script>
 </body>
