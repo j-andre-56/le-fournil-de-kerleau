@@ -4,55 +4,31 @@
   <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculateur - Le Fournil de Kerléau</title>
+  <title>Recettes - Le Fournil de Kerléau</title>
   <meta name="theme-color" content="#F2E8CF">
   <link rel="icon" href="assets/le-fournil-de-kerleau-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --fond: #F2E8CF;
-      --encre: #000;
-      --taille: 13px;
-    }
+    :root { --fond:#F2E8CF; --encre:#000; --taille:13px; }
     * { margin:0; padding:0; box-sizing:border-box; }
-    body {
-      background: var(--fond);
-      color: var(--encre);
-      font: 400 var(--taille)/1.6 'Source Code Pro', monospace;
-    }
-    ::selection { background: var(--encre); color: var(--fond); }
-    main {
-      max-width: 550px;
-      padding: 40px 30px 80px;
-      display: grid;
-      gap: 48px;
-    }
+    body { background:var(--fond); color:var(--encre); font:400 var(--taille)/1.6 'Source Code Pro',monospace; }
+    ::selection { background:var(--encre); color:var(--fond); }
+    main { max-width:550px; padding:40px 30px 80px; display:grid; gap:48px; }
     section { display:grid; gap:24px; }
-    h1, h2 { font-size: var(--taille); font-weight:600; }
+    h1, h2 { font-size:var(--taille); font-weight:600; }
     h2 { padding-top:12px; border-top:1px solid var(--encre); }
-    input, button {
-      width:100%;
-      padding:12px;
-      font:inherit;
-      font-size: var(--taille);
-      border:1px solid var(--encre);
-      border-radius:0;
-      background:transparent;
-      color:var(--encre);
-    }
+    input, button { width:100%; padding:12px; font:inherit; font-size:var(--taille); border:1px solid var(--encre); border-radius:0; background:transparent; color:var(--encre); }
     button { background:var(--encre); color:var(--fond); cursor:pointer; font-weight:600; }
-    @media (max-width:600px) {
-      main { padding:40px 20px 80px; }
-    }
+    @media (max-width:600px) { main { padding:40px 20px 80px; } }
   </style>
 </head>
 <body>
   <main>
 
     <section>
-      <h1>CALCULATEUR</h1>
+      <h1>RECETTES</h1>
     </section>
 
     <section>
@@ -65,10 +41,7 @@
         Total : 2370 g<br>
         1 pain : 1200 g cru / 1000 g cuit
       </p>
-    </section>
-
-    <section>
-      <h2>NOMBRE DE PAINS</h2>
+      <p>Nombre de pains</p>
       <input id="pains" type="number" placeholder="Ex : 12">
       <button onclick="calculer()">CALCULER</button>
       <p id="resultat"></p>
