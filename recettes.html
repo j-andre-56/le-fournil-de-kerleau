@@ -39,10 +39,6 @@
 <body>
   <main>
 
-    <section>
-      <h1>RECETTES</h1>
-    </section>
-
     <!-- DUPLIQUER CE BLOC POUR UN AUTRE PAIN. data-poids = poids cru d'1 pain -->
     <section data-poids="1200">
       <h2>PAIN DE LA SEMAINE</h2>
@@ -69,6 +65,25 @@
       </div>
       <p>Levain nécessaire (g)</p>
       <input type="number" placeholder="Ex : 6000">
+      <button onclick="calculer(this)">CALCULER</button>
+      <p class="resultat"></p>
+    </section>
+
+     <!-- DUPLIQUER CE BLOC POUR UN AUTRE PAIN. data-poids = poids cru d'1 pain -->
+    <section data-poids="1032">
+      <h2>FOCCACIA</h2>
+      <div>
+        <p data-nom="Farine T65" data-qte="440">Farine T65 : 440 g</p>
+        <p data-nom="Blé noir" data-qte="55">Blé noir : 55 g</p>
+        <p data-nom="Pomme de terre" data-qte="150">Pomme de terre : 150 g</p>
+        <p data-nom="Sel" data-qte="12">Sel : 12 g</p>
+        <p data-nom="Levure" data-qte="10">Levure : 10 g</p>
+        <p data-nom="Eau" data-qte="240">Eau : 240 g</p>
+        <p data-nom="Bassinage" data-qte="90">Bassinage : 90 g</p>
+        <p>Total : 1032</p>
+      </div>
+      <p>Nombre de pains</p>
+      <input type="number" placeholder="Ex : 12">
       <button onclick="calculer(this)">CALCULER</button>
       <p class="resultat"></p>
     </section>
