@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; }
+  body { margin:0; background:#F2E8CF; color:#000; font-family:'Source Code Pro',monospace; }
+  .container { max-width:550px; padding:40px 30px 80px; }
+  h1 { font-size:14px; margin:0 0 30px; }
+  h2 { font-size:14px; margin:50px 0 12px; padding-top:12px; border-top:1px solid #000; }
+  label { display:block; font-size:14px; margin-bottom:10px; }
+  input { width:100%; padding:16px; font:inherit; font-size:24px; background:transparent; border:1px solid #000; border-radius:0; }
+  button { width:100%; padding:16px; margin-top:12px; font:inherit; font-size:14px; background:#000; color:#F2E8CF; border:1px solid #000; cursor:pointer; }
+  .ligne { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px dashed #000; font-size:16px; }
+  .total { font-weight:600; border-bottom:1px solid #000; }
+  .controle { margin-top:16px; font-size:13px; line-height:1.6; }
+  .erreur { color:#B00020; font-weight:600; }
+  p { font-size:14px; line-height:1.6; }
+</style>
+</head>
+<body>
+<main class="container">
+  <h1>CALCULATEUR</h1>
+
+  <!-- ===== SAISIE ===== -->
+  <label for="pains">Pain de la semaine - nombre de pains</label>
+  <input id="pains" type="text" inputmode="numeric" placeholder="Ex : 12">
+  <button id="calculer" type="button">CALCULER</button>
+
+  <!-- ===== RESULTAT ===== -->
+  <div id="resultat"></div>
+
+  <!-- ===== RECETTE DE REFERENCE ===== -->
+  <h2>RECETTE / 1 KG DE FARINE</h2>
+  <p>
+    Farine T80 : 1000 g<br>
+    Eau : 850 g<br>
+    Sel : 20 g<br>
+    Levain : 500 g<br>
+    Total pâte : 2370 g<br>
+    1 pain : 1200 g cru / 1000 g cuit
+  </p>
+</main>
+
+<script>
+  // ===== SOURCE UNIQUE : recette pour 1000 g de farine =====
+  const RECETTE = [
+    { nom: 'Farine T80', grammes: 1000 },
+    { nom: 'Eau',        grammes: 850 },
+    { nom: 'Sel',        grammes: 20 },
+    { nom: 'Levain',     grammes: 500 }
+  ];
+  const POIDS_PAIN_CRU = 1200; // grammes de pâte par pain
+  const TOTAL_RECETTE = RECETTE.reduce((somme, i) => somme + i.grammes, 0); // 2370
+
+  const champ = document.getElementById('pains');
+  const resultat = document.getElementById('resultat');
+
+  function calculer() {
+    // Nombre entier uniquement : pas de virgule, pas de lettre
+    const texte = champ.value.trim();
+    const nbPains = Number(texte);
+
+    if (!/^\d+$/.test(texte) || nbPains <= 0 || nbPains > 200) {
+      resultat.innerHTML = '<p class="controle erreur">Entre un nombre entier de pains, entre 1 et 200. Ex : 12</p>';
+      return;
+    }
+
+    const cibleGrammes = nbPains * POIDS_PAIN_CRU;
+    const facteur = cibleGrammes / TOTAL_RECETTE;
+
+    // Arrondi au gramme pour chaque ingrédient
+    const lignes = RECETTE.map(i => ({
+      nom: i.nom,
+      grammes: Math.round(i.grammes * facteur)
+    }));
+
+    // Correction d'arrondi sur la farine : le total doit tomber pile
+    const somme = lignes.reduce((s, i) => s + i.grammes, 0);
+    lignes[0].grammes += cibleGrammes - somme;
+
+    // Contrôles
+    const sommeFinale = lignes.reduce((s, i) => s + i.grammes, 0);
+    const controleOk = sommeFinale === cibleGrammes;
+
+    resultat.innerHTML =
+      '<h2>PESEES POUR ' + nbPains + ' PAIN' + (nbPains > 1 ? 'S' : '') + '</h2>' +
+      lignes.map(i =>
+        '<div class="ligne"><span>' + i.nom + '</span><span>' + i.grammes + ' g</span></div>'
+      ).join('') +
+      '<div class="ligne total"><span>Total pâte</span><span>' + sommeFinale + ' g</span></div>' +
+      '<p class="controle' + (controleOk ? '' : ' erreur') + '">' +
+        'Contrôle : ' + nbPains + ' x ' + POIDS_PAIN_CRU + ' = ' + cibleGrammes + ' g<br>' +
+        lignes.map(i => i.grammes).join(' + ') + ' = ' + sommeFinale + ' g ' +
+        (controleOk ? '✓' : 'ERREUR') +
+      '</p>';
+  }
+
+  document.getElementById('calculer').addEventListener('click', calculer);
+  champ.addEventListener('keydown', e => { if (e.key === 'Enter') calculer(); });
+</script>
+</body>
+</html>
