@@ -10,8 +10,9 @@
     * { box-sizing:border-box; }
   body { margin:0; background:#F2E8CF; color:#000; font-family:'Source Code Pro',monospace; font-size:14px; line-height:1.6; }
   .container { max-width:550px; padding:40px 30px 80px; }
-  h1, h2 { font-size:14px; font-weight:400; margin:0 0 30px; }
-  h2 { margin-top:50px; }
+  h1, h2 { font-size:14px; margin:0; }
+  h1 { font-weight:600; }
+  h2 { font-weight:400; margin-top:50px; }
   input, button { width:100%; padding:12px; font:inherit; font-size:14px; border:1px solid #000; border-radius:0; background:transparent; color:#000; }
   input { margin:10px 0; }
   button { background:#000; color:#F2E8CF; cursor:pointer; }
@@ -21,15 +22,14 @@
 </head>
 <body>
 <main class="container">
+
+  <!-- 1) TITRE -->
   <h1>CALCULATEUR</h1>
 
-  <label for="pains">Nombre de pains</label>
-  <input id="pains" type="number" placeholder="Ex : 12">
-  <button onclick="calculer()">CALCULER</button>
+  <!-- 2) PAIN DE LA SEMAINE -->
+  <h2>Pain de la semaine</h2>
 
-  <div id="resultat"></div>
-
-  <h2>RECETTE / 1 KG DE FARINE</h2>
+  <!-- 3) LA RECETTE -->
   <p>
     Farine T80 : 1000 g<br>
     Eau : 850 g<br>
@@ -38,6 +38,14 @@
     Total : 2370 g<br>
     1 pain : 1200 g cru / 1000 g cuit
   </p>
+
+  <!-- 4) LE CALCULATEUR -->
+  <h2>Nombre de pains</h2>
+  <input id="pains" type="number" placeholder="Ex : 12">
+  <button onclick="calculer()">CALCULER</button>
+
+  <div id="resultat"></div>
+
 </main>
 
 <script>
