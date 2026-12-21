@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/le-fournil-de-kerleau-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
   {
@@ -31,134 +31,55 @@
     :root {
       --fond: #F2E8CF;
       --encre: #000;
-      --graisse-titre: 600;
-      --graisse-texte: 400;
-      --taille: 13px;
-      --taille-petite: 11px;
-      --interligne: 1.6;
-      --espace: 24px;
-      --espace-section: 48px;
       --petit: 12px;
-      --mini: 8px;
-      --cote-bouton: 10px;
-      --epaisseur: 1px;
-      --epaisseur-focus: 2px;
-      --duree: .2s;
-      --duree-rotation: 20s;
-      --largeur: 550px;
-      --largeur-texte: 400px;
-      --logo: 120px;
-      --haut: 170px;
-      --bas: 220px;
-      --cote: 30px;
-      --cote-mobile: 20px;
-      --decalage: 20px;
-      --decalage-mobile: 10px;
-      --largeur-bloc: 200px;
-      --largeur-bloc-mobile: 180px;
-      color-scheme: light;
+      --espace: 24px;
+      --section: 48px;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { overflow-x: clip; }
-    body {
-      background: var(--fond);
-      color: var(--encre);
-      font: var(--graisse-texte) var(--taille)/var(--interligne) 'Source Code Pro', monospace;
-    }
+    body { background: var(--fond); color: var(--encre); font: 13px/1.6 'Source Code Pro', monospace; }
     ::selection { background: var(--encre); color: var(--fond); }
-    h1, h2, h3 { font-size: var(--taille); font-weight: var(--graisse-titre); text-wrap: balance; }
-    h2 {
-      padding-block-start: var(--petit);
-      border-block-start: var(--epaisseur) solid var(--encre);
-    }
+    h1, h2, h3 { font: inherit; text-wrap: balance; }
+    h2 { padding-top: var(--petit); border-top: 1px solid var(--encre); }
     p { text-wrap: pretty; }
-    a { color: inherit; text-decoration: none; font-weight: var(--graisse-titre); }
-    a:focus-visible, summary:focus-visible { outline: var(--epaisseur-focus) solid var(--encre); outline-offset: var(--epaisseur-focus); }
-    ul { list-style: none; display: grid; gap: 0; margin-block: var(--petit); }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
+    ul { list-style: none; margin-block: var(--petit); }
     li { display: grid; }
 
-    header {
-      position: fixed;
-      inset: var(--decalage) 0 auto 0;
-      display: flex;
-      justify-content: center;
-      z-index: 20;
-      pointer-events: none;
-    }
-    header img {
-      width: var(--logo);
-      aspect-ratio: 1;
-      animation: rotation var(--duree-rotation) linear infinite;
-    }
+    header { position: fixed; inset: 20px 0 auto 0; display: flex; justify-content: center; z-index: 20; pointer-events: none; }
+    header img { width: 120px; animation: rotation 20s linear infinite; }
     @keyframes rotation { to { transform: rotate(360deg); } }
 
-    main {
-      max-width: var(--largeur);
-      padding: var(--haut) var(--cote) var(--espace-section);
-      display: grid;
-      gap: var(--espace-section);
-    }
-    main p, footer p { max-width: var(--largeur-texte); }
+    main { max-width: 550px; padding: 170px 30px var(--section); display: grid; gap: var(--section); }
+    main p, footer p { max-width: 400px; }
     section { display: grid; gap: var(--espace); }
     .bloc-etape { display: grid; gap: var(--petit); }
     address { font-style: normal; }
 
     details { display: grid; gap: var(--petit); }
     details summary { cursor: pointer; list-style: none; }
-    details[open] summary { margin-block-end: var(--petit); }
+    details[open] summary { margin-bottom: var(--petit); }
     details summary::-webkit-details-marker { display: none; }
-    details summary h3 {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .fleche {
-      margin-inline-start: var(--petit);
-      display: inline-block;
-      transition: transform var(--duree);
-    }
+    details summary h3 { display: flex; justify-content: space-between; align-items: center; }
+    .fleche { margin-left: var(--petit); transition: transform .2s; }
     details[open] .fleche { transform: rotate(90deg); }
 
-    .bouton {
-      display: inline-block;
-      padding: var(--mini) var(--cote-bouton);
-      border: var(--epaisseur) solid var(--fond);
-      font-size: var(--taille-petite);
-      font-weight: var(--graisse-titre);
-    }
+    .bouton { display: inline-block; padding: var(--petit); border: 1px solid var(--fond); font-size: 11px; }
     .bouton:hover { background: var(--fond); color: var(--encre); }
 
-    .bloc-commande {
-      position: fixed;
-      right: var(--decalage);
-      bottom: var(--decalage);
-      z-index: 30;
-      width: var(--largeur-bloc);
-      padding: var(--petit);
-      background: var(--encre);
-      color: var(--fond);
-      font-size: var(--taille-petite);
-      text-align: right;
-      display: grid;
-      gap: var(--mini);
-    }
+    .bloc-commande { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 200px; padding: var(--petit); background: var(--encre); color: var(--fond); font-size: 11px; text-align: right; display: grid; gap: var(--petit); }
 
-    footer {
-      max-width: var(--largeur);
-      padding: 0 var(--cote) var(--bas);
-    }
+    footer { max-width: 550px; padding: 0 30px 220px; }
 
     @media (max-width: 600px) {
-      main { padding: var(--haut) var(--cote-mobile) var(--espace-section); }
-      footer { padding: 0 var(--cote-mobile) var(--bas); }
-      .bloc-commande { right: var(--decalage-mobile); bottom: var(--decalage-mobile); width: var(--largeur-bloc-mobile); }
+      main { padding: 170px 20px var(--section); }
+      footer { padding: 0 20px 220px; }
+      .bloc-commande { right: 10px; bottom: 10px; width: 180px; }
     }
-
     @media (prefers-reduced-motion: reduce) {
       header img { animation: none; }
       .fleche { transition: none; }
     }
-
     @media print {
       header, .bloc-commande { display: none; }
       main, footer { padding: 0; max-width: none; }
@@ -170,7 +91,7 @@
 <body>
 
   <header>
-    <img src="assets/le-fournil-de-kerleau-logo.svg" alt="Le Fournil de Kerléau" width="120" height="120" fetchpriority="high" decoding="async">
+    <img src="assets/le-fournil-de-kerleau-logo.svg" alt="Le Fournil de Kerléau" width="120" height="120" fetchpriority="high">
   </header>
 
   <main>
@@ -209,12 +130,13 @@
 
       <details name="fabrications">
         <summary><h3>01 / PAIN D'ÉPICES <span class="fleche">&gt;</span></h3></summary>
-        <p>Pain d'épices maison</p><ul>
-          <li><span>Farine de tradition "Label Rouge"</span></li>
-          <li><span>Miel toutes fleurs</span></li>
-          <li><span>Épices : Cannelle, anis, gingembre, cardamome, coriandre, girofle et badiane. </span></li>
-          <li><span>Cuisson four ventilé</span></li>
-          <li><span>Prix : 12 € / 500g</span></li>
+        <p>Pain d'épices maison</p>
+        <ul>
+          <li>Farine de tradition "Label Rouge"</li>
+          <li>Miel toutes fleurs</li>
+          <li>Épices : Cannelle, anis, gingembre, cardamome, coriandre, girofle et badiane.</li>
+          <li>Cuisson four ventilé</li>
+          <li>Prix : 12 € / 500g</li>
         </ul>
       </details>
 
@@ -222,27 +144,29 @@
         <summary><h3>02 / GALETTE DES ROIS <span class="fleche">&gt;</span></h3></summary>
         <p>Galette des rois à la frangipane disponible à partir du 6 Janvier "Épiphanie" jusqu'à la fin du mois.</p>
         <ul>
-          <li><span>Farine de tradition "Label Rouge"</span></li>
-          <li><span>Beurre de tourage doux "AOP Poitou Charentes"</span></li>
-          <li><span>Cuisson four ventilé</span></li>
-          <li><span>Prix : 18 € / 6 pers.</span></li>
-          <li><span>Prix : 22 € / 8 pers.</span></li>
+          <li>Farine de tradition "Label Rouge"</li>
+          <li>Beurre de tourage doux "AOP Poitou Charentes"</li>
+          <li>Cuisson four ventilé</li>
+          <li>Prix : 18 € / 6 pers.</li>
+          <li>Prix : 22 € / 8 pers.</li>
         </ul>
         <p>Conseils : Consommer idéalement le jour même. 24h à température ambiante, bien couverte. Au-delà, 2 jours au réfrigérateur. 5 min au four à 150°C, pas de micro-ondes.</p>
       </details>
 
       <details name="fabrications">
         <summary><h3>03 / PAIN DES DUNES <span class="fleche">&gt;</span></h3></summary>
-        <p>Pain rond individuel inspiré par les pains du Moyen-Orient</p><ul>
-        <li><span>Farine de tradition "Label Rouge"</span></li>
-        <li><span>Semoule de blé dur très fine</span></li>
-        <li><span>Levure fraîche boulangère</span></li>
-        <li><span>Huile d'olive</span></li>
-        <li><span>Sel de Guérande</span></li>
-        <li><span>Hydra. 80%</span></li>
-        <li><span>Cuisson bois</span></li>
-        <li><span>180g pièce</span></li>
-        <li><span>Prix : 2,30 €</span></li></ul>
+        <p>Pain rond individuel inspiré par les pains du Moyen-Orient</p>
+        <ul>
+          <li>Farine de tradition "Label Rouge"</li>
+          <li>Semoule de blé dur très fine</li>
+          <li>Levure fraîche boulangère</li>
+          <li>Huile d'olive</li>
+          <li>Sel de Guérande</li>
+          <li>Hydra. 80%</li>
+          <li>Cuisson bois</li>
+          <li>180g pièce</li>
+          <li>Prix : 2,30 €</li>
+        </ul>
       </details>
     </section>
 
@@ -259,7 +183,7 @@
   </main>
 
   <footer>
-   <p>Ce site a été créé en conscience avec l'aide de Meta AI et <a href="recettes.html" style="font-weight:400" aria-label="Calculateur">Github</a>.</p>
+    <p>Ce site a été créé en conscience avec l'aide de Meta AI et <a href="recettes.html" aria-label="Calculateur">Github</a>.</p>
   </footer>
 
   <aside class="bloc-commande" aria-label="Commander sur WhatsApp">
