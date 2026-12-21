@@ -49,7 +49,7 @@
         <p data-nom="Levain" data-qte="500">Levain : 500 g</p>
         <p>Total : 2370 g</p>
       </div>
-      <p>Indiquer le nombre de pain (1 pain : 1200 g)</p>
+      <p>Indiquer le nombre de pain nécessaire (1 pain : 1200 g)</p>
       <input type="number" placeholder="Ex : 12">
       <button onclick="calculer(this)">CALCULER</button>
       <p class="resultat"></p>
@@ -83,7 +83,7 @@
         <p data-nom="Bassinage" data-qte="180">Bassinage : 180 g</p>
         <p>Total : 2070</p>
       </div>
-      <p>Indiquer la qtité de levain en (g) (1 bac gastro : 1100 g ou 2 pers : 250 g)</p>
+      <p>Indiquer la qtité de levain en (g) nécessaire (1 bac gastro : 1100 g ou 2 pers : 250 g)</p>
       <input type="number" placeholder="Ex : 1100">
       <button onclick="calculer(this)">CALCULER</button>
       <p class="resultat"></p>
@@ -100,7 +100,7 @@
         <p data-nom="Huile d'olive" data-qte="50">Huile d'olive : 50 g</p>
         <p>Total : 1723</p>
       </div>
-      <p>Indiquer la qtité de pâton (1 pâton : 210 g)</p>
+      <p>Indiquer la qtité de pâton nécessaire (1 pâton : 210 g)</p>
       <input type="number" placeholder="Ex : 10">
       <button onclick="calculer(this)">CALCULER</button>
       <p class="resultat"></p>
@@ -118,8 +118,24 @@
         <p data-nom="Oeufs" data-qte="200">Eau : 200 g (4 unités)</p>
         <p>Total : 705</p>
       </div>
-      <p>Indiquer la qtité de choux (1 Choux : 15g)</p>
+      <p>Indiquer la qtité de choux nécessaire(1 Choux : 15g)</p>
       <input type="number" placeholder="Ex : 100">
+      <button onclick="calculer(this)">CALCULER</button>
+      <p class="resultat"></p>
+    </section>
+
+    <!-- data-poids="370" car on rentre directement le nombre de galette -->
+    <section data-poids="370">
+      <h2>GALETTE DES ROIS (6 PERS.)</h2>
+      <div>
+        <p data-nom="Beurre de tourage" data-qte="250">Beurre de tourage : 125 g</p>
+        <p data-nom="Farine T45" data-qte="160">Farine T45 : 160 g</p>
+        <p data-nom="Eau" data-qte="160">Eau : 80 g</p>
+        <p data-nom="Sel" data-qte="5">Sel : 5 g</p>
+        <p>Total : 370</p>
+      </div>
+      <p>Indiquer le nombre de galette nécessaire (1 galette : 370 g) Attention ! Toujours un nbre paire</p>
+      <input type="number" placeholder="Ex : 10">
       <button onclick="calculer(this)">CALCULER</button>
       <p class="resultat"></p>
     </section>
