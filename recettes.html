@@ -39,8 +39,8 @@
 <body>
   <main>
 
-    <!-- DUPLIQUER CE BLOC POUR UN AUTRE PAIN. data-poids = poids cru d'1 pain -->
-    <section data-poids="1200">
+    <!-- data-poids="1" car on rentre directement des grammes -->
+    <section data-poids="1">
       <h2>PAIN DE LA SEMAINE</h2>
       <div>
         <p data-nom="Farine T80" data-qte="1000">Farine T80 : 1000 g</p>
@@ -69,7 +69,7 @@
       <p class="resultat"></p>
     </section>
 
-     <!-- DUPLIQUER CE BLOC POUR UN AUTRE PAIN. data-poids = poids cru d'1 pain -->
+     <!-- data-poids="1" car on rentre directement des grammes -->
     <section data-poids="1">
       <h2>FOCCACIA</h2>
       <div>
@@ -83,8 +83,9 @@
         <p data-nom="Bassinage" data-qte="180">Bassinage : 180 g</p>
         <p>Total : 2070</p>
       </div>
-      <p>Poids de pâte</p>
-      <input type="number" placeholder="Ex : 1000">
+      <p>1 bac gastro : 1100 g</p>
+      <p>2 pers. : 250 g</p>
+      <input type="number" placeholder="Ex : 1100">
       <button onclick="calculer(this)">CALCULER</button>
       <p class="resultat"></p>
     </section>
