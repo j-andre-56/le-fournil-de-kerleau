@@ -31,6 +31,7 @@
       <h1>RECETTES</h1>
     </section>
 
+    <!-- DUPLIQUER CE BLOC POUR UN AUTRE PAIN -->
     <section>
       <h2>PAIN DE LA SEMAINE</h2>
       <p>
@@ -42,28 +43,25 @@
         1 pain : 1200 g cru / 1000 g cuit
       </p>
       <p>Nombre de pains</p>
-      <input id="pains" type="number" placeholder="Ex : 12">
-      <button onclick="calculer()">CALCULER</button>
-      <p id="resultat"></p>
+      <input type="number" placeholder="Ex : 12">
+      <!-- calculer(bouton, poids 1 pain, total recette, farine, eau, sel, levain) -->
+      <button onclick="calculer(this, 1200, 2370, 1000, 850, 20, 500)">CALCULER</button>
+      <p class="resultat"></p>
     </section>
 
   </main>
 
 <script>
-function calculer() {
-  let pains = document.getElementById('pains').value;
-  let total = pains * 1200;
+function calculer(bouton, poidsPain, totalRecette, farine, eau, sel, levain) {
+  let section = bouton.parentElement;
+  let pains = section.querySelector('input').value;
+  let total = pains * poidsPain;
 
-  let farine = Math.round(total * 1000 / 2370);
-  let eau    = Math.round(total * 850 / 2370);
-  let sel    = Math.round(total * 20 / 2370);
-  let levain = Math.round(total * 500 / 2370);
-
-  document.getElementById('resultat').innerHTML =
-    'Farine T80 : ' + farine + ' g<br>' +
-    'Eau : ' + eau + ' g<br>' +
-    'Sel : ' + sel + ' g<br>' +
-    'Levain : ' + levain + ' g<br>' +
+  section.querySelector('.resultat').innerHTML =
+    'Farine : ' + Math.round(total * farine / totalRecette) + ' g<br>' +
+    'Eau : ' + Math.round(total * eau / totalRecette) + ' g<br>' +
+    'Sel : ' + Math.round(total * sel / totalRecette) + ' g<br>' +
+    'Levain : ' + Math.round(total * levain / totalRecette) + ' g<br>' +
     'Total pâte : ' + total + ' g';
 }
 </script>
