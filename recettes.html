@@ -1,52 +1,80 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculateur</title>
-<meta name="robots" content="noindex, nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
-<style>
-    * { box-sizing:border-box; }
-  body { margin:0; background:#F2E8CF; color:#000; font-family:'Source Code Pro',monospace; font-size:14px; line-height:1.6; }
-  .container { max-width:550px; padding:40px 30px 80px; }
-  h1, h2 { font-size:14px; margin:0; }
-  h1 { font-weight:600; }
-  h2 { font-weight:400; margin-top:50px; }
-  input, button { width:100%; padding:12px; font:inherit; font-size:14px; border:1px solid #000; border-radius:0; background:transparent; color:#000; }
-  input { margin:10px 0; }
-  button { background:#000; color:#F2E8CF; cursor:pointer; }
-  #resultat { margin-top:30px; }
-  p { margin:0; }
-</style>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculateur - Le Fournil de Kerléau</title>
+  <meta name="theme-color" content="#F2E8CF">
+  <link rel="icon" href="assets/le-fournil-de-kerleau-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fond: #F2E8CF;
+      --encre: #000;
+      --taille: 13px;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--fond);
+      color: var(--encre);
+      font: 400 var(--taille)/1.6 'Source Code Pro', monospace;
+    }
+    ::selection { background: var(--encre); color: var(--fond); }
+    main {
+      max-width: 550px;
+      padding: 40px 30px 80px;
+      display: grid;
+      gap: 48px;
+    }
+    section { display:grid; gap:24px; }
+    h1, h2 { font-size: var(--taille); font-weight:600; }
+    h2 { padding-top:12px; border-top:1px solid var(--encre); }
+    input, button {
+      width:100%;
+      padding:12px;
+      font:inherit;
+      font-size: var(--taille);
+      border:1px solid var(--encre);
+      border-radius:0;
+      background:transparent;
+      color:var(--encre);
+    }
+    button { background:var(--encre); color:var(--fond); cursor:pointer; font-weight:600; }
+    @media (max-width:600px) {
+      main { padding:40px 20px 80px; }
+    }
+  </style>
 </head>
 <body>
-<main class="container">
+  <main>
 
-  <!-- 1) TITRE -->
-  <h1>CALCULATEUR</h1>
+    <section>
+      <h1>CALCULATEUR</h1>
+    </section>
 
-  <!-- 2) PAIN DE LA SEMAINE -->
-  <h2>LE PAIN DE LA SEMAINE</h2>
+    <section>
+      <h2>PAIN DE LA SEMAINE</h2>
+      <p>
+        Farine T80 : 1000 g<br>
+        Eau : 850 g<br>
+        Sel : 20 g<br>
+        Levain : 500 g<br>
+        Total : 2370 g<br>
+        1 pain : 1200 g cru / 1000 g cuit
+      </p>
+    </section>
 
-  <!-- 3) LA RECETTE -->
-  <p>
-    Farine T80 : 1000 g<br>
-    Eau : 850 g<br>
-    Sel : 20 g<br>
-    Levain : 500 g<br>
-    Total : 2370 g<br>
-    1 pain : 1200 g cru / 1000 g cuit
-  </p>
+    <section>
+      <h2>NOMBRE DE PAINS</h2>
+      <input id="pains" type="number" placeholder="Ex : 12">
+      <button onclick="calculer()">CALCULER</button>
+      <p id="resultat"></p>
+    </section>
 
-  <!-- 4) LE CALCULATEUR -->
-  <h2>Nombre de pains</h2>
-  <input id="pains" type="number" placeholder="Ex : 12">
-  <button onclick="calculer()">CALCULER</button>
-
-  <div id="resultat"></div>
-
-</main>
+  </main>
 
 <script>
 function calculer() {
