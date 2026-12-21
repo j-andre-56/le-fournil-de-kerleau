@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>Le Fournil de Kerléau - Fabrication Boulangère</title>
   <meta name="description" content="Kerléau à Crac'h (56950) - Pain et pâtisserie boulangère">
   <meta name="theme-color" content="#F2E8CF">
@@ -28,6 +28,7 @@
   </script>
 
   <style>
+    /* ---------- Base ---------- */
     :root {
       --fond: #F2E8CF;
       --encre: #000;
@@ -38,6 +39,7 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: var(--fond); color: var(--encre); font: 13px/1.6 'Source Code Pro', monospace; }
     ::selection { background: var(--encre); color: var(--fond); }
+
     h1, h2, h3 { font: inherit; text-wrap: balance; }
     h1, h2 { padding-top: var(--petit); border-top: 1px solid var(--encre); }
     p { text-wrap: pretty; }
@@ -45,38 +47,43 @@
     a:focus-visible, summary:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
     ul { list-style: none; margin-block: var(--petit); }
     li { display: grid; }
+    address { font-style: normal; }
 
+    /* ---------- Logo ---------- */
     header { position: fixed; inset: 20px 0 auto 0; display: flex; justify-content: center; z-index: 20; pointer-events: none; }
     header img { width: 120px; animation: rotation 20s linear infinite; }
     @keyframes rotation { to { transform: rotate(360deg); } }
 
+    /* ---------- Mise en page ---------- */
     main { max-width: 550px; padding: 170px 30px var(--section); display: grid; gap: var(--section); }
     main p, footer p { max-width: 400px; }
     section { display: grid; gap: var(--espace); }
     .bloc-etape { display: grid; gap: var(--petit); }
-    address { font-style: normal; }
+    footer { max-width: 550px; padding: 0 30px 220px; }
 
+    /* ---------- Fabrications ---------- */
     .fabrications { display: grid; gap: var(--petit); }
     details { display: grid; gap: var(--petit); }
     details summary { cursor: pointer; list-style: none; }
-    details[open] summary { margin-bottom: var(--petit); }
     details summary::-webkit-details-marker { display: none; }
     details summary h3 { display: flex; justify-content: space-between; align-items: center; }
+    details[open] summary { margin-bottom: var(--petit); }
     .fleche { margin-left: var(--petit); transition: transform .2s; }
     details[open] .fleche { transform: rotate(90deg); }
 
+    /* ---------- Bloc commande ---------- */
+    .bloc-commande { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 200px; padding: var(--petit); background: var(--encre); color: var(--fond); font-size: 11px; text-align: right; display: grid; gap: var(--petit); }
     .bouton { display: inline-block; padding: var(--petit); border: 1px solid var(--fond); font-size: 11px; }
     .bouton:hover { background: var(--fond); color: var(--encre); }
 
-    .bloc-commande { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 200px; padding: var(--petit); background: var(--encre); color: var(--fond); font-size: 11px; text-align: right; display: grid; gap: var(--petit); }
-
-    footer { max-width: 550px; padding: 0 30px 220px; }
-
+    /* ---------- Mobile ---------- */
     @media (max-width: 600px) {
       main { padding: 170px 20px var(--section); }
       footer { padding: 0 20px 220px; }
       .bloc-commande { right: 10px; bottom: 10px; width: 180px; }
     }
+
+    /* ---------- Accessibilité et impression ---------- */
     @media (prefers-reduced-motion: reduce) {
       header img { animation: none; }
       .fleche { transition: none; }
