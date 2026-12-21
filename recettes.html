@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>Recettes - Le Fournil de Kerléau</title>
   <meta name="theme-color" content="#F2E8CF">
   <link rel="icon" href="assets/le-fournil-de-kerleau-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
+
   <style>
+    /* ---------- Base ---------- */
     :root {
       --fond: #F2E8CF;
       --encre: #000;
@@ -24,22 +26,26 @@
     h1, h2 { font: inherit; }
     h2 { padding-top: var(--petit); border-top: 1px solid var(--encre); }
 
+    /* ---------- Mise en page ---------- */
     main { max-width: 550px; padding: var(--section) 30px; display: grid; gap: var(--section); }
     section { display: grid; gap: var(--espace); }
 
+    /* ---------- Calculateur ---------- */
     input, button { width: 100%; padding: var(--petit); font: inherit; border: 1px solid var(--encre); border-radius: 0; background: transparent; color: inherit; }
     button { background: var(--encre); color: var(--fond); cursor: pointer; }
     input:focus-visible, button:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
 
+    /* ---------- Mobile ---------- */
     @media (max-width: 600px) {
       main { padding: var(--section) 20px; }
     }
   </style>
 </head>
+
 <body>
   <main>
 
-    <!-- data-poids="1200" Poids de pâte -->
+    <!-- data-poids="1200" : poids de pâte d'1 pain, on rentre un nombre de pains -->
     <section data-poids="1200">
       <h2>PAIN DE LA SEMAINE</h2>
       <div>
@@ -55,7 +61,7 @@
       <p class="resultat"></p>
     </section>
 
-    <!-- data-poids="1" car on rentre directement des grammes -->
+    <!-- data-poids="1" : on rentre directement des grammes -->
     <section data-poids="1">
       <h2>RAFRAÎCHI LEVAIN</h2>
       <div>
@@ -69,7 +75,7 @@
       <p class="resultat"></p>
     </section>
 
-     <!-- data-poids="1" car on rentre directement des grammes -->
+    <!-- data-poids="1" : on rentre directement des grammes -->
     <section data-poids="1">
       <h2>FOCACCIA</h2>
       <div>
@@ -88,8 +94,8 @@
       <button onclick="calculer(this)">CALCULER</button>
       <p class="resultat"></p>
     </section>
-    
- <!-- data-poids="210" car on rentre directement le nombre de pâtons -->
+
+    <!-- data-poids="210" : on rentre un nombre de pâtons -->
     <section data-poids="210">
       <h2>PIZZAS</h2>
       <div>
@@ -106,7 +112,7 @@
       <p class="resultat"></p>
     </section>
 
-    <!-- data-poids="15" car on rentre directement le nombre de choux -->
+    <!-- data-poids="15" : on rentre un nombre de choux -->
     <section data-poids="15">
       <h2>PÂTE A CHOUX</h2>
       <div>
@@ -124,7 +130,7 @@
       <p class="resultat"></p>
     </section>
 
-    <!-- data-poids="370" car on rentre directement le nombre de galette -->
+    <!-- data-poids="370" : on rentre un nombre de galettes -->
     <section data-poids="370">
       <h2>GALETTE DES ROIS (6 PERS.)</h2>
       <div>
@@ -140,7 +146,7 @@
       <p class="resultat"></p>
     </section>
 
-    <!-- data-poids="485" car on rentre directement le nombre de galette -->
+    <!-- data-poids="485" : on rentre un nombre de galettes -->
     <section data-poids="485">
       <h2>GALETTE DES ROIS (8 PERS.)</h2>
       <div>
@@ -155,27 +161,27 @@
       <button onclick="calculer(this)">CALCULER</button>
       <p class="resultat"></p>
     </section>
-    
+
   </main>
 
-<script>
-function calculer(bouton) {
-  let section = bouton.parentElement;
-  let ingredients = section.querySelectorAll('[data-qte]');
+  <script>
+    function calculer(bouton) {
+      let section = bouton.parentElement;
+      let ingredients = section.querySelectorAll('[data-qte]');
 
-  let totalRecette = 0;
-  ingredients.forEach(i => totalRecette += Number(i.dataset.qte));
+      let totalRecette = 0;
+      ingredients.forEach(i => totalRecette += Number(i.dataset.qte));
 
-  let total = section.querySelector('input').value * section.dataset.poids;
+      let total = section.querySelector('input').value * section.dataset.poids;
 
-  let texte = '';
-  ingredients.forEach(i => {
-    texte += i.dataset.nom + ' : ' + Math.round(total * i.dataset.qte / totalRecette) + ' g<br>';
-  });
-  texte += 'Total : ' + total + ' g';
+      let texte = '';
+      ingredients.forEach(i => {
+        texte += i.dataset.nom + ' : ' + Math.round(total * i.dataset.qte / totalRecette) + ' g<br>';
+      });
+      texte += 'Total : ' + total + ' g';
 
-  section.querySelector('.resultat').innerHTML = texte;
-}
-</script>
+      section.querySelector('.resultat').innerHTML = texte;
+    }
+  </script>
 </body>
 </html>
