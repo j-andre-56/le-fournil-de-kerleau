@@ -21,8 +21,10 @@
     input { font: inherit; font-size: 20px; text-align: center; width: 90px; padding: 8px; background: none; border: 1px solid var(--encre); color: inherit; }
     input:focus { outline: none; background: var(--encre); color: var(--fond); }
     .resultat { font-size: 64px; line-height: 1; text-align: center; padding-top: var(--petit); }
-    .legende { text-align: center; }
-    .alerte { text-align: center; min-height: 1.6em; }
+    .legende, .alerte { text-align: center; }
+    .alerte { min-height: 1.6em; }
+    button { font: inherit; font-size: 11px; padding: var(--petit); background: none; border: 1px solid var(--encre); color: inherit; cursor: pointer; }
+    button:hover, button:active { background: var(--encre); color: var(--fond); }
   </style>
 </head>
 <body>
@@ -31,33 +33,66 @@
 
     <section>
       <h2>TEMPÉRATURE DE BASE</h2>
-      <label>Pâte visée (°C) <input type="number" inputmode="decimal" id="tb-visee" value="23"></label>
-      <label>Farine (°C) <input type="number" inputmode="decimal" id="tb-farine" value="20"></label>
-      <label>Pièce (°C) <input type="number" inputmode="decimal" id="tb-piece" value="20"></label>
-      <p class="resultat" id="tb-resultat">--°C</p>
+      <label>Pâte visée (°C) <input type="number" inputmode="decimal" id="visee"></label>
+      <label>Farine (°C) <input type="number" inputmode="decimal" id="farine-temp"></label>
+      <label>Eau dans le bol (% farine) <input type="number" inputmode="decimal" id="eau-pct"></label>
+      <label>Levain (% farine) <input type="number" inputmode="decimal" id="levain-pct"></label>
+      <label>Levain (°C) <input type="number" inputmode="decimal" id="levain-temp"></label>
+      <label>Chauffe des mains (°C) <input type="number" inputmode="decimal" id="chauffe"></label>
+      <p class="resultat" id="resultat">--°C</p>
       <p class="legende">température de l'eau</p>
-      <p class="alerte" id="tb-alerte"></p>
+      <p class="alerte" id="alerte"></p>
+      <button type="button" id="defauts">REVENIR À MES RÉGLAGES</button>
     </section>
   </main>
 
   <script>
-    const champs = ['tb-visee', 'tb-farine', 'tb-piece']
-      .map(id => document.getElementById(id));
-    const resultat = document.getElementById('tb-resultat');
-    const alerte = document.getElementById('tb-alerte');
+    // Tes réglages de base
+    const DEFAUTS = {
+      'visee': 23,        // pâte visée, pousse lente
+      'farine-temp': 20,
+      'eau-pct': 85,      // eau versée dans le bol
+      'levain-pct': 40,   // levain pâteux
+      'levain-temp': 4,   // levain du frigo
+      'chauffe': 1        // pétrissage à la main
+    };
 
-    function calculerTB() {
-      const [visee, farine, piece] = champs.map(c => Number(c.value) || 0);
-      // TB = 3 x pâte visée, moins 1°C pour le pétrissage à la main
-      const eau = Math.round(3 * visee - farine - piece - 1);
-      resultat.textContent = eau + '°C';
+    const champs = {};
+    Object.keys(DEFAUTS).forEach(id => {
+      champs[id] = document.getElementById(id);
+      champs[id].value = DEFAUTS[id];
+    });
+    const resultat = document.getElementById('resultat');
+    const alerte = document.getElementById('alerte');
+
+    function calculer() {
+      const v = {};
+      Object.keys(DEFAUTS).forEach(id => {
+        v[id] = Number(champs[id].value) || 0;
+      });
+
+      // Pour 100 de farine : eau-pct d'eau, levain-pct de levain froid
+      const masseTotale = 100 + v['eau-pct'] + v['levain-pct'];
+      const eau = (masseTotale * v['visee']
+                   - 100 * v['farine-temp']
+                   - v['levain-pct'] * v['levain-temp']) / v['eau-pct']
+                  - v['chauffe'];
+
+      const arrondi = Math.round(eau);
+      resultat.textContent = arrondi + '°C';
       alerte.textContent =
-        eau > 38 ? '⚠ trop chaud pour le levain, vise une pâte plus fraîche' :
-        eau < 5  ? '⚠ eau glacée, quelques glaçons feront l\u2019affaire' : '';
+        arrondi > 38 ? '⚠ trop chaud pour le levain, sors-le du frigo plus tôt' :
+        arrondi < 5  ? '⚠ eau glacée, quelques glaçons feront l\u2019affaire' : '';
     }
 
-    champs.forEach(c => c.addEventListener('input', calculerTB));
-    calculerTB();
+    Object.values(champs).forEach(c => c.addEventListener('input', calculer));
+
+    document.getElementById('defauts').addEventListener('click', () => {
+      Object.keys(DEFAUTS).forEach(id => { champs[id].value = DEFAUTS[id]; });
+      calculer();
+    });
+
+    calculer();
   </script>
 </body>
 </html>
