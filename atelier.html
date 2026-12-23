@@ -6,22 +6,32 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Atelier - Le Fournil de Kerléau</title>
   <meta name="theme-color" content="#F2E8CF">
+  <link rel="icon" href="assets/le-fournil-de-kerleau-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
   <style>
-    :root { --fond: #F2E8CF; --encre: #000; }
+    :root {
+      --fond: #F2E8CF;
+      --encre: #000;
+      --petit: 12px;
+      --espace: 24px;
+      --section: 48px;
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: var(--fond); color: var(--encre); font: 13px/1.6 'Source Code Pro', monospace; }
-    main { max-width: 550px; padding: 30px 20px 60px; display: grid; gap: 24px; }
-    h1 { font: inherit; padding-top: 12px; border-top: 1px solid var(--encre); }
-    section { display: grid; gap: 12px; }
-    label { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    input, select { font: inherit; text-align: center; padding: 8px; background: none; border: 1px solid var(--encre); color: inherit; }
-    input { font-size: 20px; width: 90px; }
+    ::selection { background: var(--encre); color: var(--fond); }
+    main { max-width: 550px; padding: 30px 20px 60px; display: grid; gap: var(--section); }
+    h1 { font: inherit; padding-top: var(--petit); border-top: 1px solid var(--encre); }
+    section { display: grid; gap: var(--petit); }
+    label { display: flex; justify-content: space-between; align-items: center; gap: var(--petit); }
+    input, select { font: inherit; text-align: center; width: 90px; padding: 8px; background: none; border: 1px solid var(--encre); color: inherit; }
+    select { width: auto; }
     input:focus, select:focus { outline: none; background: var(--encre); color: var(--fond); }
-    .resultat { font-size: clamp(96px, 28vw, 160px); line-height: 0.9; text-align: center; padding: 24px 0 12px; }
+    .resultat { font-size: clamp(96px, 28vw, 160px); line-height: 0.9; text-align: center; padding: var(--espace) 0 var(--petit); }
     .legende, .alerte { text-align: center; }
     .alerte { min-height: 1.6em; }
-    button { font: inherit; font-size: 11px; padding: 12px; background: none; border: 1px solid var(--encre); color: inherit; cursor: pointer; }
+    button { font: inherit; padding: var(--petit); background: none; border: 1px solid var(--encre); color: inherit; cursor: pointer; }
     button:hover, button:active { background: var(--encre); color: var(--fond); }
   </style>
 </head>
