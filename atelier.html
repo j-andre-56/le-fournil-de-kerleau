@@ -59,6 +59,15 @@
       <p class="sortie">Hydra. <span id="r-eau">-- g</span></p>
       <p class="sortie">Total <span id="r-total" aria-live="polite">-- g</span></p>
     </section>
+
+    <section>
+      <h2>SEL</h2>
+      <label>Eau versée (g) <input type="number" inputmode="decimal" id="sel-eau" value="850"></label>
+      <label>Levain (g) <input type="number" inputmode="decimal" id="sel-levain" value="400"></label>
+      <label>Concentration (%) <input type="number" inputmode="decimal" step="0.1" id="sel-pct" value="2"></label>
+      <p class="sortie">Eau totale <span id="sel-eau-totale">-- g</span></p>
+      <p class="sortie">Sel <span id="sel-resultat" aria-live="polite">-- g</span></p>
+    </section>
   </main>
 
   <script>
@@ -122,6 +131,21 @@
 
     souche.addEventListener('input', calculerRafraichi);
     calculerRafraichi();
+
+    // Sel : concentration dans l'eau totale, levain pâteux à 60 % d'hydratation
+    const selChamps = ['sel-eau', 'sel-levain', 'sel-pct']
+      .map(id => document.getElementById(id));
+
+    function calculerSel() {
+      const [eau, levain, pct] = selChamps.map(c => Number(c.value) || 0);
+      const eauTotale = eau + levain * 60 / 160;
+
+      document.getElementById('sel-eau-totale').textContent = Math.round(eauTotale) + ' g';
+      document.getElementById('sel-resultat').textContent = Math.round(eauTotale * pct / 100) + ' g';
+    }
+
+    selChamps.forEach(c => c.addEventListener('input', calculerSel));
+    calculerSel();
   </script>
 </body>
 </html>
