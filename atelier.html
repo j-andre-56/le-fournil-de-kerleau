@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -16,166 +15,49 @@
     body { background: var(--fond); color: var(--encre); font: 13px/1.6 'Source Code Pro', monospace; }
     main { max-width: 550px; padding: 30px 20px 60px; display: grid; gap: var(--espace); }
     h1 { font: inherit; padding-top: var(--petit); border-top: 1px solid var(--encre); }
-    button { font: inherit; font-size: 11px; padding: var(--petit); background: none; border: 1px solid var(--encre); color: inherit; cursor: pointer; }
-    button:hover, button:active { background: var(--encre); color: var(--fond); }
-    .minuteur { border: 1px solid var(--encre); padding: var(--espace); display: grid; gap: var(--petit); }
-    .minuteur input { font: inherit; text-transform: uppercase; background: none; border: none; border-bottom: 1px dotted var(--encre); color: inherit; width: 100%; padding-bottom: 4px; }
-    .minuteur input:focus { outline: none; border-bottom-style: solid; }
-    .temps { font-size: 56px; line-height: 1; text-align: center; padding: var(--petit) 0; }
-    .rangee { display: flex; gap: 8px; }
-    .rangee button { flex: 1; }
-    .demarrer { background: var(--encre); color: var(--fond); }
-    .demarrer:hover, .demarrer:active { background: var(--fond); color: var(--encre); }
-    .termine { background: var(--encre); color: var(--fond); }
-    .termine input { color: var(--fond); border-bottom-color: var(--fond); }
-    .termine button { border-color: var(--fond); }
-    .termine .temps { animation: clignote 1s steps(2) infinite; }
-    @keyframes clignote { 50% { opacity: 0; } }
-    .supprimer { border: none; padding: 4px; text-align: right; font-size: 11px; }
-    .supprimer:hover { background: none; color: inherit; text-decoration: underline; }
+    section { border: 1px solid var(--encre); padding: var(--espace); display: grid; gap: var(--petit); }
+    h2 { font: inherit; }
+    label { display: flex; justify-content: space-between; align-items: center; gap: var(--petit); }
+    input { font: inherit; font-size: 20px; text-align: center; width: 90px; padding: 8px; background: none; border: 1px solid var(--encre); color: inherit; }
+    input:focus { outline: none; background: var(--encre); color: var(--fond); }
+    .resultat { font-size: 64px; line-height: 1; text-align: center; padding-top: var(--petit); }
+    .legende { text-align: center; }
+    .alerte { text-align: center; min-height: 1.6em; }
   </style>
 </head>
 <body>
   <main>
-    <h1>ATELIER / MINUTEURS</h1>
-    <div id="liste" style="display:grid; gap:24px;"></div>
-    <button type="button" id="ajouter">+ AJOUTER UN MINUTEUR</button>
+    <h1>ATELIER</h1>
+
+    <section>
+      <h2>TEMPÉRATURE DE BASE</h2>
+      <label>Pâte visée (°C) <input type="number" inputmode="decimal" id="tb-visee" value="23"></label>
+      <label>Farine (°C) <input type="number" inputmode="decimal" id="tb-farine" value="20"></label>
+      <label>Pièce (°C) <input type="number" inputmode="decimal" id="tb-piece" value="20"></label>
+      <p class="resultat" id="tb-resultat">--°C</p>
+      <p class="legende">température de l'eau</p>
+      <p class="alerte" id="tb-alerte"></p>
+    </section>
   </main>
 
   <script>
-    const liste = document.getElementById('liste');
-    let minuteurs = JSON.parse(localStorage.getItem('minuteurs') || 'null') || [
-      { nom: 'Pousse', duree: 3600 },
-      { nom: 'Pointage', duree: 5400 },
-      { nom: 'Cuisson', duree: 2100 }
-    ];
-    let audio = null;
+    const champs = ['tb-visee', 'tb-farine', 'tb-piece']
+      .map(id => document.getElementById(id));
+    const resultat = document.getElementById('tb-resultat');
+    const alerte = document.getElementById('tb-alerte');
 
-    function sauvegarder() {
-      localStorage.setItem('minuteurs', JSON.stringify(
-        minuteurs.map(m => ({ nom: m.nom, duree: m.duree }))
-      ));
+    function calculerTB() {
+      const [visee, farine, piece] = champs.map(c => Number(c.value) || 0);
+      // TB = 3 x pâte visée, moins 1°C pour le pétrissage à la main
+      const eau = Math.round(3 * visee - farine - piece - 1);
+      resultat.textContent = eau + '°C';
+      alerte.textContent =
+        eau > 38 ? '⚠ trop chaud pour le levain, vise une pâte plus fraîche' :
+        eau < 5  ? '⚠ eau glacée, quelques glaçons feront l\u2019affaire' : '';
     }
 
-    function formater(s) {
-      s = Math.max(s, 0);
-      const h = String(Math.floor(s / 3600)).padStart(2, '0');
-      const m = String(Math.floor(s % 3600 / 60)).padStart(2, '0');
-      const sec = String(s % 60).padStart(2, '0');
-      return h + ':' + m + ':' + sec;
-    }
-
-    function alarme() {
-      if (!audio) return;
-      for (let i = 0; i < 5; i++) {
-        const osc = audio.createOscillator();
-        const gain = audio.createGain();
-        osc.frequency.value = 880;
-        gain.gain.value = 0.25;
-        osc.connect(gain).connect(audio.destination);
-        osc.start(audio.currentTime + i * 0.6);
-        osc.stop(audio.currentTime + i * 0.6 + 0.4);
-      }
-      if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]);
-    }
-
-    function creerCarte(m, index) {
-      m.reste = m.duree;
-      m.fin = null;
-      m.intervalle = null;
-
-      const carte = document.createElement('section');
-      carte.className = 'minuteur';
-      carte.innerHTML =
-        '<input value="' + m.nom + '" aria-label="Nom du minuteur">' +
-        '<p class="temps">' + formater(m.reste) + '</p>' +
-        '<div class="rangee">' +
-          '<button data-min="-10">-10</button><button data-min="-1">-1</button>' +
-          '<button data-min="1">+1</button><button data-min="10">+10</button>' +
-        '</div>' +
-        '<div class="rangee">' +
-          '<button class="demarrer">DÉMARRER &gt;</button>' +
-          '<button class="reset">RESET</button>' +
-        '</div>' +
-        '<button class="supprimer">supprimer</button>';
-
-      const affichage = carte.querySelector('.temps');
-      const bouton = carte.querySelector('.demarrer');
-      const champNom = carte.querySelector('input');
-
-      champNom.addEventListener('input', () => { m.nom = champNom.value; sauvegarder(); });
-
-      carte.querySelectorAll('[data-min]').forEach(b => {
-        b.addEventListener('click', () => {
-          if (m.intervalle) return;
-          m.duree = Math.max(60, m.duree + Number(b.dataset.min) * 60);
-          m.reste = m.duree;
-          carte.classList.remove('termine');
-          affichage.textContent = formater(m.reste);
-          sauvegarder();
-        });
-      });
-
-      bouton.addEventListener('click', () => {
-        // Débloque le son au premier toucher, sinon le navigateur refuse l'alarme
-        if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
-        if (audio.state === 'suspended') audio.resume();
-
-        if (m.intervalle) {
-          clearInterval(m.intervalle);
-          m.intervalle = null;
-          bouton.textContent = 'REPRENDRE >';
-          return;
-        }
-        carte.classList.remove('termine');
-        m.fin = Date.now() + m.reste * 1000;
-        bouton.textContent = 'PAUSE';
-        m.intervalle = setInterval(() => {
-          m.reste = Math.round((m.fin - Date.now()) / 1000);
-          affichage.textContent = formater(m.reste);
-          if (m.reste <= 0) {
-            clearInterval(m.intervalle);
-            m.intervalle = null;
-            m.reste = m.duree;
-            bouton.textContent = 'DÉMARRER >';
-            carte.classList.add('termine');
-            affichage.textContent = formater(m.reste);
-            alarme();
-          }
-        }, 250);
-      });
-
-      carte.querySelector('.reset').addEventListener('click', () => {
-        clearInterval(m.intervalle);
-        m.intervalle = null;
-        m.reste = m.duree;
-        bouton.textContent = 'DÉMARRER >';
-        carte.classList.remove('termine');
-        affichage.textContent = formater(m.reste);
-      });
-
-      carte.querySelector('.supprimer').addEventListener('click', () => {
-        clearInterval(m.intervalle);
-        minuteurs.splice(index, 1);
-        sauvegarder();
-        afficherTout();
-      });
-
-      return carte;
-    }
-
-    function afficherTout() {
-      liste.innerHTML = '';
-      minuteurs.forEach((m, i) => liste.appendChild(creerCarte(m, i)));
-    }
-
-    document.getElementById('ajouter').addEventListener('click', () => {
-      minuteurs.push({ nom: 'Nouveau', duree: 1800 });
-      sauvegarder();
-      afficherTout();
-    });
-
-    afficherTout();
+    champs.forEach(c => c.addEventListener('input', calculerTB));
+    calculerTB();
   </script>
 </body>
 </html>
