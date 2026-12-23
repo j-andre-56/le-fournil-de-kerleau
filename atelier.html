@@ -6,24 +6,22 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Atelier - Le Fournil de Kerléau</title>
   <meta name="theme-color" content="#F2E8CF">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
   <style>
-    :root { --fond: #F2E8CF; --encre: #000; --petit: 12px; --espace: 24px; }
+    :root { --fond: #F2E8CF; --encre: #000; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: var(--fond); color: var(--encre); font: 13px/1.6 'Source Code Pro', monospace; }
-    main { max-width: 550px; padding: 30px 20px 60px; display: grid; gap: var(--espace); }
-    h1 { font: inherit; padding-top: var(--petit); border-top: 1px solid var(--encre); }
-    section { border: 1px solid var(--encre); padding: var(--espace); display: grid; gap: var(--petit); }
-    label { display: flex; justify-content: space-between; align-items: center; gap: var(--petit); }
-    input, select { font: inherit; font-size: 20px; text-align: center; width: 90px; padding: 8px; background: none; border: 1px solid var(--encre); color: inherit; }
-    select { width: auto; font-size: 13px; }
+    main { max-width: 550px; padding: 30px 20px 60px; display: grid; gap: 24px; }
+    h1 { font: inherit; padding-top: 12px; border-top: 1px solid var(--encre); }
+    section { display: grid; gap: 12px; }
+    label { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    input, select { font: inherit; text-align: center; padding: 8px; background: none; border: 1px solid var(--encre); color: inherit; }
+    input { font-size: 20px; width: 90px; }
     input:focus, select:focus { outline: none; background: var(--encre); color: var(--fond); }
-    .resultat { font-size: 64px; line-height: 1; text-align: center; padding-top: var(--petit); }
+    .resultat { font-size: clamp(96px, 28vw, 160px); line-height: 0.9; text-align: center; padding: 24px 0 12px; }
     .legende, .alerte { text-align: center; }
     .alerte { min-height: 1.6em; }
-    button { font: inherit; font-size: 11px; padding: var(--petit); background: none; border: 1px solid var(--encre); color: inherit; cursor: pointer; }
+    button { font: inherit; font-size: 11px; padding: 12px; background: none; border: 1px solid var(--encre); color: inherit; cursor: pointer; }
     button:hover, button:active { background: var(--encre); color: var(--fond); }
   </style>
 </head>
@@ -75,6 +73,12 @@
       Object.keys(DEFAUTS).forEach(id => {
         v[id] = Number(champs[id].value) || 0;
       });
+
+      if (!v['eau-pct']) {
+        resultat.textContent = '--°C';
+        alerte.textContent = '';
+        return;
+      }
 
       // Pour 100 de farine : eau-pct d'eau, levain-pct de levain froid
       const masseTotale = 100 + v['eau-pct'] + v['levain-pct'];
