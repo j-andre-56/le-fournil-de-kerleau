@@ -1,1 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Recettes - Le Fournil de Kerléau</title>
+  <meta name="theme-color" content="#F2E8CF">
+  <link rel="icon" href="assets/le-fournil-de-kerleau-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
 
+  <style>
+    /* ---------- Base ---------- */
+    :root {
+      --fond: #F2E8CF;
+      --encre: #000;
+      --petit: 12px;
+      --espace: 24px;
+      --section: 48px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--fond); color: var(--encre); font: 13px/1.6 'Source Code Pro', monospace; }
+    ::selection { background: var(--encre); color: var(--fond); }
+    h1, h2 { font: inherit; }
+    h2 { padding-top: var(--petit); border-top: 1px solid var(--encre); }
+
+    /* ---------- Mise en page ---------- */
+    main { max-width: 550px; padding: var(--section) 30px; display: grid; gap: var(--section); }
+    section { display: grid; gap: var(--espace); }
+
+    /* ---------- Calculateur ---------- */
+    input, button { width: 100%; padding: var(--petit); font: inherit; border: 1px solid var(--encre); border-radius: 0; background: transparent; color: inherit; }
+    button { background: var(--encre); color: var(--fond); cursor: pointer; }
+    input:focus-visible, button:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 600px) {
+      main { padding: var(--section) 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+
+    <!-- data-poids="1200" : poids de pâte d'1 pain, on rentre un nombre de pains -->
+    <section data-poids="1200">
+      <h2>PAIN DE LA SEMAINE</h2>
+      <div>
+        <p data-nom="Farine T80" data-qte="1000">Farine T80 : 1000 g</p>
+        <p data-nom="Eau" data-qte="850">Eau : 850 g</p>
+        <p data-nom="Sel" data-qte="20">Sel : 20 g</p>
+        <p data-nom="Levain" data-qte="500">Levain : 500 g</p>
+        <p>Total : 2370 g</p>
+      </div>
+      <p>Indiquer le nombre de pains nécessaire (1 pain : 1200 g)</p>
+      <input type="number" placeholder="Ex : 12">
+      <button onclick="calculer(this)">CALCULER</button>
+      <p class="resultat"></p>
+    </section>
+
+    <!-- data-poids="1" : on rentre directement des grammes -->
+    <section data-poids="1">
+      <h2>RAFRAÎCHI LEVAIN</h2>
+      <div>
+        <p data-nom="Farine T80" data-qte="1000">Farine T80 : 1000 g</p>
+        <p data-nom="Eau" data-qte="600">Eau : 600 g</p>
+        <p data-nom="Souche" data-qte="600">Souche : 600 g</p>
+      </div>
+      <p>Indiquer la quantité de levain en (g)</p>
+      <input type="number" placeholder="Ex : 6000">
+      <button onclick="calculer(this)">CALCULER</button>
+      <p class="resultat"></p>
+    </section>
+
+    <!-- data-poids="1" : on rentre directement des grammes -->
+    <section data-poids="1">
+      <h2>FOCACCIA</h2>
+      <div>
+        <p data-nom="Farine T65" data-qte="880">Farine T65 : 880 g</p>
+        <p data-nom="Blé noir" data-qte="120">Blé noir : 120 g</p>
+        <p data-nom="Pomme de terre" data-qte="300">Pomme de terre : 300 g</p>
+        <p data-nom="Sel" data-qte="20">Sel : 20 g</p>
+        <p data-nom="Levure" data-qte="20">Levure : 20 g</p>
+        <p data-nom="Eau" data-qte="480">Eau : 480 g</p>
+        <p data-nom="Huile d'olive" data-qte="70">Huile d'olive : 70 g</p>
+        <p data-nom="Bassinage" data-qte="180">Bassinage : 180 g</p>
+        <p>Total : 2070 g</p>
+      </div>
+      <p>Indiquer la quantité de pâte en (g) nécessaire (1 bac gastro : 1100 g ou 2 pers : 250 g)</p>
+      <input type="number" placeholder="Ex : 1100">
+      <button onclick="calculer(this)">CALCULER</button>
+      <p class="resultat"></p>
+    </section>
+
+    <!-- data-poids="210" : on rentre un nombre de pâtons -->
+    <section data-poids="210">
+      <h2>PIZZAS</h2>
+      <div>
+        <p data-nom="Farine T65" data-qte="1000">Farine T65 : 1000 g</p>
+        <p data-nom="Sel" data-qte="23">Sel : 23 g</p>
+        <p data-nom="Levure" data-qte="20">Levure : 20 g</p>
+        <p data-nom="Eau" data-qte="630">Eau : 630 g</p>
+        <p data-nom="Huile d'olive" data-qte="50">Huile d'olive : 50 g</p>
+        <p>Total : 1723 g</p>
+      </div>
+      <p>Indiquer la quantité de pâtons nécessaire (1 pâton : 210 g)</p>
+      <input type="number" placeholder="Ex : 10">
+      <button onclick="calculer(this)">CALCULER</button>
+      <p class="resultat"></p>
+    </section>
+
+    <!-- data-poids="15" : on rentre un nombre de choux -->
+    <section data-poids="15">
+      <h2>PÂTE À CHOUX</h2>
+      <div>
+        <p data-nom="Eau" data-qte="250">Eau : 250 g</p>
+        <p data-nom="Beurre" data-qte="100">Beurre : 100 g</p>
+        <p data-nom="Sel" data-qte="5">Sel : 5 g</p>
+        <p>Mélange espagnol : QS</p>
+        <p data-nom="Farine T45" data-qte="150">Farine T45 : 150 g</p>
+        <p data-nom="Œufs" data-qte="200">Œufs : 200 g (4 unités)</p>
+        <p>Total : 705 g</p>
+      </div>
+      <p>Indiquer la quantité de choux nécessaire (1 chou : 15 g)</p>
+      <input type="number" placeholder="Ex : 100">
+      <button onclick="calculer(this)">CALCULER</button>
+      <p class="resultat"></p>
+    </section>
+
+    <!-- data-poids="370" : on rentre un nombre de galettes -->
+    <section data-poids="370">
+      <h2>GALETTE DES ROIS (6 PERS.)</h2>
+      <div>
+        <p data-nom="Beurre de tourage" data-qte="125">Beurre de tourage : 125 g</p>
+        <p data-nom="Farine T45" data-qte="160">Farine T45 : 160 g</p>
+        <p data-nom="Eau" data-qte="80">Eau : 80 g</p>
+        <p data-nom="Sel" data-qte="5">Sel : 5 g</p>
+        <p>Total : 370 g</p>
+      </div>
+      <p>Indiquer le nombre de galettes nécessaire (1 galette : 370 g) Attention ! Toujours un nombre pair</p>
+      <input type="number" placeholder="Ex : 10">
+      <button onclick="calculer(this)">CALCULER</button>
+      <p class="resultat"></p>
+    </section>
+
+    <!-- data-poids="485" : on rentre un nombre de galettes -->
+    <section data-poids="485">
+      <h2>GALETTE DES ROIS (8 PERS.)</h2>
+      <div>
+        <p data-nom="Beurre de tourage" data-qte="165">Beurre de tourage : 165 g</p>
+        <p data-nom="Farine T45" data-qte="210">Farine T45 : 210 g</p>
+        <p data-nom="Eau" data-qte="105">Eau : 105 g</p>
+        <p data-nom="Sel" data-qte="5">Sel : 5 g</p>
+        <p>Total : 485 g</p>
+      </div>
+      <p>Indiquer le nombre de galettes nécessaire (1 galette : 485 g) Attention ! Toujours un nombre pair</p>
+      <input type="number" placeholder="Ex : 10">
+      <button onclick="calculer(this)">CALCULER</button>
+      <p class="resultat"></p>
+    </section>
+
+  </main>
+
+  <script>
+    function calculer(bouton) {
+      let section = bouton.parentElement;
+      let ingredients = section.querySelectorAll('[data-qte]');
+
+      let totalRecette = 0;
+      ingredients.forEach(i => totalRecette += Number(i.dataset.qte));
+
+      let total = section.querySelector('input').value * section.dataset.poids;
+
+      let texte = '';
+      ingredients.forEach(i => {
+        texte += i.dataset.nom + ' : ' + Math.round(total * i.dataset.qte / totalRecette) + ' g<br>';
+      });
+      texte += 'Total : ' + total + ' g';
+
+      section.querySelector('.resultat').innerHTML = texte;
+    }
+  </script>
+</body>
+</html>
