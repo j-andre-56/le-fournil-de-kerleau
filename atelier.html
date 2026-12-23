@@ -22,24 +22,25 @@
     body { background: var(--fond); color: var(--encre); font: 13px/1.6 'Source Code Pro', monospace; }
     ::selection { background: var(--encre); color: var(--fond); }
     main { max-width: 550px; padding: 30px 20px 60px; display: grid; gap: var(--section); }
-    h1 { font: inherit; padding-top: var(--petit); border-top: 1px solid var(--encre); }
+    h1, h2 { font: inherit; padding-top: var(--petit); border-top: 1px solid var(--encre); }
     section { display: grid; gap: var(--petit); }
     label { display: flex; justify-content: space-between; align-items: center; gap: var(--petit); }
     input, select { font: inherit; text-align: center; width: 90px; padding: 8px; background: none; border: 1px solid var(--encre); color: inherit; }
     select { width: auto; }
     input:focus, select:focus { outline: none; background: var(--encre); color: var(--fond); }
+    input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
     .resultat { font-size: clamp(96px, 28vw, 160px); line-height: 0.9; text-align: center; padding: var(--espace) 0 var(--petit); }
     .legende, .alerte { text-align: center; }
     .alerte { min-height: 1.6em; }
+    .sortie { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
     button { font: inherit; padding: var(--petit); background: none; border: 1px solid var(--encre); color: inherit; cursor: pointer; }
     button:hover, button:active { background: var(--encre); color: var(--fond); }
   </style>
 </head>
 <body>
   <main>
-    <h1>TEMPÉRATURE DE BASE</h1>
-
     <section>
+      <h1>TEMPÉRATURE DE BASE</h1>
       <label>Pâte visée (°C) <input type="number" inputmode="decimal" id="visee"></label>
       <label>Farine (°C) <input type="number" inputmode="decimal" id="farine-temp"></label>
       <label>Hydratation (%) <input type="number" inputmode="decimal" id="eau-pct"></label>
@@ -52,14 +53,23 @@
           <option value="6">Amélioré</option>
         </select>
       </label>
-      <p class="resultat" id="resultat">--°C</p>
+      <p class="resultat" id="resultat" aria-live="polite">--°C</p>
       <p class="legende">température de l'eau</p>
       <p class="alerte" id="alerte"></p>
       <button type="button" id="defauts">REVENIR À MES RÉGLAGES</button>
     </section>
+
+    <section>
+      <h2>RAFRAÎCHI DE LEVAIN</h2>
+      <label>Souche restante (g) <input type="number" inputmode="decimal" id="souche" value="150"></label>
+      <p class="sortie">Type 80 <span id="r-farine">-- g</span></p>
+      <p class="sortie">Hydra. <span id="r-eau">-- g</span></p>
+      <p class="sortie">Total <span id="r-total" aria-live="polite">-- g</span></p>
+    </section>
   </main>
 
   <script>
+    // --- Température de base ---
     // Tes réglages de base
     const DEFAUTS = {
       'visee': 23,        // pâte visée, pousse lente
@@ -112,6 +122,23 @@
     });
 
     calculer();
+
+    // --- Rafraîchi de levain ---
+    // Ta recette : 600 g de souche, 1000 g de type 80, 600 g d'eau
+    const souche = document.getElementById('souche');
+
+    function calculerRafraichi() {
+      const reste = Math.max(0, Number(souche.value) || 0);
+      const farine = reste * 1000 / 600;
+      const eau = reste * 600 / 600;
+
+      document.getElementById('r-farine').textContent = Math.round(farine) + ' g';
+      document.getElementById('r-eau').textContent = Math.round(eau) + ' g';
+      document.getElementById('r-total').textContent = Math.round(reste + farine + eau) + ' g';
+    }
+
+    souche.addEventListener('input', calculerRafraichi);
+    calculerRafraichi();
   </script>
 </body>
 </html>
