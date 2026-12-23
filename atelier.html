@@ -15,25 +15,21 @@
       --fond: #F2E8CF;
       --encre: #000;
       --petit: 12px;
-      --espace: 24px;
-      --section: 48px;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: var(--fond); color: var(--encre); font: 13px/1.6 'Source Code Pro', monospace; }
     ::selection { background: var(--encre); color: var(--fond); }
-    main { max-width: 550px; padding: 30px 20px 60px; display: grid; gap: var(--section); }
+    main { max-width: 550px; padding: 30px 20px 60px; display: grid; gap: 48px; }
     h1, h2 { font: inherit; padding-top: var(--petit); border-top: 1px solid var(--encre); }
     section { display: grid; gap: var(--petit); }
     label { display: flex; justify-content: space-between; align-items: center; gap: var(--petit); }
     input, select { font: inherit; text-align: center; width: 90px; padding: 8px; background: none; border: 1px solid var(--encre); color: inherit; }
     select { width: auto; }
     input:focus, select:focus { outline: none; background: var(--encre); color: var(--fond); }
-    .resultat { font-size: clamp(96px, 28vw, 160px); line-height: 0.9; text-align: center; padding: var(--espace) 0 var(--petit); }
+    .resultat { font-size: clamp(96px, 28vw, 160px); line-height: 0.9; text-align: center; padding: 24px 0 var(--petit); }
     .legende, .alerte { text-align: center; }
     .alerte { min-height: 1.6em; }
-    .sortie { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
-    button { font: inherit; padding: var(--petit); background: none; border: 1px solid var(--encre); color: inherit; cursor: pointer; }
-    button:hover, button:active { background: var(--encre); color: var(--fond); }
+    .sortie { display: flex; justify-content: space-between; padding: 8px 0; }
   </style>
 </head>
 <body>
@@ -55,7 +51,6 @@
       <p class="resultat" id="resultat" aria-live="polite">--°C</p>
       <p class="legende">température de l'eau</p>
       <p class="alerte" id="alerte"></p>
-      <button type="button" id="defauts">REVENIR À MES RÉGLAGES</button>
     </section>
 
     <section>
@@ -68,15 +63,14 @@
   </main>
 
   <script>
-    // --- Température de base ---
     // Tes réglages de base
     const DEFAUTS = {
-      'visee': 23,        // pâte visée, pousse lente
+      'visee': 23,
       'farine-temp': 20,
-      'eau-pct': 85,      // eau versée dans le bol
-      'levain-pct': 40,   // levain pâteux
-      'levain-temp': 4,   // levain du frigo
-      'chauffe': 1        // à la main
+      'eau-pct': 85,
+      'levain-pct': 40,
+      'levain-temp': 4,
+      'chauffe': 1
     };
 
     const champs = {};
@@ -99,7 +93,6 @@
         return;
       }
 
-      // Pour 100 de farine : eau-pct d'eau, levain-pct de levain froid
       const masseTotale = 100 + v['eau-pct'] + v['levain-pct'];
       const eau = (masseTotale * v['visee']
                    - 100 * v['farine-temp']
@@ -114,26 +107,18 @@
     }
 
     Object.values(champs).forEach(c => c.addEventListener('input', calculer));
-
-    document.getElementById('defauts').addEventListener('click', () => {
-      Object.keys(DEFAUTS).forEach(id => { champs[id].value = DEFAUTS[id]; });
-      calculer();
-    });
-
     calculer();
 
-    // --- Rafraîchi de levain ---
     // Ta recette : 600 g de souche, 1000 g de type 80, 600 g d'eau
     const souche = document.getElementById('souche');
 
     function calculerRafraichi() {
       const reste = Math.max(0, Number(souche.value) || 0);
       const farine = reste * 1000 / 600;
-      const eau = reste * 600 / 600;
 
       document.getElementById('r-farine').textContent = Math.round(farine) + ' g';
-      document.getElementById('r-eau').textContent = Math.round(eau) + ' g';
-      document.getElementById('r-total').textContent = Math.round(reste + farine + eau) + ' g';
+      document.getElementById('r-eau').textContent = Math.round(reste) + ' g';
+      document.getElementById('r-total').textContent = Math.round(reste + farine + reste) + ' g';
     }
 
     souche.addEventListener('input', calculerRafraichi);
