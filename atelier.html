@@ -26,8 +26,6 @@
     .alerte { min-height: 1.6em; }
     button { font: inherit; font-size: 11px; padding: var(--petit); background: none; border: 1px solid var(--encre); color: inherit; cursor: pointer; }
     button:hover, button:active { background: var(--encre); color: var(--fond); }
-    .sortie { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px dotted var(--encre); padding-top: 8px; }
-    .sortie strong { font-size: 28px; font-weight: normal; }
   </style>
 </head>
 <body>
@@ -53,23 +51,10 @@
       <p class="alerte" id="alerte"></p>
       <button type="button" id="defauts">REVENIR À MES RÉGLAGES</button>
     </section>
-
-    <section>
-      <h2>RECETTE</h2>
-      <label>Farine (g) <input type="number" inputmode="decimal" id="r-farine"></label>
-      <label>Hydratation (% farine) <input type="number" inputmode="decimal" id="r-eau-pct"></label>
-      <label>Levain (% farine) <input type="number" inputmode="decimal" id="r-levain-pct"></label>
-      <label>Sel (% farine) <input type="number" inputmode="decimal" id="r-sel-pct"></label>
-      <p class="sortie">Eau <strong id="r-eau">-- g</strong></p>
-      <p class="sortie">Levain <strong id="r-levain">-- g</strong></p>
-      <p class="sortie">Sel <strong id="r-sel">-- g</strong></p>
-      <p class="sortie">Pâte totale <strong id="r-total">-- g</strong></p>
-      <button type="button" id="r-defauts">REVENIR À MES RÉGLAGES</button>
-    </section>
   </main>
 
   <script>
-    // --- Température de base ---
+    // Tes réglages de base
     const DEFAUTS = {
       'visee': 23,        // pâte visée, pousse lente
       'farine-temp': 20,
@@ -115,42 +100,6 @@
     });
 
     calculer();
-
-    // --- Recette ---
-    const R_DEFAUTS = {
-      'r-farine': 1000,
-      'r-eau-pct': 85,
-      'r-levain-pct': 40,
-      'r-sel-pct': 2
-    };
-
-    const rChamps = {};
-    Object.keys(R_DEFAUTS).forEach(id => {
-      rChamps[id] = document.getElementById(id);
-      rChamps[id].value = R_DEFAUTS[id];
-    });
-
-    function calculerRecette() {
-      const farine = Number(rChamps['r-farine'].value) || 0;
-      const eau = farine * (Number(rChamps['r-eau-pct'].value) || 0) / 100;
-      const levain = farine * (Number(rChamps['r-levain-pct'].value) || 0) / 100;
-      const sel = farine * (Number(rChamps['r-sel-pct'].value) || 0) / 100;
-
-      document.getElementById('r-eau').textContent = Math.round(eau) + ' g';
-      document.getElementById('r-levain').textContent = Math.round(levain) + ' g';
-      document.getElementById('r-sel').textContent = Math.round(sel) + ' g';
-      document.getElementById('r-total').textContent =
-        Math.round(farine + eau + levain + sel) + ' g';
-    }
-
-    Object.values(rChamps).forEach(c => c.addEventListener('input', calculerRecette));
-
-    document.getElementById('r-defauts').addEventListener('click', () => {
-      Object.keys(R_DEFAUTS).forEach(id => { rChamps[id].value = R_DEFAUTS[id]; });
-      calculerRecette();
-    });
-
-    calculerRecette();
   </script>
 </body>
 </html>
