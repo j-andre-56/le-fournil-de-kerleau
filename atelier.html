@@ -36,14 +36,11 @@
     main p { max-width: 400px; }
     section { display: grid; gap: var(--espace); }
 
-    /* ---------- Champs ---------- */
-    label { display: flex; justify-content: space-between; align-items: center; gap: var(--espace); max-width: 400px; }
+    /* ---------- Champs et résultats ---------- */
+    label, .sortie { display: flex; justify-content: space-between; gap: var(--espace); max-width: 400px; }
+    label { align-items: center; }
     input, select { width: 90px; padding: var(--petit); background: transparent; color: inherit; font: inherit; text-align: right; border: 1px solid var(--encre); border-radius: 0; }
-
-    /* ---------- Résultats ---------- */
-    .legende { margin-top: calc(var(--espace) * -1 + var(--petit)); }
     .alerte:empty { display: none; }
-    .sortie { display: flex; justify-content: space-between; gap: var(--espace); max-width: 400px; }
 
     /* ---------- Impression ---------- */
     @media print {
@@ -71,8 +68,7 @@
           <option value="6">Amélioré</option>
         </select>
       </label>
-      <p id="resultat" aria-live="polite">--°C</p>
-      <p class="legende">température de l'eau</p>
+      <p class="sortie">Température de l'eau <span id="resultat" aria-live="polite">--°C</span></p>
       <p class="alerte" id="alerte"></p>
     </section>
 
