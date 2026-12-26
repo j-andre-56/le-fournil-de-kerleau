@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>~/kerleau/atelier</title>
+<title>atelier</title>
 <style>
   :root {
     --fond: #F2E8CF;
@@ -22,7 +22,6 @@
     padding: 48px 30px 96px 64px;
     position: relative;
   }
-  /* gouttière des numéros de ligne */
   main::before {
     content: "";
     position: absolute;
@@ -39,10 +38,13 @@
     color: var(--gris);
     font-size: 11px;
   }
-  .commentaire { color: var(--gris); }
+  .etiquette {
+    color: var(--gris);
+    font-size: 13px;
+    font-weight: 400;
+    margin: 0;
+  }
   .i1 { padding-left: 26px; }
-  .i2 { padding-left: 52px; }
-  h1, h2 { font-size: 13px; margin: 0; }
   p { margin: 0; max-width: 420px; }
   dl { margin: 0; }
   .rangee {
@@ -65,26 +67,18 @@
 <main>
 
   <div class="ligne" data-n="01">
-    <p class="commentaire">/* --- ATELIER --- */</p>
+    <h1 class="etiquette">atelier</h1>
   </div>
 
-  <div class="ligne" data-n="02">
-    <h1>atelier {</h1>
-  </div>
-
-  <div class="ligne i1" data-n="03">
+  <div class="ligne i1" data-n="02">
     <p>Un micro-fournil bois et soleil, à Kerléau. On fabrique en petites quantités, on commande avant, on vient chercher.</p>
   </div>
 
-  <div class="ligne" data-n="04">
-    <p>}</p>
+  <div class="ligne" data-n="03">
+    <h2 class="etiquette">paramètres</h2>
   </div>
 
-  <div class="ligne" data-n="05">
-    <p class="commentaire">/* --- PARAMÈTRES --- */</p>
-  </div>
-
-  <div class="ligne i1" data-n="06">
+  <div class="ligne i1" data-n="04">
     <dl>
       <div class="rangee"><dt>cuisson</dt><dd>bois / solaire</dd></div>
       <div class="rangee"><dt>retrait</dt><dd>mardi, vendredi</dd></div>
@@ -93,15 +87,15 @@
     </dl>
   </div>
 
-  <div class="ligne" data-n="07">
-    <p class="commentaire">/* --- COMMANDER --- */</p>
+  <div class="ligne" data-n="05">
+    <h2 class="etiquette">commander</h2>
   </div>
 
-  <div class="ligne i1" data-n="08">
+  <div class="ligne i1" data-n="06">
     <p class="prompt"><a href="#">envoyer un message</a></p>
   </div>
 
-  <div class="ligne" data-n="09">
+  <div class="ligne" data-n="07">
     <p class="curseur"></p>
   </div>
 
