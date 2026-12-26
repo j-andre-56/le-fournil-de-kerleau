@@ -34,11 +34,10 @@ Si une page s'en écarte, c'est une erreur, pas un choix. Seuls le titre et la d
 | Remise à zéro | margin 0, padding 0, box-sizing border-box |
 | Texte | 13px, interligne 1.6, Source Code Pro |
 | h1, h2, h3 | même taille que le texte |
-
-- Liens : couleur héritée, jamais soulignés
-- Sélection de texte : inversée, encre sur fond
-- Focus clavier : contour 2px encre, décalé de 2px
-- Angles droits partout, aucun arrondi
+| Liens | couleur héritée, jamais soulignés |
+| Sélection de texte | inversée, encre sur fond |
+| Focus clavier | contour 2px encre, décalé de 2px |
+| Angles | droits partout, aucun arrondi |
 
 ### 4. La mise en page
 
@@ -46,17 +45,17 @@ Si une page s'en écarte, c'est une erreur, pas un choix. Seuls le titre et la d
 | --- | --- |
 | main | 550px maximum, collé à gauche |
 | Paragraphes | 400px maximum |
-| Marges latérales | 30px, puis 20px sous 600px |
+| Marges latérales | 20px partout |
 | Sections | Grille, écart --espace |
 | Entre sections | Écart --section |
-| Trait de titre | 1px encre, --petit au-dessus du titre, largeur du main |
+| Trait de titre | 1px encre, --petit au-dessus du titre, largeur 100% |
 
 ### 5. L'impression
 
-- Fond blanc
-- main sans marge, sans largeur maximum
-
----
+| Élément | Règle |
+| --- | --- |
+| Couleur | Fond blanc |
+| main | sans marge, sans largeur maximum |
 
 ### Ce qui n'est pas un invariant
 
