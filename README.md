@@ -45,6 +45,7 @@ Si une page s'en écarte, c'est une erreur, pas un choix. Seuls le titre et la d
 | --- | --- |
 | main | 550px maximum, collé à gauche |
 | Paragraphes et légendes | 400px maximum |
+| Indentation | Tous les p indentés de --espace, légendes aussi |
 | Marges latérales | 20px partout |
 | Sections | Grille, écart --espace |
 | Entre sections | Écart --section |
