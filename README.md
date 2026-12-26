@@ -1,11 +1,9 @@
-# le-fournil-de-kerleau.github.io
-
-# le-fournil-de-kerleau.github.io
+# le-fournil-de-kerleau.githu.io
 
 ## Invariants entre les pages
 
 Ce qui est écrit ici est identique dans index, atelier, photos et recettes.
-Si une page s'en écarte, c'est une erreur, pas un choix.
+Si une page s'en écarte, c'est une erreur, pas un choix. Seuls le titre et la description changent d'une page à l'autre.
 
 ### 1. Le head
 
@@ -19,7 +17,6 @@ Si une page s'en écarte, c'est une erreur, pas un choix.
 | Police | Source Code Pro, Google Fonts, 2 preconnect |
 | CSS | Dans un <style> propre à la page |
 
-Seuls le titre et la description changent d'une page à l'autre.
 
 ### 2. Les variables
 
@@ -33,9 +30,10 @@ Seuls le titre et la description changent d'une page à l'autre.
 
 ### 3. La base
 
-- Remise à zéro : margin 0, padding 0, box-sizing border-box
-- Texte : 13px, interligne 1.6, Source Code Pro
-- Titres h1, h2, h3 : même taille que le texte
+| Remise à zéro | margin 0, padding 0, box-sizing border-box |
+| Texte | 13px, interligne 1.6, Source Code Pro |
+|Titre | Seuls le titre et la description changent d'une page à l'autre |
+| h1, h2, h3 | même taille que le texte |
 - Liens : couleur héritée, jamais soulignés
 - Sélection de texte : inversée, encre sur fond
 - Focus clavier : contour 2px encre, décalé de 2px
