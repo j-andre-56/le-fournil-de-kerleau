@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>~/kerleau/atelier</title>
+<style>
+  :root {
+    --fond: #F2E8CF;
+    --encre: #000;
+    --gris: rgba(0,0,0,.45);
+  }
+    * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--encre);
+    font: 13px/1.7 'Source Code Pro', monospace;
+  }
+  main {
+    max-width: 620px;
+    padding: 48px 30px 96px 64px;
+    position: relative;
+  }
+  /* gouttière des numéros de ligne */
+  main::before {
+    content: "";
+    position: absolute;
+    left: 44px; top: 0; bottom: 0;
+    border-left: 1px solid var(--gris);
+  }
+  .ligne { position: relative; margin: 0 0 24px; }
+  .ligne::before {
+    content: attr(data-n);
+    position: absolute;
+    left: -44px;
+    width: 28px;
+    text-align: right;
+    color: var(--gris);
+    font-size: 11px;
+  }
+  .commentaire { color: var(--gris); }
+  .i1 { padding-left: 26px; }
+  .i2 { padding-left: 52px; }
+  h1, h2 { font-size: 13px; margin: 0; }
+  p { margin: 0; max-width: 420px; }
+  dl { margin: 0; }
+  .rangee {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 12px;
+  }
+  dt::after { content: " :"; }
+  dd { margin: 0; }
+  a { color: inherit; }
+  .prompt::before { content: "> "; font-weight: 700; }
+  .curseur::after {
+    content: "▮";
+    animation: clignote 1.1s steps(1) infinite;
+  }
+  @keyframes clignote { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="ligne" data-n="01">
+    <p class="commentaire">/* --- ATELIER --- */</p>
+  </div>
+
+  <div class="ligne" data-n="02">
+    <h1>atelier {</h1>
+  </div>
+
+  <div class="ligne i1" data-n="03">
+    <p>Un micro-fournil bois et soleil, à Kerléau. On fabrique en petites quantités, on commande avant, on vient chercher.</p>
+  </div>
+
+  <div class="ligne" data-n="04">
+    <p>}</p>
+  </div>
+
+  <div class="ligne" data-n="05">
+    <p class="commentaire">/* --- PARAMÈTRES --- */</p>
+  </div>
+
+  <div class="ligne i1" data-n="06">
+    <dl>
+      <div class="rangee"><dt>cuisson</dt><dd>bois / solaire</dd></div>
+      <div class="rangee"><dt>retrait</dt><dd>mardi, vendredi</dd></div>
+      <div class="rangee"><dt>horaire</dt><dd>17h → 19h</dd></div>
+      <div class="rangee"><dt>boutique</dt><dd>non</dd></div>
+    </dl>
+  </div>
+
+  <div class="ligne" data-n="07">
+    <p class="commentaire">/* --- COMMANDER --- */</p>
+  </div>
+
+  <div class="ligne i1" data-n="08">
+    <p class="prompt"><a href="#">envoyer un message</a></p>
+  </div>
+
+  <div class="ligne" data-n="09">
+    <p class="curseur"></p>
+  </div>
+
+</main>
+</body>
+</html>
