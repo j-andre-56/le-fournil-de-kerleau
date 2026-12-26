@@ -55,11 +55,11 @@
     @keyframes rotation { to { transform: rotate(360deg); } }
 
     /* ---------- Mise en page ---------- */
-    main { max-width: 550px; padding: 170px 30px var(--section); display: grid; gap: var(--section); }
+    main { max-width: 550px; padding: 170px 20px var(--section); display: grid; gap: var(--section); }
     main p, footer p { max-width: 400px; }
     section { display: grid; gap: var(--espace); }
     .bloc-etape { display: grid; gap: var(--petit); }
-    footer { max-width: 550px; padding: 0 30px 220px; }
+    footer { max-width: 550px; padding: 0 20px 220px; }
 
     /* ---------- Fabrications ---------- */
     .fabrications { display: grid; gap: var(--petit); }
@@ -79,8 +79,6 @@
 
     /* ---------- Mobile ---------- */
     @media (max-width: 600px) {
-      main { padding: 170px 20px var(--section); }
-      footer { padding: 0 20px 220px; }
       .bloc-commande { right: 10px; bottom: 10px; width: 180px; }
     }
 
@@ -195,8 +193,8 @@
   </main>
 
   <footer>
-    <p>Ce site a été créé en conscience avec l'aide de Meta AI et <a href="recettes.html" aria-label="Calculateur">GitHub</a>.</p>
-    <p><a href="recettes.html" aria-label=recettes">Recettes</a> / <a href="atelier.html" aria-label="atelier">Atelier</a></p>
+    <p>Ce site a été créé en conscience avec l'aide de Meta AI et GitHub.</p>
+    <p><a href="recettes.html" aria-label="recettes">Recettes</a> / <a href="atelier.html" aria-label="atelier">Atelier</a></p>
   </footer>
 
   <aside class="bloc-commande" aria-label="Commander sur WhatsApp">
