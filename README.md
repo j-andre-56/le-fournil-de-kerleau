@@ -1,4 +1,4 @@
-# le-fournil-de-kerleau.githu.io
+# le-fournil-de-kerleau.github.io
 
 ## Invariants entre les pages
 
@@ -17,7 +17,6 @@ Si une page s'en écarte, c'est une erreur, pas un choix. Seuls le titre et la d
 | Police | Source Code Pro, Google Fonts, 2 preconnect |
 | CSS | Dans un <style> propre à la page |
 
-
 ### 2. Les variables
 
 | Variable | Valeur | Usage |
@@ -30,10 +29,12 @@ Si une page s'en écarte, c'est une erreur, pas un choix. Seuls le titre et la d
 
 ### 3. La base
 
+| Élément | Règle |
+| --- | --- |
 | Remise à zéro | margin 0, padding 0, box-sizing border-box |
 | Texte | 13px, interligne 1.6, Source Code Pro |
-|Titre | Seuls le titre et la description changent d'une page à l'autre |
 | h1, h2, h3 | même taille que le texte |
+
 - Liens : couleur héritée, jamais soulignés
 - Sélection de texte : inversée, encre sur fond
 - Focus clavier : contour 2px encre, décalé de 2px
@@ -48,7 +49,7 @@ Si une page s'en écarte, c'est une erreur, pas un choix. Seuls le titre et la d
 | Marges latérales | 30px, puis 20px sous 600px |
 | Sections | Grille, écart --espace |
 | Entre sections | Écart --section |
-| Trait de titre | 1px encre, --petit au-dessus du titre, largeur du main|
+| Trait de titre | 1px encre, --petit au-dessus du titre, largeur du main |
 
 ### 5. L'impression
 
@@ -63,6 +64,7 @@ Ces différences sont voulues. Ne pas les "corriger".
 
 | Différence | Index | Pages minimalistes |
 | --- | --- | --- |
+| Titre h1 | Oui | Atelier et recettes : oui, Photos : non |
 | Trait sur le h1 | Oui | Non |
 | Trait sur les h2 | Oui | Oui |
 | Haut du main | 170px, place du logo | --section |
