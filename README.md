@@ -44,7 +44,7 @@ Si une page s'en écarte, c'est une erreur, pas un choix. Seuls le titre et la d
 | Élément | Règle |
 | --- | --- |
 | main | 550px maximum, collé à gauche |
-| Paragraphes | 400px maximum |
+| Paragraphes et légendes | 400px maximum |
 | Marges latérales | 20px partout |
 | Sections | Grille, écart --espace |
 | Entre sections | Écart --section |
@@ -57,7 +57,7 @@ Si une page s'en écarte, c'est une erreur, pas un choix. Seuls le titre et la d
 | Couleur | Fond blanc |
 | main | sans marge, sans largeur maximum |
 
-### 6. Ce qui n'est pas un invariant
+## Variants entre les pages
 
 Ces différences sont voulues. Ne pas les "corriger".
 
