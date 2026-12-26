@@ -57,7 +57,7 @@ Si une page s'en écarte, c'est une erreur, pas un choix. Seuls le titre et la d
 | Couleur | Fond blanc |
 | main | sans marge, sans largeur maximum |
 
-### Ce qui n'est pas un invariant
+### 6. Ce qui n'est pas un invariant
 
 Ces différences sont voulues. Ne pas les "corriger".
 
