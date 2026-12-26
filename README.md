@@ -48,7 +48,7 @@ Si une page s'en écarte, c'est une erreur, pas un choix. Seuls le titre et la d
 | Marges latérales | 20px partout |
 | Sections | Grille, écart --espace |
 | Entre sections | Écart --section |
-| Trait de titre | 1px encre, --petit au-dessus du titre, largeur 100% |
+| Trait de titre | 1px encre, --petit au-dessus du titre, largeur 100% de la section |
 
 ### 5. L'impression
 
