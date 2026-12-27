@@ -32,8 +32,17 @@
           rgba(0, 0, 0, .08) calc(var(--ligne) - 1px),
           rgba(0, 0, 0, .08) var(--ligne)
         ),
+        repeating-linear-gradient(
+          to right,
+          transparent 0,
+          transparent calc(var(--colonne) - 1px),
+          rgba(0, 0, 0, .05) calc(var(--colonne) - 1px),
+          rgba(0, 0, 0, .05) var(--colonne)
+        ),
         var(--fond);
-      background-position: 0 calc(var(--ligne) * 2);
+      background-position:
+        0 calc(var(--ligne) * 2),
+        64px 0;
       font: 13px/var(--ligne) 'Source Code Pro', monospace;
     }
     body::before {
@@ -63,7 +72,13 @@
 
     @media (max-width: 600px) {
       :root { --colonne: 1ch; }
-      body { padding-left: 44px; padding-right: 20px; }
+      body {
+        padding-left: 44px;
+        padding-right: 20px;
+        background-position:
+          0 calc(var(--ligne) * 2),
+          44px 0;
+      }
       body::before { left: 24px; }
     }
     @media (prefers-reduced-motion: reduce) {
