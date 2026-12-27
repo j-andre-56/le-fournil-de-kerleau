@@ -13,43 +13,52 @@
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
 
   <style>
-    /* ---------- quadrillage ---------- */
     :root {
       --fond: #F2E8CF;
-      --encre: #000;
       --gris: rgba(0, 0, 0, .55);
       --ligne: 22.1px;
       --colonne: 2ch;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { position: relative; max-width: 620px; padding: calc(var(--ligne) * 2) 30px calc(var(--ligne) * 4) 64px; background: var(--fond); color: var(--encre); font: 13px/1.7 'Source Code Pro', monospace; }
-    body::before { content: ""; position: absolute; left: 44px; top: 0; bottom: 0; border-left: 1px solid var(--gris); }
+    body {
+      position: relative;
+      max-width: 620px;
+      padding: calc(var(--ligne) * 2) 30px calc(var(--ligne) * 4) 64px;
+      background: var(--fond);
+      font: 13px/var(--ligne) 'Source Code Pro', monospace;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      left: 44px; top: 0; bottom: 0;
+      border-left: 1px solid var(--gris);
+    }
 
-    h1, h2, h3, p { font: inherit; line-height: var(--ligne); }
+    h1, h2, h3 { font: inherit; }
     h1, h2 { color: var(--gris); }
-    h3 { padding-left: var(--colonne); }
+    h3, a { padding-left: var(--colonne); }
     p { padding-left: calc(var(--colonne) * 2); }
     .vide { margin-top: var(--ligne); }
 
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible, summary:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
+    a { display: block; color: inherit; text-decoration: none; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 
-    /* ---------- accordéon ---------- */
-    .accordeon summary { cursor: pointer; list-style: none; }
-    .accordeon summary::-webkit-details-marker { display: none; }
-    .fleche { display: inline-block; margin-left: var(--colonne); transition: transform .2s; }
-    .accordeon[open] .fleche { transform: rotate(90deg); }
+    summary { cursor: pointer; list-style: none; }
+    summary h3::after {
+      content: ">";
+      display: inline-block;
+      margin-left: var(--colonne);
+      transition: transform .2s;
+    }
+    details[open] summary h3::after { transform: rotate(90deg); }
 
-    /* ---------- mobile ---------- */
     @media (max-width: 600px) {
       :root { --colonne: 1ch; }
       body { padding-left: 44px; padding-right: 20px; }
       body::before { left: 24px; }
     }
-
-    /* ---------- accessibilité ---------- */
     @media (prefers-reduced-motion: reduce) {
-      .fleche { transition: none; }
+      summary h3::after { transition: none; }
     }
   </style>
 </head>
@@ -63,33 +72,24 @@
   <p>des pizzas et des pains du monde.</p>
   <p>il n'y a pas de boutique ouverte,</p>
   <p>tout est sur commande.</p>
-  <h3 class="vide"><a href="photos.html">album photos &gt;</a></h3>
+  <a class="vide" href="photos.html">album photos ></a>
 
   <h2 class="vide">comment ça marche ? 3 étapes</h2>
-
-  <details name="etapes" class="accordeon vide">
-    <summary><h3>étape 1 <span class="fleche">&gt;</span></h3></summary>
-    <p class="vide">vous m'envoyez votre commande</p>
-    <p>sur whatsapp uniquement.</p>
-  </details>
-
-  <details name="etapes" class="accordeon">
-    <summary><h3>étape 2 <span class="fleche">&gt;</span></h3></summary>
-    <p class="vide">vous venez chercher votre commande</p>
-    <p>au fournil, à crac'h.</p>
-    <p>le mardi de 17h à 19h</p>
-    <p>le vendredi de 17h à 19h</p>
-  </details>
-
-  <details name="etapes" class="accordeon">
-    <summary><h3>étape 3 <span class="fleche">&gt;</span></h3></summary>
-    <p class="vide">vous réglez sur place.</p>
-  </details>
+  <h3 class="vide">étape 1</h3>
+  <p>vous m'envoyez votre commande</p>
+  <p>sur whatsapp uniquement.</p>
+  <h3>étape 2</h3>
+  <p>vous venez chercher votre commande</p>
+  <p>au fournil, à crac'h.</p>
+  <p>le mardi de 17h à 19h</p>
+  <p>le vendredi de 17h à 19h</p>
+  <h3>étape 3</h3>
+  <p>vous réglez sur place.</p>
 
   <h2 class="vide">fabrications boulangères</h2>
 
-  <details name="fabrications" class="accordeon vide">
-    <summary><h3>01 / pain d'épices <span class="fleche">&gt;</span></h3></summary>
+  <details name="fabrications" class="vide">
+    <summary><h3>01 / pain d'épices</h3></summary>
     <p class="vide">pain d'épices maison</p>
     <p>farine de tradition "label rouge"</p>
     <p>miel toutes fleurs</p>
@@ -98,5 +98,36 @@
     <p>prix : 12 € / 500 g</p>
   </details>
 
-  <details name="fabrications" class="accordeon">
-    <summary><h
+  <details name="fabrications">
+    <summary><h3>02 / galette des rois</h3></summary>
+    <p class="vide">galette des rois à la frangipane</p>
+    <p>du 6 janvier à la fin du mois.</p>
+    <p>farine de tradition "label rouge"</p>
+    <p>beurre de tourage doux aop</p>
+    <p>cuisson four ventilé</p>
+    <p>prix : 18 € / 6 pers.</p>
+    <p>prix : 22 € / 8 pers.</p>
+  </details>
+
+  <details name="fabrications">
+    <summary><h3>03 / pain des dunes</h3></summary>
+    <p class="vide">pain rond individuel</p>
+    <p>inspiré du moyen-orient</p>
+    <p>farine de tradition "label rouge"</p>
+    <p>semoule de blé dur très fine</p>
+    <p>levure fraîche boulangère</p>
+    <p>huile d'olive, sel de guérande</p>
+    <p>hydra. 80%, cuisson bois</p>
+    <p>180 g pièce</p>
+    <p>prix : 2,30 €</p>
+  </details>
+
+  <h2 class="vide">atelier</h2>
+  <p class="vide">julien andré</p>
+  <p>sas goûts et couleurs</p>
+  <p>2, kerléau, 56950 crac'h</p>
+  <a class="vide" href="recettes.html">recettes ></a>
+  <a href="atelier.html">atelier ></a>
+
+</body>
+</html>
