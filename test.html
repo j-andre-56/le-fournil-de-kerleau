@@ -1,100 +1,127 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>atelier</title>
-<style>
-  :root {
-    --fond: #F2E8CF;
-    --encre: #000;
-    --gris: rgba(0,0,0,.45);
-  }
-    * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--fond);
-    color: var(--encre);
-    font-weight: normal;
-    font: 13px/1.7 'Source Code Pro', monospace;
-  }
-  main {
-    max-width: 620px;
-    padding: 48px 30px 96px 64px;
-    position: relative;
-  }
-  main::before {
-    content: "";
-    position: absolute;
-    left: 44px; top: 0; bottom: 0;
-    border-left: 1px solid var(--gris);
-  }
-  .etiquette {
-    color: var(--gris);
-    font-size: 13px;
-    margin: 0;
-  }
-  .indentation-1 {
-    margin: 0 0 0 10px;
-  }
-  .indentation-2 {
-    margin: 0 0 0 20px;
-  }
-  h1 { font-weight: normal; }
-  p { margin: 0; max-width: 420px; }
-  a { color: inherit; }
-</style>
-</head>
-<body>
-<main>
-    <h1 class="etiquette">Bienvenue au fournil de Kerléau</h1>
-    <p>&nbsp;</p>
-    <p class="indentation-2">Imaginé pour les habitants du hameau,</p>
-    <p class="indentation-2">la famille et les amis.</p>
-    <p class="indentation-2">Je fabrique du pain au levain,</p>
-    <p class="indentation-2">des pizzas et des pains du monde</p>
-    <p class="indentation-2">Il n'y a pas de boutique ouverte,</p>
-    <p class="indentation-2">tout est sur commande.</p>
-    <p>&nbsp;</p>
-    <a class="indentation-2">Album photos ></a>
-    <p>&nbsp;</p>
-    <h2 class="etiquette">comment ça marche ? 3 étapes</h2>
-    <p>&nbsp;</p>
-    <p class="indentation-1">Etape 1</p>
-    <p class="indentation-2">Vous m'envoyer votre commande</p>
-    <p class="indentation-2">sur WhatsApp uniquement.</p>
-    <p>&nbsp;</p>
-    <p class="indentation-1">Etape 2</p>
-    <p class="indentation-2">Vous venez chercher votre commande</p>
-    <p class="indentation-2">au fournil, à crac'.</p>
-    <p class="indentation-2">Le mardi de 17h à 19h</p>
-    <p class="indentation-2">Le vendredi de 17h à 19h</p>
-    <p>&nbsp;</p>
-    <p class="indentation-1">Etape 3</p>
-    <p class="indentation-2">Vous réglez sur place.</p>
-    <p>&nbsp;</p>
-    <h2 class="etiquette">Fabrications boulangère</h2>
-    <p>&nbsp;</p>
-    <details name="fabrications">
-        <summary><h3>01 / PAIN D'ÉPICES <span class="fleche">&gt;</span></h3></summary>
-        <p>Pain d'épices maison</p>
-          <p>Farine de tradition "Label Rouge"</p>
-          <p>Miel toutes fleurs</p>
-          <p>Épices</p>
-          <p>Cuisson four ventilé</p>
-          <p>Prix : 12 € / 500 g</p>
-      </details>
-    <p>&nbsp;</p>
-    <h2 class="etiquette">Atelier</h2>
-    <p>&nbsp;</p>
-    <p class="indentation-2">Julien André</p>
-    <p class="indentation-2">SAS Goûts et couleurs</p>
-    <p class="indentation-2">2, Kerléau, 56950 Crac'h</p>
-    <p>&nbsp;</p>
-    <a class="indentation-2">Recettes</a>
-    <a class="indentation-2">Atelier</a>
-    <p>&nbsp;</p>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Le Fournil de Kerléau - Fabrication Boulangère</title>
+  <meta name="description" content="Kerléau à Crac'h (56950) - Pain et pâtisserie boulangère">
+  <meta name="theme-color" content="#F2E8CF">
+  <link rel="icon" href="assets/le-fournil-de-kerleau-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
 
-</main>
+  <style>
+    /* ---------- Quadrillage ---------- */
+    :root {
+      --fond: #F2E8CF;
+      --encre: #000;
+      --gris: rgba(0, 0, 0, .55);
+      --ligne: 22.1px;
+      --colonne: 2ch;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { position: relative; max-width: 620px; padding: calc(var(--ligne) * 2) 30px calc(var(--ligne) * 4) 64px; background: var(--fond); color: var(--encre); font: 13px/1.7 'Source Code Pro', monospace; }
+    body::before { content: ""; position: absolute; left: 44px; top: 0; bottom: 0; border-left: 1px solid var(--gris); }
+
+    h1, h2, h3, p { font: inherit; line-height: var(--ligne); }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
+
+    .i1 { padding-left: var(--colonne); }
+    .i2 { padding-left: calc(var(--colonne) * 2); }
+    .i3 { padding-left: calc(var(--colonne) * 3); }
+    .vide { margin-top: var(--ligne); }
+    .etiquette { color: var(--gris); }
+
+    /* ---------- Fabrications ---------- */
+    details summary { cursor: pointer; list-style: none; max-width: 420px; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary h3 { display: flex; justify-content: space-between; align-items: center; }
+    .fleche { margin-left: var(--colonne); transition: transform .2s; }
+    details[open] .fleche { transform: rotate(90deg); }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 600px) {
+      :root { --colonne: 1ch; }
+      body { padding-left: 44px; padding-right: 20px; }
+      body::before { left: 24px; }
+    }
+
+    /* ---------- Accessibilité ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      .fleche { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 class="etiquette">Bienvenue au fournil de Kerléau</h1>
+  <p class="i2 vide">Imaginé pour les habitants du hameau,</p>
+  <p class="i2">la famille et les amis.</p>
+  <p class="i2">Je fabrique du pain au levain,</p>
+  <p class="i2">des pizzas et des pains du monde.</p>
+  <p class="i2">Il n'y a pas de boutique ouverte,</p>
+  <p class="i2">tout est sur commande.</p>
+  <p class="i2 vide"><a href="photos.html">Album photos &gt;</a></p>
+
+  <h2 class="etiquette vide">comment ça marche ? 3 étapes</h2>
+  <p class="i1 vide">Étape 1</p>
+  <p class="i2">Vous m'envoyez votre commande</p>
+  <p class="i2">sur WhatsApp uniquement.</p>
+  <p class="i1 vide">Étape 2</p>
+  <p class="i2">Vous venez chercher votre commande</p>
+  <p class="i2">au fournil, à Crac'h.</p>
+  <p class="i2">Le mardi de 17h à 19h</p>
+  <p class="i2">Le vendredi de 17h à 19h</p>
+  <p class="i1 vide">Étape 3</p>
+  <p class="i2">Vous réglez sur place.</p>
+  <p class="i2 vide"><a href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">Commander sur WhatsApp &gt;</a></p>
+
+  <h2 class="etiquette vide">Fabrications boulangères</h2>
+
+  <details name="fabrications" class="vide">
+    <summary><h3>01 / PAIN D'ÉPICES <span class="fleche">&gt;</span></h3></summary>
+    <p class="i2">Pain d'épices maison</p>
+    <p class="i2">Farine de tradition "Label Rouge"</p>
+    <p class="i2">Miel toutes fleurs</p>
+    <p class="i2">Épices</p>
+    <p class="i2">Cuisson four ventilé</p>
+    <p class="i2">Prix : 12 € / 500 g</p>
+  </details>
+
+  <details name="fabrications" class="vide">
+    <summary><h3>02 / GALETTE DES ROIS <span class="fleche">&gt;</span></h3></summary>
+    <p class="i2">Galette des rois à la frangipane</p>
+    <p class="i2">du 6 janvier à la fin du mois.</p>
+    <p class="i2">Farine de tradition "Label Rouge"</p>
+    <p class="i2">Beurre de tourage doux AOP</p>
+    <p class="i2">Cuisson four ventilé</p>
+    <p class="i2">Prix : 18 € / 6 pers.</p>
+    <p class="i2">Prix : 22 € / 8 pers.</p>
+  </details>
+
+  <details name="fabrications" class="vide">
+    <summary><h3>03 / PAIN DES DUNES <span class="fleche">&gt;</span></h3></summary>
+    <p class="i2">Pain rond individuel</p>
+    <p class="i2">inspiré du Moyen-Orient</p>
+    <p class="i2">Farine de tradition "Label Rouge"</p>
+    <p class="i2">Semoule de blé dur très fine</p>
+    <p class="i2">Levure fraîche boulangère</p>
+    <p class="i2">Huile d'olive, sel de Guérande</p>
+    <p class="i2">Hydra. 80%, cuisson bois</p>
+    <p class="i2">180 g pièce</p>
+    <p class="i2">Prix : 2,30 €</p>
+  </details>
+
+  <h2 class="etiquette vide">Atelier</h2>
+  <p class="i2 vide">Julien André</p>
+  <p class="i2">SAS Goûts et Couleurs</p>
+  <p class="i2">2, Kerléau, 56950 Crac'h</p>
+  <p class="i2 vide"><a href="recettes.html">Recettes &gt;</a></p>
+  <p class="i2"><a href="atelier.html">Atelier &gt;</a></p>
+
 </body>
 </html>
