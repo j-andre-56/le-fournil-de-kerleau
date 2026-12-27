@@ -24,7 +24,16 @@
       position: relative;
       max-width: 620px;
       padding: calc(var(--ligne) * 2) 30px calc(var(--ligne) * 4) 64px;
-      background: var(--fond);
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent calc(var(--ligne) - 1px),
+          rgba(0, 0, 0, .08) calc(var(--ligne) - 1px),
+          rgba(0, 0, 0, .08) var(--ligne)
+        ),
+        var(--fond);
+      background-position: 0 calc(var(--ligne) * 2);
       font: 13px/var(--ligne) 'Source Code Pro', monospace;
     }
     body::before {
