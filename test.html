@@ -23,6 +23,7 @@
     html { background: var(--fond); }
     body {
       position: relative;
+      counter-reset: titre;
       max-width: 56ch;
       padding: calc(var(--ligne) * 2) 4ch calc(var(--ligne) * 4) 8ch;
       font: 13px/var(--ligne) 'Source Code Pro', monospace;
@@ -35,7 +36,18 @@
     }
 
     h1, h2, h3 { font: inherit; }
-    h1, h2 { color: var(--gris); }
+    h1, h2 {
+      position: relative;
+      counter-increment: titre;
+      color: var(--gris);
+    }
+    h1::before, h2::before {
+      content: counter(titre, decimal-leading-zero);
+      position: absolute;
+      left: -8ch;
+      width: 5ch;
+      text-align: right;
+    }
     h3, a { padding-left: var(--colonne); }
     p { padding-left: calc(var(--colonne) * 2); }
 
@@ -57,6 +69,10 @@
         padding-right: 2ch;
       }
       body::before { left: 4ch; }
+      h1::before, h2::before {
+        left: -6ch;
+        width: 3ch;
+      }
     }
   </style>
 </head>
@@ -80,13 +96,13 @@
   <h3>étape 1</h3>
   <p>vous m'envoyez votre commande</p>
   <p>sur whatsapp uniquement.</p>
-   <p>&nbsp;</p>
+  <p>&nbsp;</p>
   <h3>étape 2</h3>
   <p>vous venez chercher votre commande</p>
   <p>au fournil, à crac'h.</p>
   <p>le mardi de 17h à 19h</p>
   <p>le vendredi de 17h à 19h</p>
-   <p>&nbsp;</p>
+  <p>&nbsp;</p>
   <h3>étape 3</h3>
   <p>vous réglez sur place.</p>
   <p>&nbsp;</p>
