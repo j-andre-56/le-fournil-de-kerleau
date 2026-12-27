@@ -34,11 +34,11 @@
     a { color: inherit; text-decoration: none; }
     a:focus-visible, summary:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
 
-    /* ---------- fabrications ---------- */
-    details summary { cursor: pointer; list-style: none; }
-    details summary::-webkit-details-marker { display: none; }
+    /* ---------- accordéon ---------- */
+    .accordeon summary { cursor: pointer; list-style: none; }
+    .accordeon summary::-webkit-details-marker { display: none; }
     .fleche { display: inline-block; margin-left: var(--colonne); transition: transform .2s; }
-    details[open] .fleche { transform: rotate(90deg); }
+    .accordeon[open] .fleche { transform: rotate(90deg); }
 
     /* ---------- mobile ---------- */
     @media (max-width: 600px) {
@@ -66,20 +66,29 @@
   <h3 class="vide"><a href="photos.html">album photos &gt;</a></h3>
 
   <h2 class="vide">comment ça marche ? 3 étapes</h2>
-  <h3 class="vide">étape 1</h3>
-  <p>vous m'envoyez votre commande</p>
-  <p>sur whatsapp uniquement.</p>
-  <h3 class="vide">étape 2</h3>
-  <p>vous venez chercher votre commande</p>
-  <p>au fournil, à crac'h.</p>
-  <p>le mardi de 17h à 19h</p>
-  <p>le vendredi de 17h à 19h</p>
-  <h3 class="vide">étape 3</h3>
-  <p>vous réglez sur place.</p>
+
+  <details name="etapes" class="accordeon vide">
+    <summary><h3>étape 1 <span class="fleche">&gt;</span></h3></summary>
+    <p class="vide">vous m'envoyez votre commande</p>
+    <p>sur whatsapp uniquement.</p>
+  </details>
+
+  <details name="etapes" class="accordeon vide">
+    <summary><h3>étape 2 <span class="fleche">&gt;</span></h3></summary>
+    <p class="vide">vous venez chercher votre commande</p>
+    <p>au fournil, à crac'h.</p>
+    <p>le mardi de 17h à 19h</p>
+    <p>le vendredi de 17h à 19h</p>
+  </details>
+
+  <details name="etapes" class="accordeon vide">
+    <summary><h3>étape 3 <span class="fleche">&gt;</span></h3></summary>
+    <p class="vide">vous réglez sur place.</p>
+  </details>
 
   <h2 class="vide">fabrications boulangères</h2>
 
-  <details name="fabrications" class="vide">
+  <details name="fabrications" class="accordeon vide">
     <summary><h3>01 / pain d'épices <span class="fleche">&gt;</span></h3></summary>
     <p class="vide">pain d'épices maison</p>
     <p>farine de tradition "label rouge"</p>
@@ -89,7 +98,7 @@
     <p>prix : 12 € / 500 g</p>
   </details>
 
-  <details name="fabrications" class="vide">
+  <details name="fabrications" class="accordeon vide">
     <summary><h3>02 / galette des rois <span class="fleche">&gt;</span></h3></summary>
     <p class="vide">galette des rois à la frangipane</p>
     <p>du 6 janvier à la fin du mois.</p>
@@ -100,7 +109,7 @@
     <p>prix : 22 € / 8 pers.</p>
   </details>
 
-  <details name="fabrications" class="vide">
+  <details name="fabrications" class="accordeon vide">
     <summary><h3>03 / pain des dunes <span class="fleche">&gt;</span></h3></summary>
     <p class="vide">pain rond individuel</p>
     <p>inspiré du moyen-orient</p>
