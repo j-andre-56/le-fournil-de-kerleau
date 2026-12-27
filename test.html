@@ -20,10 +20,11 @@
       --colonne: 2ch;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--fond); }
     body {
       position: relative;
-      max-width: 620px;
-      padding: calc(var(--ligne) * 2) 30px calc(var(--ligne) * 4) 64px;
+      max-width: 56ch;
+      padding: calc(var(--ligne) * 2) 4ch calc(var(--ligne) * 4) 8ch;
       background:
         repeating-linear-gradient(
           to bottom,
@@ -42,13 +43,13 @@
         var(--fond);
       background-position:
         0 calc(var(--ligne) * 2),
-        64px 0;
+        8ch 0;
       font: 13px/var(--ligne) 'Source Code Pro', monospace;
     }
     body::before {
       content: "";
       position: absolute;
-      left: 44px; top: 0; bottom: 0;
+      left: 6ch; top: 0; bottom: 0;
       border-left: 1px solid var(--gris);
     }
 
@@ -73,13 +74,13 @@
     @media (max-width: 600px) {
       :root { --colonne: 1ch; }
       body {
-        padding-left: 44px;
-        padding-right: 20px;
+        padding-left: 6ch;
+        padding-right: 2ch;
         background-position:
           0 calc(var(--ligne) * 2),
-          44px 0;
+          6ch 0;
       }
-      body::before { left: 24px; }
+      body::before { left: 4ch; }
     }
     @media (prefers-reduced-motion: reduce) {
       summary h3::after { transition: none; }
