@@ -37,7 +37,7 @@
 
     header {
       position: fixed;
-      top: calc(var(--ligne) * -5);
+      top: var(--ligne);
       left: 0;
       width: min(56ch, 100%);
       display: flex;
@@ -47,7 +47,7 @@
       mix-blend-mode: multiply;
     }
     header img {
-      width: calc(var(--ligne) * 14);
+      width: calc(var(--ligne) * 8);
       animation: rotation 20s linear infinite;
     }
     @keyframes rotation { to { transform: rotate(360deg); } }
