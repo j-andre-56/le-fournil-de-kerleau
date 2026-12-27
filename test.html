@@ -16,7 +16,7 @@
     :root {
       --fond: #F2E8CF;
       --gris: rgba(0, 0, 0, .55);
-      --ligne: 22.1px;
+      --ligne: 1.7em;
       --colonne: 2ch;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -25,25 +25,6 @@
       position: relative;
       max-width: 56ch;
       padding: calc(var(--ligne) * 2) 4ch calc(var(--ligne) * 4) 8ch;
-      background:
-        repeating-linear-gradient(
-          to bottom,
-          transparent 0,
-          transparent calc(var(--ligne) - 1px),
-          rgba(0, 0, 0, .08) calc(var(--ligne) - 1px),
-          rgba(0, 0, 0, .08) var(--ligne)
-        ),
-        repeating-linear-gradient(
-          to right,
-          transparent 0,
-          transparent calc(var(--colonne) - 1px),
-          rgba(0, 0, 0, .05) calc(var(--colonne) - 1px),
-          rgba(0, 0, 0, .05) var(--colonne)
-        ),
-        var(--fond);
-      background-position:
-        0 calc(var(--ligne) * 2),
-        8ch 0;
       font: 13px/var(--ligne) 'Source Code Pro', monospace;
     }
     body::before {
@@ -57,7 +38,6 @@
     h1, h2 { color: var(--gris); }
     h3, a { padding-left: var(--colonne); }
     p { padding-left: calc(var(--colonne) * 2); }
-    .vide { margin-top: var(--ligne); }
 
     a { display: block; color: inherit; text-decoration: none; }
     a:focus-visible, summary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
@@ -67,7 +47,6 @@
       content: ">";
       display: inline-block;
       margin-left: var(--colonne);
-      transition: transform .2s;
     }
     details[open] summary h3::after { transform: rotate(90deg); }
 
@@ -76,14 +55,8 @@
       body {
         padding-left: 6ch;
         padding-right: 2ch;
-        background-position:
-          0 calc(var(--ligne) * 2),
-          6ch 0;
       }
       body::before { left: 4ch; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      summary h3::after { transition: none; }
     }
   </style>
 </head>
@@ -91,16 +64,19 @@
 <body>
 
   <h1>bienvenue au fournil de kerléau</h1>
-  <p class="vide">imaginé pour les habitants du hameau,</p>
+  <p>&nbsp;</p>
+  <p>imaginé pour les habitants du hameau,</p>
   <p>la famille et les amis.</p>
   <p>je fabrique du pain au levain,</p>
   <p>des pizzas et des pains du monde.</p>
   <p>il n'y a pas de boutique ouverte,</p>
   <p>tout est sur commande.</p>
-  <a class="vide" href="photos.html">album photos ></a>
-
-  <h2 class="vide">comment ça marche ? 3 étapes</h2>
-  <h3 class="vide">étape 1</h3>
+  <p>&nbsp;</p>
+  <a href="photos.html">album photos ></a>
+  <p>&nbsp;</p>
+  <h2>comment ça marche ? 3 étapes</h2>
+  <p>&nbsp;</p>
+  <h3>étape 1</h3>
   <p>vous m'envoyez votre commande</p>
   <p>sur whatsapp uniquement.</p>
   <h3>étape 2</h3>
@@ -110,12 +86,14 @@
   <p>le vendredi de 17h à 19h</p>
   <h3>étape 3</h3>
   <p>vous réglez sur place.</p>
+  <p>&nbsp;</p>
+  <h2>fabrications boulangères</h2>
+  <p>&nbsp;</p>
 
-  <h2 class="vide">fabrications boulangères</h2>
-
-  <details name="fabrications" class="vide">
+  <details name="fabrications">
     <summary><h3>01 / pain d'épices</h3></summary>
-    <p class="vide">pain d'épices maison</p>
+    <p>&nbsp;</p>
+    <p>pain d'épices maison</p>
     <p>farine de tradition "label rouge"</p>
     <p>miel toutes fleurs</p>
     <p>épices</p>
@@ -125,7 +103,8 @@
 
   <details name="fabrications">
     <summary><h3>02 / galette des rois</h3></summary>
-    <p class="vide">galette des rois à la frangipane</p>
+    <p>&nbsp;</p>
+    <p>galette des rois à la frangipane</p>
     <p>du 6 janvier à la fin du mois.</p>
     <p>farine de tradition "label rouge"</p>
     <p>beurre de tourage doux aop</p>
@@ -136,7 +115,8 @@
 
   <details name="fabrications">
     <summary><h3>03 / pain des dunes</h3></summary>
-    <p class="vide">pain rond individuel</p>
+    <p>&nbsp;</p>
+    <p>pain rond individuel</p>
     <p>inspiré du moyen-orient</p>
     <p>farine de tradition "label rouge"</p>
     <p>semoule de blé dur très fine</p>
@@ -147,11 +127,14 @@
     <p>prix : 2,30 €</p>
   </details>
 
-  <h2 class="vide">atelier</h2>
-  <p class="vide">julien andré</p>
+  <p>&nbsp;</p>
+  <h2>atelier</h2>
+  <p>&nbsp;</p>
+  <p>julien andré</p>
   <p>sas goûts et couleurs</p>
   <p>2, kerléau, 56950 crac'h</p>
-  <a class="vide" href="recettes.html">recettes ></a>
+  <p>&nbsp;</p>
+  <a href="recettes.html">recettes ></a>
   <a href="atelier.html">atelier ></a>
 
 </body>
