@@ -4,85 +4,95 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Le Fournil de Kerléau - Fabrication Boulangère</title>
-  <meta name="description" content="Kerléau à Crac'h (56950) - Pain et pâtisserie boulangère">
+  <title>le fournil de kerléau - fabrication boulangère</title>
+  <meta name="description" content="kerléau à crac'h (56950) - pain et pâtisserie boulangère">
   <meta name="theme-color" content="#F2E8CF">
   <link rel="icon" href="assets/le-fournil-de-kerleau-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Bakery",
-    "name": "Le Fournil de Kerléau",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "2, Kerléau",
-      "postalCode": "56950",
-      "addressLocality": "Crac'h",
-      "addressCountry": "FR"
-    }
-  }
-  </script>
-
   <style>
-    /* ---------- Base ---------- */
     :root {
       --fond: #F2E8CF;
-      --encre: #000;
-      --ligne: 20.8px;
+      --gris: rgba(0, 0, 0, .55);
+      --ligne: 1.7em;
+      --colonne: 2ch;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: var(--fond); color: var(--encre); font: 13px/1.6 'Source Code Pro', monospace; }
-
-    h1, h2, h3 { font: inherit; text-wrap: balance; }
-    p { text-wrap: pretty; }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible, summary:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
-    ul { list-style: none; padding-left: calc(var(--ligne) * 2); }
-    li { display: grid; }
-    address { font-style: normal; padding-left: calc(var(--ligne) * 2); }
-
-    /* ---------- Logo ---------- */
-    header { position: fixed; inset: 20px 0 auto 0; display: flex; justify-content: center; z-index: 20; pointer-events: none; }
-    header img { width: 120px; animation: rotation 20s linear infinite; }
-    @keyframes rotation { to { transform: rotate(360deg); } }
-
-    /* ---------- Mise en page ---------- */
-    main { max-width: 550px; padding: calc(var(--ligne) * 8) 20px calc(var(--ligne) * 2); display: grid; gap: calc(var(--ligne) * 2); }
-    p { max-width: 400px; padding-left: var(--ligne); }
-    section { display: grid; gap: var(--ligne); }
-    footer { max-width: 550px; padding: 0 20px calc(var(--ligne) * 11); }
-
-    /* ---------- Fabrications ---------- */
-    details summary { cursor: pointer; list-style: none; }
-    details summary::-webkit-details-marker { display: none; }
-    details summary h3 { display: flex; justify-content: space-between; align-items: center; }
-    .fleche { margin-left: calc(var(--ligne) / 2); transition: transform .2s; }
-    details[open] .fleche { transform: rotate(90deg); }
-
-    /* ---------- Bloc commande ---------- */
-    .bloc-commande { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 200px; padding: calc(var(--ligne) / 2); background: var(--encre); color: var(--fond); font-size: 11px; line-height: var(--ligne); }
-    .bouton { display: flex; align-items: center; justify-content: center; gap: 8px; padding: calc(var(--ligne) / 2); border: 1px solid var(--fond); font-size: 11px; }
-    .bouton svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
-    .bouton:hover { background: var(--fond); color: var(--encre); }
-
-    /* ---------- Mobile ---------- */
-    @media (max-width: 600px) {
-      .bloc-commande { right: 10px; bottom: 10px; width: 180px; }
+    html { background: var(--fond); }
+    body {
+      position: relative;
+      counter-reset: titre;
+      max-width: 56ch;
+      padding: calc(var(--ligne) * 9) 4ch calc(var(--ligne) * 4) 8ch;
+      font: 13px/var(--ligne) 'Source Code Pro', monospace;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      left: 6ch; top: 0; bottom: 0;
+      border-left: 1px solid var(--gris);
     }
 
-    /* ---------- Accessibilité et impression ---------- */
+    header {
+      position: fixed;
+      top: var(--ligne);
+      left: 0;
+      width: min(56ch, 100%);
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: multiply;
+    }
+    header img {
+      width: calc(var(--ligne) * 6);
+      animation: rotation 60s steps(60) infinite;
+    }
+    @keyframes rotation { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) {
       header img { animation: none; }
-      .fleche { transition: none; }
     }
-    @media print {
-      header, .bloc-commande { display: none; }
-      main, footer { padding: 0; max-width: none; }
-      body { background: #fff; }
+
+    h1, h2, h3 { font: inherit; }
+    h1, h2 {
+      position: relative;
+      counter-increment: titre;
+      color: var(--gris);
+    }
+    h1::before, h2::before {
+      content: counter(titre, decimal-leading-zero);
+      position: absolute;
+      left: -8ch;
+      width: 5ch;
+      text-align: right;
+    }
+    h3, a { padding-left: var(--colonne); }
+    p { padding-left: calc(var(--colonne) * 2); }
+
+    a { display: block; color: inherit; text-decoration: none; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+
+    summary { cursor: pointer; list-style: none; }
+    summary h3::after {
+      content: ">";
+      display: inline-block;
+      margin-left: var(--colonne);
+    }
+    details[open] summary h3::after { transform: rotate(90deg); }
+
+    @media (max-width: 600px) {
+      :root { --colonne: 1ch; }
+      body {
+        padding-left: 6ch;
+        padding-right: 2ch;
+      }
+      body::before { left: 4ch; }
+      h1::before, h2::before {
+        left: -6ch;
+        width: 3ch;
+      }
     }
   </style>
 </head>
@@ -90,97 +100,89 @@
 <body>
 
   <header>
-    <img src="assets/le-fournil-de-kerleau-logo.svg" alt="Le Fournil de Kerléau" width="120" height="120" fetchpriority="high">
+    <img src="assets/le-fournil-de-kerleau-logo.svg" alt="le fournil de kerléau" width="120" height="120" fetchpriority="high">
   </header>
 
-  <main>
+  <h1>bienvenue au fournil de kerléau</h1>
+  <p>&nbsp;</p>
+  <p>imaginé pour les habitants du hameau,</p>
+  <p>la famille et les amis.</p>
+  <p>je fabrique du pain au levain,</p>
+  <p>des pizzas et des pains du monde.</p>
+  <p>il n'y a pas de boutique ouverte,</p>
+  <p>tout est sur commande.</p>
+  <p>&nbsp;</p>
+  <a href="photos.html">album photos ></a>
+  <p>&nbsp;</p>
+  <p>&nbsp;</p>
+  <h2>comment ça marche ? 3 étapes</h2>
+  <p>&nbsp;</p>
+  <h3>étape 1</h3>
+  <p>vous m'envoyez votre commande</p>
+  <p>sur whatsapp uniquement.</p>
+  <p>&nbsp;</p>
+  <h3>étape 2</h3>
+  <p>vous venez chercher votre commande</p>
+  <p>au fournil, à crac'h.</p>
+  <p>le mardi de 17h à 19h</p>
+  <p>le vendredi de 17h à 19h</p>
+  <p>&nbsp;</p>
+  <h3>étape 3</h3>
+  <p>vous réglez sur place.</p>
+  <p>&nbsp;</p>
+  <p>&nbsp;</p>
+  <h2>fabrications boulangères</h2>
+  <p>&nbsp;</p>
 
-    <section>
-      <h1>Bienvenue, au fournil de Kerléau</h1>
-      <p>Imaginé d'abord pour les habitants du hameau, la famille et les amis, ce micro-fournil s'adresse aussi à celles et ceux qui vivent dans les communes avoisinantes. Je fabrique du pain au levain, des pâtisseries boulangères (brioches, galettes des rois...) et des produits à base de pâte à pain (pizzas, focaccia, pains du monde...).</p>
-      <p>Il n'y a pas de boutique ouverte toute la journée. Il faut commander avant, puis venir chercher votre commande.</p>
-      <p><a href="photos.html">Album photos →</a></p>
-    </section>
+  <details name="fabrications">
+    <summary><h3>01 / pain d'épices</h3></summary>
+    <p>&nbsp;</p>
+    <p>pain d'épices maison</p>
+    <p>farine de tradition "label rouge"</p>
+    <p>miel toutes fleurs</p>
+    <p>épices</p>
+    <p>cuisson four ventilé</p>
+    <p>prix : 12 € / 500 g</p>
+    <p>&nbsp;</p>
+  </details>
 
-    <section>
-      <h2>COMMENT ÇA MARCHE ? EN 3 ÉTAPES</h2>
-      <p>Étape 1 > Vous m'envoyez votre commande sur WhatsApp pour me dire ce que vous voulez.</p>
-      <p>Étape 2 > Vous venez chercher votre commande directement au fournil de Kerléau, à Crac'h.</p>
-      <ul>
-        <li><span>Le mardi : retrait de <time datetime="17:00">17h</time> à <time datetime="19:00">19h</time></span><span>(Attention ! Commande avant lundi <time datetime="12:00">12h</time>)</span></li>
-        <li><span>Le vendredi : retrait de <time datetime="17:00">17h</time> à <time datetime="19:00">19h</time></span><span>(Attention ! Commande avant jeudi <time datetime="12:00">12h</time>)</span></li>
-      </ul>
-      <p>Étape 3 > Vous payez quand vous venez chercher votre commande.</p>
-    </section>
+  <details name="fabrications">
+    <summary><h3>02 / galette des rois</h3></summary>
+    <p>&nbsp;</p>
+    <p>galette des rois à la frangipane</p>
+    <p>du 6 janvier à la fin du mois.</p>
+    <p>farine de tradition "label rouge"</p>
+    <p>beurre de tourage doux aop</p>
+    <p>cuisson four ventilé</p>
+    <p>prix : 18 € / 6 pers.</p>
+    <p>prix : 22 € / 8 pers.</p>
+    <p>&nbsp;</p>
+  </details>
 
-    <section>
-      <h2>LES FABRICATIONS BOULANGÈRES DISPONIBLES</h2>
+  <details name="fabrications">
+    <summary><h3>03 / pain des dunes</h3></summary>
+    <p>&nbsp;</p>
+    <p>pain rond individuel</p>
+    <p>inspiré du moyen-orient</p>
+    <p>farine de tradition "label rouge"</p>
+    <p>semoule de blé dur très fine</p>
+    <p>levure fraîche boulangère</p>
+    <p>huile d'olive, sel de guérande</p>
+    <p>hydra. 80%, cuisson bois</p>
+    <p>180 g pièce</p>
+    <p>prix : 2,30 €</p>
+  </details>
 
-      <details name="fabrications">
-        <summary><h3>01 / PAIN D'ÉPICES <span class="fleche">&gt;</span></h3></summary>
-        <p>Pain d'épices maison</p>
-        <ul>
-          <li>Farine de tradition "Label Rouge"</li>
-          <li>Miel toutes fleurs</li>
-          <li>Épices : Cannelle, anis, gingembre, cardamome, coriandre, girofle et badiane.</li>
-          <li>Cuisson four ventilé</li>
-          <li>Prix : 12 € / 500 g</li>
-        </ul>
-      </details>
-
-      <details name="fabrications">
-        <summary><h3>02 / GALETTE DES ROIS <span class="fleche">&gt;</span></h3></summary>
-        <p>Galette des rois à la frangipane disponible à partir du 6 janvier "Épiphanie" jusqu'à la fin du mois.</p>
-        <ul>
-          <li>Farine de tradition "Label Rouge"</li>
-          <li>Beurre de tourage doux "AOP Poitou Charentes"</li>
-          <li>Cuisson four ventilé</li>
-          <li>Prix : 18 € / 6 pers.</li>
-          <li>Prix : 22 € / 8 pers.</li>
-        </ul>
-        <p>Conseils : Consommer idéalement le jour même. 24h à température ambiante, bien couverte. Au-delà, 2 jours au réfrigérateur. 5 min au four à 150°C, pas de micro-ondes.</p>
-      </details>
-
-      <details name="fabrications">
-        <summary><h3>03 / PAIN DES DUNES <span class="fleche">&gt;</span></h3></summary>
-        <p>Pain rond individuel inspiré par les pains du Moyen-Orient</p>
-        <ul>
-          <li>Farine de tradition "Label Rouge"</li>
-          <li>Semoule de blé dur très fine</li>
-          <li>Levure fraîche boulangère</li>
-          <li>Huile d'olive</li>
-          <li>Sel de Guérande</li>
-          <li>Hydra. 80%</li>
-          <li>Cuisson bois</li>
-          <li>180 g pièce</li>
-          <li>Prix : 2,30 €</li>
-        </ul>
-      </details>
-    </section>
-
-    <section>
-      <h2>EN SAVOIR +</h2>
-      <address>
-        Julien ANDRÉ<br>
-        SAS Goûts et Couleurs<br>
-        2, Kerléau<br>
-        56950 Crac'h
-      </address>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>Ce site a été créé en conscience avec l'aide de Meta AI et GitHub.</p>
-    <p><a href="recettes.html">Recettes</a> / <a href="atelier.html">Atelier</a></p>
-  </footer>
-
-  <aside class="bloc-commande" aria-label="Commander sur WhatsApp">
-    <a class="bouton" href="https://wa.me/33651653075?text=Bonjour%20Julien%2C%20je%20veux%20pr%C3%A9-commander%20du%20pain%20!">
-      <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M414.73 97.1A222.14 222.14 0 0 0 256.94 32C134 32 33.92 131.58 33.87 254a220.61 220.61 0 0 0 29.78 111L32 480l118.25-30.87a223.63 223.63 0 0 0 106.6 27h.09c122.93 0 223-99.59 223.06-222A220.18 220.18 0 0 0 414.73 97.1ZM256.94 438.66h-.08a185.75 185.75 0 0 1-94.36-25.72l-6.77-4-70.17 18.32 18.73-68.09-4.41-7A183.46 183.46 0 0 1 71.53 254c0-101.73 83.21-184.5 185.48-184.5a185 185 0 0 1 185.33 184.64c-.04 101.74-83.21 184.52-185.4 184.52Zm101.69-138.19c-5.57-2.78-33-16.2-38.08-18.05s-8.83-2.78-12.54 2.78-14.4 18-17.65 21.75-6.5 4.16-12.07 1.38-23.54-8.63-44.83-27.53c-16.57-14.71-27.75-32.87-31-38.42s-.35-8.56 2.44-11.32c2.51-2.49 5.57-6.48 8.36-9.72s3.72-5.56 5.57-9.26.93-6.94-.46-9.71-12.54-30.08-17.18-41.19c-4.53-10.82-9.12-9.35-12.54-9.52-3.25-.16-7-.2-10.69-.2a20.53 20.53 0 0 0-14.86 6.94c-5.11 5.56-19.51 19-19.51 46.28s20 53.68 22.76 57.38 39.3 59.73 95.21 83.76a323.11 323.11 0 0 0 31.78 11.68c13.35 4.22 25.5 3.63 35.1 2.2 10.71-1.59 33-13.42 37.63-26.38s4.64-24.06 3.25-26.37-5.11-3.71-10.69-6.48Z"/></svg>
-      COMMANDER SUR WHATSAPP &gt;
-    </a>
-  </aside>
+  <p>&nbsp;</p>
+  <p>&nbsp;</p>
+  <h2>atelier</h2>
+  <p>&nbsp;</p>
+  <p>julien andré</p>
+  <p>sas goûts et couleurs</p>
+  <p>2, kerléau, 56950 crac'h</p>
+  <p>&nbsp;</p>
+  <a href="recettes.html">recettes ></a>
+  <a href="atelier.html">atelier ></a>
 
 </body>
 </html>
