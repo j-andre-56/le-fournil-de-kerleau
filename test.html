@@ -25,7 +25,7 @@
       position: relative;
       counter-reset: titre;
       max-width: 56ch;
-      padding: calc(var(--ligne) * 2) 4ch calc(var(--ligne) * 4) 8ch;
+      padding: calc(var(--ligne) * 9) 4ch calc(var(--ligne) * 4) 8ch;
       font: 13px/var(--ligne) 'Source Code Pro', monospace;
     }
     body::before {
@@ -33,6 +33,26 @@
       position: absolute;
       left: 6ch; top: 0; bottom: 0;
       border-left: 1px solid var(--gris);
+    }
+
+    header {
+      position: fixed;
+      top: var(--ligne);
+      left: 0;
+      width: min(56ch, 100%);
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: multiply;
+    }
+    header img {
+      width: calc(var(--ligne) * 6);
+      animation: rotation 60s steps(60) infinite;
+    }
+    @keyframes rotation { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      header img { animation: none; }
     }
 
     h1, h2, h3 { font: inherit; }
@@ -78,6 +98,10 @@
 </head>
 
 <body>
+
+  <header>
+    <img src="assets/le-fournil-de-kerleau-logo.svg" alt="le fournil de kerléau" width="120" height="120" fetchpriority="high">
+  </header>
 
   <h1>bienvenue au fournil de kerléau</h1>
   <p>&nbsp;</p>
