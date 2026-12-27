@@ -26,19 +26,18 @@
     body::before { content: ""; position: absolute; left: 44px; top: 0; bottom: 0; border-left: 1px solid var(--gris); }
 
     h1, h2, h3, p { font: inherit; line-height: var(--ligne); }
+    h1, h2 { color: var(--gris); }
+    h3 { padding-left: var(--colonne); }
+    p { padding-left: calc(var(--colonne) * 2); }
+    .vide { margin-top: var(--ligne); }
+
     a { color: inherit; text-decoration: none; }
     a:focus-visible, summary:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
 
-    .i1 { padding-left: var(--colonne); }
-    .i2 { padding-left: calc(var(--colonne) * 2); }
-    .vide { margin-top: var(--ligne); }
-    .etiquette { color: var(--gris); }
-
     /* ---------- fabrications ---------- */
-    details summary { cursor: pointer; list-style: none; max-width: 420px; }
+    details summary { cursor: pointer; list-style: none; }
     details summary::-webkit-details-marker { display: none; }
-    details summary h3 { display: flex; justify-content: space-between; align-items: center; }
-    .fleche { margin-left: var(--colonne); transition: transform .2s; }
+    .fleche { display: inline-block; margin-left: var(--colonne); transition: transform .2s; }
     details[open] .fleche { transform: rotate(90deg); }
 
     /* ---------- mobile ---------- */
@@ -57,45 +56,69 @@
 
 <body>
 
-  <h1 class="etiquette">bienvenue au fournil de kerléau</h1>
-  <p class="i2 vide">imaginé pour les habitants du hameau,</p>
-  <p class="i2">la famille et les amis.</p>
-  <p class="i2">je fabrique du pain au levain,</p>
-  <p class="i2">des pizzas et des pains du monde.</p>
-  <p class="i2">il n'y a pas de boutique ouverte,</p>
-  <p class="i2">tout est sur commande.</p>
-  <p class="i2 vide"><a href="photos.html">album photos &gt;</a></p>
+  <h1>bienvenue au fournil de kerléau</h1>
+  <p class="vide">imaginé pour les habitants du hameau,</p>
+  <p>la famille et les amis.</p>
+  <p>je fabrique du pain au levain,</p>
+  <p>des pizzas et des pains du monde.</p>
+  <p>il n'y a pas de boutique ouverte,</p>
+  <p>tout est sur commande.</p>
+  <h3 class="vide"><a href="photos.html">album photos &gt;</a></h3>
 
-  <h2 class="etiquette vide">comment ça marche ? 3 étapes</h2>
-  <p class="i1 vide">étape 1</p>
-  <p class="i2">vous m'envoyez votre commande</p>
-  <p class="i2">sur whatsapp uniquement.</p>
-  <p class="i1 vide">étape 2</p>
-  <p class="i2">vous venez chercher votre commande</p>
-  <p class="i2">au fournil, à crac'h.</p>
-  <p class="i2">le mardi de 17h à 19h</p>
-  <p class="i2">le vendredi de 17h à 19h</p>
-  <p class="i1 vide">étape 3</p>
-  <p class="i2">vous réglez sur place.</p>
+  <h2 class="vide">comment ça marche ? 3 étapes</h2>
+  <h3 class="vide">étape 1</h3>
+  <p>vous m'envoyez votre commande</p>
+  <p>sur whatsapp uniquement.</p>
+  <h3 class="vide">étape 2</h3>
+  <p>vous venez chercher votre commande</p>
+  <p>au fournil, à crac'h.</p>
+  <p>le mardi de 17h à 19h</p>
+  <p>le vendredi de 17h à 19h</p>
+  <h3 class="vide">étape 3</h3>
+  <p>vous réglez sur place.</p>
 
-  <h2 class="etiquette vide">fabrications boulangères</h2>
+  <h2 class="vide">fabrications boulangères</h2>
 
-    <details name="fabrications" class="vide">
-    <summary><h3 class="i1">01 / pain d'épices <span class="fleche">&gt;</span></h3></summary>
-    <p class="i2 vide">pain d'épices maison</p>
-    <p class="i2">farine de tradition "label rouge"</p>
-    <p class="i2">miel toutes fleurs</p>
-    <p class="i2">épices</p>
-    <p class="i2">cuisson four ventilé</p>
-    <p class="i2">prix : 12 € / 500 g</p>
+  <details name="fabrications" class="vide">
+    <summary><h3>01 / pain d'épices <span class="fleche">&gt;</span></h3></summary>
+    <p class="vide">pain d'épices maison</p>
+    <p>farine de tradition "label rouge"</p>
+    <p>miel toutes fleurs</p>
+    <p>épices</p>
+    <p>cuisson four ventilé</p>
+    <p>prix : 12 € / 500 g</p>
   </details>
 
-  <h2 class="etiquette vide">atelier</h2>
-  <p class="i2 vide">julien andré</p>
-  <p class="i2">sas goûts et couleurs</p>
-  <p class="i2">2, kerléau, 56950 crac'h</p>
-  <p class="i2 vide"><a href="recettes.html">recettes &gt;</a></p>
-  <p class="i2"><a href="atelier.html">atelier &gt;</a></p>
+  <details name="fabrications" class="vide">
+    <summary><h3>02 / galette des rois <span class="fleche">&gt;</span></h3></summary>
+    <p class="vide">galette des rois à la frangipane</p>
+    <p>du 6 janvier à la fin du mois.</p>
+    <p>farine de tradition "label rouge"</p>
+    <p>beurre de tourage doux aop</p>
+    <p>cuisson four ventilé</p>
+    <p>prix : 18 € / 6 pers.</p>
+    <p>prix : 22 € / 8 pers.</p>
+  </details>
+
+  <details name="fabrications" class="vide">
+    <summary><h3>03 / pain des dunes <span class="fleche">&gt;</span></h3></summary>
+    <p class="vide">pain rond individuel</p>
+    <p>inspiré du moyen-orient</p>
+    <p>farine de tradition "label rouge"</p>
+    <p>semoule de blé dur très fine</p>
+    <p>levure fraîche boulangère</p>
+    <p>huile d'olive, sel de guérande</p>
+    <p>hydra. 80%, cuisson bois</p>
+    <p>180 g pièce</p>
+    <p>prix : 2,30 €</p>
+  </details>
+
+  <h2 class="vide">atelier</h2>
+  <p class="vide">julien andré</p>
+  <p>sas goûts et couleurs</p>
+  <p>2, kerléau, 56950 crac'h</p>
+  <h3 class="vide"><a href="recettes.html">recettes &gt;</a></h3>
+  <h3><a href="atelier.html">atelier &gt;</a></h3>
 
 </body>
 </html>
