@@ -95,6 +95,44 @@
       fill: currentColor;
     }
 
+    /*------------------ trappe du four ------------------*/
+    .trappe {
+      position: fixed;
+      left: 2ch;
+      bottom: var(--ligne);
+      width: 3ch;
+      height: calc(var(--ligne) * 2);
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gris);
+      perspective: 300px;
+    }
+    .porte {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      transform-origin: left center;
+      transition: transform .6s;
+    }
+    .porte::after {
+      content: "";
+      position: absolute;
+      right: .5ch;
+      top: 50%;
+      width: 4px;
+      height: 4px;
+      background: var(--fond);
+      transform: translateY(-50%);
+    }
+    .trappe:hover .porte,
+    .trappe:focus-visible .porte {
+      transform: rotateY(-105deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .porte { transition: none; }
+    }
+
     /*------------------ fabrications dépliantes ------------------*/
     summary { cursor: pointer; list-style: none; }
     summary h3 {
@@ -131,6 +169,11 @@
     Commande WhatsApp
   </a>
 
+  <a class="trappe" href="recettes.html" aria-label="Recettes">
+    &gt;
+    <span class="porte"></span>
+  </a>
+
   <main>
 
     <h1>Bienvenue au fournil de kerléau</h1>
@@ -165,7 +208,7 @@
 
     <h2>Fabrications boulangères</h2>
     <p>&nbsp;</p>
-    
+
     <details name="fabrications">
       <summary><h3>01 / La miche de kerléau</h3></summary>
       <p>&nbsp;</p>
@@ -192,7 +235,7 @@
       <p>&nbsp;</p>
     </details>
 
-<details name="fabrications">
+    <details name="fabrications">
       <summary><h3>03 / Le pain des Dunes</h3></summary>
       <p>&nbsp;</p>
       <p>Pain rond</p>
@@ -202,13 +245,13 @@
       <p>Levure fraîche boulangère</p>
       <p>Huile d'olive</p>
       <p>Sel de Guérande</p>
-      <p>hydra. 85% </p>
+      <p>hydra. 85%</p>
       <p>Cuisson Bois</p>
       <p>Poids cuit 200 g pièce</p>
       <p>2,30 € / pièce</p>
       <p>&nbsp;</p>
     </details>
-    
+
     <details name="fabrications">
       <summary><h3>04 / Pain d'épices</h3></summary>
       <p>&nbsp;</p>
