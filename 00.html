@@ -223,7 +223,70 @@ color: var(--fond);
 <input type="number" inputmode="numeric" min="0" step="2" placeholder="Nombre de galettes, ex : 10" aria-label="Nombre de galettes">
 <div class="resultat"></div>
 </section>
+<section id="pousse">
+  <h2>Pousse</h2>
+
+  <label>Température de pâte (°C)
+    <input type="number" id="pate" value="24" step="0.5">
+  </label>
+
+  <label>Température extérieure (°C)
+    <input type="number" id="exterieur" value="17" step="0.5">
+  </label>
+
+  <label>Levain (%)
+    <input type="number" id="levain" value="50" step="5">
+  </label>
+
+  <label>Coefficient de mon levain
+    <input type="number" id="coefficient" value="2" step="0.1">
+  </label>
+
+  <label>Heure de sortie de pétrissage (optionnel)
+    <input type="time" id="depart">
+  </label>
+
+  <button onclick="calculerPousse()">Calculer</button>
+
+  <p id="resultatPousse"></p>
+</section>
+
 </main>
+<script>
+function formaterDuree(heures) {
+  let h = Math.floor(heures);
+  let m = Math.round((heures - h) * 60);
+  if (m === 60) { h++; m = 0; }
+  return h + "h" + String(m).padStart(2, "0");
+}
+
+function calculerPousse() {
+  let pate = parseFloat(document.getElementById("pate").value);
+  let exterieur = parseFloat(document.getElementById("exterieur").value);
+  let levain = parseFloat(document.getElementById("levain").value);
+  let coefficient = parseFloat(document.getElementById("coefficient").value);
+  let depart = document.getElementById("depart").value;
+
+  let tEff = (pate + 2 * exterieur) / 3;
+  let classique = 5.6 * Math.sqrt(20 / levain) * Math.pow(2, (22 - tEff) / 8);
+  let estime = classique * coefficient;
+
+  let texte = "Température vécue : " + tEff.toFixed(1) + " °C<br>" +
+              "Temps classique : " + formaterDuree(classique) + "<br>" +
+              "<strong>Ton temps estimé : " + formaterDuree(estime) + "</strong>";
+
+  if (depart) {
+    let [h, m] = depart.split(":").map(Number);
+    let fin = new Date();
+    fin.setHours(h, m + Math.round(estime * 60), 0, 0);
+    texte += "<br>Mise au four vers : " +
+             String(fin.getHours()).padStart(2, "0") + "h" +
+             String(fin.getMinutes()).padStart(2, "0");
+  }
+
+  document.getElementById("resultatPousse").innerHTML = texte;
+}
+</script>
 <script>
 function formater(g) {
 return g >= 1000 ? (g / 1000).toFixed(3).replace('.', ',') + ' kg' : g + ' g';
