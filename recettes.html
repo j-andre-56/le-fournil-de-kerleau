@@ -81,6 +81,7 @@ input {
 display: block;
 width: 100%;
 height: calc(var(--ligne) * 2);
+margin-top: var(--ligne);
 padding: 0 2ch;
 font: inherit;
 background: var(--noir);
@@ -132,7 +133,7 @@ color: var(--fond);
 <p data-nom="Sel" data-qte="20">Sel : 20 g</p>
 <p data-nom="Levain" data-qte="500">Levain : 500 g</p>
 </details>
-<input type="number" inputmode="numeric" min="0" placeholder="Nombre de pains, ex : 12" aria-label="Nombre de pains">
+<input type="number" inputmode="numeric" min="0" placeholder="Nombre de pains : ex 13" aria-label="Nombre de pains">
 <div class="resultat"></div>
 </section>
 <section id="levain" data-poids="1">
@@ -144,7 +145,7 @@ color: var(--fond);
 <p data-nom="Eau" data-qte="600">Eau : 600 g</p>
 <p data-nom="Souche" data-qte="600">Souche : 600 g</p>
 </details>
-<input type="number" inputmode="numeric" min="0" placeholder="Levain en grammes, ex : 6000" aria-label="Levain en grammes">
+<input type="number" inputmode="numeric" min="0" placeholder="Poids total recherché : ex 6000g" aria-label="Poids total recherché">
 <div class="resultat"></div>
 </section>
 <section id="focaccia" data-poids="1">
