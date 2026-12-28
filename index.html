@@ -16,6 +16,7 @@
     /*------------------ réglages ------------------*/
     :root {
       --fond: #F2E8CF;
+      --noir: #000;
       --gris: rgba(0, 0, 0, .55);
       --ligne: 1.7em;
       --colonne: 2ch;
@@ -23,13 +24,20 @@
 
     /*------------------ base ------------------*/
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { background: var(--fond); }
+    html {
+      background: var(--fond);
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::selection {
+      background: var(--noir);
+      color: var(--fond);
+    }
     body {
       position: relative;
       counter-reset: titre;
       max-width: 56ch;
       padding: calc(var(--ligne) * 9) 4ch calc(var(--ligne) * 4) 8ch;
-      font: 13px/var(--ligne) 'Source Code Pro', monospace;
+      font: 13px/var(--ligne) 'Source Code Pro', ui-monospace, monospace;
     }
     body::before {
       content: "";
@@ -44,17 +52,16 @@
       top: var(--ligne);
       left: 0;
       width: 100%;
-      text-align: center;
       pointer-events: none;
     }
     header img {
+      display: block;
+      margin: 0 auto;
       width: calc(var(--ligne) * 6);
+      aspect-ratio: 1;
       animation: rotation 20s linear infinite;
     }
     @keyframes rotation { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) {
-      header img { animation: none; }
-    }
 
     /*------------------ titres et texte ------------------*/
     h1, h2, h3 { font: inherit; }
@@ -75,48 +82,50 @@
 
     /*------------------ liens ------------------*/
     a { display: block; color: inherit; text-decoration: none; }
-    a:focus-visible, summary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+    a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--noir);
+      outline-offset: 2px;
+    }
 
     /*------------------ bouton whatsapp ------------------*/
     .whatsapp {
       position: fixed;
       right: 2ch;
       bottom: var(--ligne);
+      z-index: 1;
       display: flex;
       align-items: center;
       gap: 1ch;
       padding: calc(var(--ligne) / 2) 2ch;
-      background: #000;
+      background: var(--noir);
       color: var(--fond);
     }
     .whatsapp svg {
+      flex: none;
       width: 1.2em;
       height: 1.2em;
       fill: currentColor;
     }
 
-    /*------------------ zéro recettes ------------------*/
+    /*------------------ zéro ------------------*/
     .zero {
       position: absolute;
       left: 0;
-      width: 5ch;
       top: var(--ligne);
+      width: 5ch;
       padding: 0;
       text-align: right;
       color: var(--gris);
       transition: transform .4s, color .4s;
     }
-    .zero:hover,
-    .zero:focus-visible {
+    .zero:hover, .zero:focus-visible {
       transform: translateX(1ch);
-      color: #000;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .zero { transition: none; }
+      color: var(--noir);
     }
 
     /*------------------ fabrications dépliantes ------------------*/
     summary { cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
     summary h3 {
       display: flex;
       justify-content: space-between;
@@ -138,6 +147,12 @@
       }
       .zero { width: 3ch; }
     }
+
+    /*------------------ mouvement réduit ------------------*/
+    @media (prefers-reduced-motion: reduce) {
+      header img { animation: none; }
+      .zero { transition: none; }
+    }
   </style>
 </head>
 
@@ -152,7 +167,7 @@
     Commande WhatsApp
   </a>
 
-  <a class="zero" href="recettes.html" aria-label="Recettes">00</a>
+  <a class="zero" href="00.html" aria-label="Recettes et atelier">00</a>
 
   <main>
 
@@ -262,9 +277,6 @@
     <p>julien andré</p>
     <p>sas goûts et couleurs</p>
     <p>2, kerléau, 56950 crac'h</p>
-    <p>&nbsp;</p>
-    <a href="recettes.html">Recettes ></a>
-    <a href="atelier.html">Atelier ></a>
 
   </main>
 
