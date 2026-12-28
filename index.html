@@ -95,42 +95,25 @@
       fill: currentColor;
     }
 
-    /*------------------ trappe du four ------------------*/
-    .trappe {
+    /*------------------ carré recettes ------------------*/
+    .carre {
       position: fixed;
       left: 2ch;
-      bottom: var(--ligne);
-      width: 3ch;
-      height: calc(var(--ligne) * 2);
+      top: var(--ligne);
+      width: calc(var(--ligne) / 2);
+      height: calc(var(--ligne) / 2);
       padding: 0;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--gris);
-      perspective: 300px;
-    }
-    .porte {
-      position: absolute;
-      inset: 0;
       background: #000;
-      transform-origin: left center;
-      transition: transform .6s;
+      opacity: .8;
+      transition: transform .4s, opacity .4s;
     }
-    .porte::after {
-      content: "";
-      position: absolute;
-      right: .5ch;
-      top: 50%;
-      width: 4px;
-      height: 4px;
-      background: var(--fond);
-      transform: translateY(-50%);
-    }
-    .trappe:hover .porte,
-    .trappe:focus-visible .porte {
-      transform: rotateY(-105deg);
+    .carre:hover,
+    .carre:focus-visible {
+      transform: rotate(45deg);
+      opacity: 1;
     }
     @media (prefers-reduced-motion: reduce) {
-      .porte { transition: none; }
+      .carre { transition: none; }
     }
 
     /*------------------ fabrications dépliantes ------------------*/
@@ -169,10 +152,7 @@
     Commande WhatsApp
   </a>
 
-  <a class="trappe" href="recettes.html" aria-label="Recettes">
-    &gt;
-    <span class="porte"></span>
-  </a>
+  <a class="carre" href="recettes.html" aria-label="Recettes"></a>
 
   <main>
 
