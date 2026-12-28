@@ -94,6 +94,14 @@ input::placeholder {
 color: var(--fond);
 opacity: .55;
 }
+#pousse label {
+display: block;
+margin-top: var(--ligne);
+color: var(--gris);
+}
+#pousse input {
+margin-top: 0;
+}
 .resultat {
 margin-top: var(--ligne);
 }
@@ -121,6 +129,7 @@ color: var(--fond);
 <a href="#choux">Choux</a>
 <a href="#galette6">Galette 6</a>
 <a href="#galette8">Galette 8</a>
+<a href="#pousse">Pousse</a>
 </nav>
 <main>
 <section id="pain" data-poids="1200">
@@ -224,74 +233,31 @@ color: var(--fond);
 <div class="resultat"></div>
 </section>
 <section id="pousse">
-  <h2>Pousse</h2>
-
-  <label>Température de pâte (°C)
-    <input type="number" id="pate" value="24" step="0.5">
-  </label>
-
-  <label>Température extérieure (°C)
-    <input type="number" id="exterieur" value="17" step="0.5">
-  </label>
-
-  <label>Levain (%)
-    <input type="number" id="levain" value="50" step="5">
-  </label>
-
-  <label>Coefficient de mon levain
-    <input type="number" id="coefficient" value="2" step="0.1">
-  </label>
-
-  <label>Heure de sortie de pétrissage (optionnel)
-    <input type="time" id="depart">
-  </label>
-
-  <button onclick="calculerPousse()">Calculer</button>
-
-  <p id="resultatPousse"></p>
+<h2>Pousse</h2>
+<p class="gris">Estimation, à confirmer à l'œil</p>
+<label>Température de pâte (°C)
+<input type="number" inputmode="decimal" id="pousse-pate" value="24" step="0.5">
+</label>
+<label>Température extérieure (°C)
+<input type="number" inputmode="decimal" id="pousse-exterieur" value="17" step="0.5">
+</label>
+<label>Levain (%)
+<input type="number" inputmode="decimal" id="pousse-levain" value="50" step="5">
+</label>
+<label>Coefficient de mon levain
+<input type="number" inputmode="decimal" id="pousse-coefficient" value="2" step="0.1">
+</label>
+<label>Heure de sortie de pétrissage (optionnel)
+<input type="time" id="pousse-depart">
+</label>
+<div class="resultat" id="resultatPousse"></div>
 </section>
-
 </main>
-<script>
-function formaterDuree(heures) {
-  let h = Math.floor(heures);
-  let m = Math.round((heures - h) * 60);
-  if (m === 60) { h++; m = 0; }
-  return h + "h" + String(m).padStart(2, "0");
-}
-
-function calculerPousse() {
-  let pate = parseFloat(document.getElementById("pate").value);
-  let exterieur = parseFloat(document.getElementById("exterieur").value);
-  let levain = parseFloat(document.getElementById("levain").value);
-  let coefficient = parseFloat(document.getElementById("coefficient").value);
-  let depart = document.getElementById("depart").value;
-
-  let tEff = (pate + 2 * exterieur) / 3;
-  let classique = 5.6 * Math.sqrt(20 / levain) * Math.pow(2, (22 - tEff) / 8);
-  let estime = classique * coefficient;
-
-  let texte = "Température vécue : " + tEff.toFixed(1) + " °C<br>" +
-              "Temps classique : " + formaterDuree(classique) + "<br>" +
-              "<strong>Ton temps estimé : " + formaterDuree(estime) + "</strong>";
-
-  if (depart) {
-    let [h, m] = depart.split(":").map(Number);
-    let fin = new Date();
-    fin.setHours(h, m + Math.round(estime * 60), 0, 0);
-    texte += "<br>Mise au four vers : " +
-             String(fin.getHours()).padStart(2, "0") + "h" +
-             String(fin.getMinutes()).padStart(2, "0");
-  }
-
-  document.getElementById("resultatPousse").innerHTML = texte;
-}
-</script>
 <script>
 function formater(g) {
 return g >= 1000 ? (g / 1000).toFixed(3).replace('.', ',') + ' kg' : g + ' g';
 }
-document.querySelectorAll('section').forEach(section => {
+document.querySelectorAll('section[data-poids]').forEach(section => {
 let input = section.querySelector('input');
 let resultat = section.querySelector('.resultat');
 let ingredients = section.querySelectorAll('[data-qte]');
@@ -310,6 +276,43 @@ html += '<p class="total"><span>Total</span><span>' + formater(total) + '</span>
 resultat.innerHTML = html;
 });
 });
+</script>
+<script>
+function formaterDuree(heures) {
+let h = Math.floor(heures);
+let m = Math.round((heures - h) * 60);
+if (m === 60) { h++; m = 0; }
+return h + 'h' + String(m).padStart(2, '0');
+}
+function calculerPousse() {
+let pate = parseFloat(document.getElementById('pousse-pate').value);
+let exterieur = parseFloat(document.getElementById('pousse-exterieur').value);
+let levain = parseFloat(document.getElementById('pousse-levain').value);
+let coefficient = parseFloat(document.getElementById('pousse-coefficient').value);
+let depart = document.getElementById('pousse-depart').value;
+let resultat = document.getElementById('resultatPousse');
+if (!levain || !coefficient || isNaN(pate) || isNaN(exterieur)) {
+resultat.innerHTML = '';
+return;
+}
+let tEff = (pate + 2 * exterieur) / 3;
+let classique = 5.6 * Math.sqrt(20 / levain) * Math.pow(2, (22 - tEff) / 8);
+let estime = classique * coefficient;
+let html = '<p><span>Température vécue</span><span>' + tEff.toFixed(1).replace('.', ',') + ' °C</span></p>';
+html += '<p><span>Temps classique</span><span>' + formaterDuree(classique) + '</span></p>';
+html += '<p class="total"><span>Ton temps estimé</span><span>' + formaterDuree(estime) + '</span></p>';
+if (depart) {
+let parties = depart.split(':').map(Number);
+let fin = new Date();
+fin.setHours(parties[0], parties[1] + Math.round(estime * 60), 0, 0);
+html += '<p><span>Mise au four vers</span><span>' + String(fin.getHours()).padStart(2, '0') + 'h' + String(fin.getMinutes()).padStart(2, '0') + '</span></p>';
+}
+resultat.innerHTML = html;
+}
+document.querySelectorAll('#pousse input').forEach(input => {
+input.addEventListener('input', calculerPousse);
+});
+calculerPousse();
 </script>
 </body>
 </html>
