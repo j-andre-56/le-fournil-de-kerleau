@@ -73,10 +73,12 @@
     a:focus-visible, summary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 
     summary { cursor: pointer; list-style: none; }
+        summary h3 {
+      display: flex;
+      justify-content: space-between;
+    }
     summary h3::after {
       content: ">";
-      display: inline-block;
-      margin-left: var(--colonne);
     }
     details[open] summary h3::after { transform: rotate(90deg); }
 
