@@ -9,105 +9,120 @@
   <link rel="icon" href="assets/le-fournil-de-kerleau-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --fond: #F2E8CF;
       --noir: #000;
       --gris: rgba(0, 0, 0, .55);
+      --ligne: 1.7em;
+      --colonne: 2ch;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { background: var(--fond); scroll-behavior: smooth; }
     ::selection { background: var(--noir); color: var(--fond); }
     body {
-      max-width: 560px;
+      max-width: 56ch;
       margin: 0 auto;
-      padding: 24px 20px 64px;
-      font: 16px/1.6 'Source Code Pro', ui-monospace, monospace;
+      padding: calc(var(--ligne) * 2) 4ch calc(var(--ligne) * 4);
+      font: 13px/var(--ligne) 'Source Code Pro', ui-monospace, monospace;
+      color: var(--noir);
     }
-    a { color: inherit; }
+    a { color: inherit; text-decoration: none; }
     a:focus-visible, input:focus-visible, summary:focus-visible {
-      outline: 3px solid var(--noir);
+      outline: 2px solid var(--noir);
       outline-offset: 2px;
     }
+    h1, h2, h3 { font: inherit; }
+    h1, h2 { color: var(--gris); }
+    h3, a { padding-left: var(--colonne); }
+    p, label { padding-left: calc(var(--colonne) * 2); }
+    .gris { color: var(--gris); }
 
-    header { margin-bottom: 24px; }
-    h1 { font-size: 20px; }
-    header a { color: var(--gris); text-decoration: none; }
-
+    /* navigation : blé sur noir */
     nav {
       position: sticky;
       top: 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      padding: 12px 0;
+      gap: 1ch;
+      padding: var(--ligne) 0;
       background: var(--fond);
     }
     nav a {
-      padding: 8px 12px;
-      border: 1px solid var(--noir);
-      text-decoration: none;
+      padding: 0 1ch;
+      background: var(--noir);
+      color: var(--fond);
     }
-    nav a:active { background: var(--noir); color: var(--fond); }
+    nav a:active { background: var(--fond); color: var(--noir); }
 
     section {
-      padding: 32px 0;
-      border-top: 2px solid var(--noir);
-      scroll-margin-top: 120px;
+      padding: var(--ligne) 0;
+      scroll-margin-top: calc(var(--ligne) * 5);
     }
-    h2 { font-size: 20px; margin-bottom: 4px; }
-    .aide { color: var(--gris); margin-bottom: 16px; }
 
-    label { display: block; font-weight: 700; margin-bottom: 8px; }
+    /* champ : blé sur noir */
+    label { display: block; }
     input {
-      width: 100%;
-      padding: 16px;
+      display: block;
+      width: calc(100% - var(--colonne) * 2);
+      margin-left: calc(var(--colonne) * 2);
+      padding: calc(var(--ligne) / 2) 2ch;
       font: inherit;
-      font-size: 24px;
-      font-weight: 700;
-      background: #fff8;
-      border: 2px solid var(--noir);
+      background: var(--noir);
+      color: var(--fond);
+      border: none;
       border-radius: 0;
     }
-    input::placeholder { color: var(--gris); font-weight: 400; }
+    input::placeholder { color: var(--fond); opacity: .55; }
 
-    .resultat { margin-top: 16px; }
+    /* résultat : noir sur blé, total inversé */
+    .resultat { margin-top: var(--ligne); }
     .resultat:empty { display: none; }
     .resultat p {
       display: flex;
       justify-content: space-between;
-      gap: 16px;
-      padding: 6px 0;
-      border-bottom: 1px solid var(--gris);
+      gap: 2ch;
+      padding-right: 2ch;
     }
     .resultat .total {
-      font-weight: 700;
-      border-bottom: none;
-      border-top: 2px solid var(--noir);
-      margin-top: 4px;
-      padding-top: 10px;
+      margin-left: calc(var(--colonne) * 2);
+      padding-left: 2ch;
+      background: var(--noir);
+      color: var(--fond);
     }
 
-    details { margin-top: 16px; color: var(--gris); }
-    summary { cursor: pointer; }
-    details p { padding-left: 2ch; }
+    /* recette de base : chevron comme l'index */
+    details { margin-top: var(--ligne); }
+    summary { cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary h3 {
+      display: flex;
+      justify-content: space-between;
+      padding-right: 2ch;
+    }
+    summary h3::after { content: ">"; }
+    details[open] summary h3::after { transform: rotate(90deg); }
+    details p { color: var(--gris); }
+
+    @media (max-width: 600px) {
+      :root { --colonne: 1ch; }
+      body { padding-left: 2ch; padding-right: 2ch; }
+    }
 
     @media print {
       html { background: #fff; }
-      nav, header a, input, label, details { display: none; }
-      section { border-top: 1px solid #000; }
+      nav, input, label, details { display: none; }
     }
   </style>
 </head>
 
 <body>
 
-  <header>
-    <h1>Recettes</h1>
-    <a href="index.html">&lt; Accueil</a>
-  </header>
+  <h1>Recettes</h1>
+  <p>&nbsp;</p>
+  <a href="index.html">&lt; Accueil</a>
 
   <nav>
     <a href="#pain">Pain</a>
@@ -123,12 +138,13 @@
 
     <section id="pain" data-poids="1200">
       <h2>Pain de la semaine</h2>
-      <p class="aide">1 pain : 1200 g de pâte</p>
+      <p class="gris">1 pain : 1200 g de pâte</p>
+      <p>&nbsp;</p>
       <label for="pain-nb">Nombre de pains</label>
       <input id="pain-nb" type="number" inputmode="numeric" min="0" placeholder="Ex : 12">
       <div class="resultat"></div>
       <details>
-        <summary>Recette de base : 2340 g</summary>
+        <summary><h3>Recette de base : 2340 g</h3></summary>
         <p data-nom="Farine T80" data-qte="1000">Farine T80 : 1000 g</p>
         <p data-nom="Eau" data-qte="820">Eau : 820 g</p>
         <p data-nom="Sel" data-qte="20">Sel : 20 g</p>
@@ -138,12 +154,13 @@
 
     <section id="levain" data-poids="1">
       <h2>Rafraîchi levain</h2>
-      <p class="aide">Quantité totale de levain voulu</p>
+      <p class="gris">Quantité totale de levain voulu</p>
+      <p>&nbsp;</p>
       <label for="levain-g">Levain en grammes</label>
       <input id="levain-g" type="number" inputmode="numeric" min="0" placeholder="Ex : 6000">
       <div class="resultat"></div>
       <details>
-        <summary>Recette de base : 2200 g</summary>
+        <summary><h3>Recette de base : 2200 g</h3></summary>
         <p data-nom="Farine T80" data-qte="1000">Farine T80 : 1000 g</p>
         <p data-nom="Eau" data-qte="600">Eau : 600 g</p>
         <p data-nom="Souche" data-qte="600">Souche : 600 g</p>
@@ -152,12 +169,14 @@
 
     <section id="focaccia" data-poids="1">
       <h2>Focaccia</h2>
-      <p class="aide">1 bac gastro : 1100 g, 2 pers : 250 g</p>
+      <p class="gris">1 bac gastro : 1100 g</p>
+      <p class="gris">2 pers : 250 g</p>
+      <p>&nbsp;</p>
       <label for="focaccia-g">Pâte en grammes</label>
       <input id="focaccia-g" type="number" inputmode="numeric" min="0" placeholder="Ex : 1100">
       <div class="resultat"></div>
       <details>
-        <summary>Recette de base : 2070 g</summary>
+        <summary><h3>Recette de base : 2070 g</h3></summary>
         <p data-nom="Farine T65" data-qte="880">Farine T65 : 880 g</p>
         <p data-nom="Blé noir" data-qte="120">Blé noir : 120 g</p>
         <p data-nom="Pomme de terre" data-qte="300">Pomme de terre : 300 g</p>
@@ -171,12 +190,13 @@
 
     <section id="pizzas" data-poids="210">
       <h2>Pizzas</h2>
-      <p class="aide">1 pâton : 210 g</p>
+      <p class="gris">1 pâton : 210 g</p>
+      <p>&nbsp;</p>
       <label for="pizzas-nb">Nombre de pâtons</label>
       <input id="pizzas-nb" type="number" inputmode="numeric" min="0" placeholder="Ex : 10">
       <div class="resultat"></div>
       <details>
-        <summary>Recette de base : 1723 g</summary>
+        <summary><h3>Recette de base : 1723 g</h3></summary>
         <p data-nom="Farine T65" data-qte="1000">Farine T65 : 1000 g</p>
         <p data-nom="Sel" data-qte="23">Sel : 23 g</p>
         <p data-nom="Levure" data-qte="20">Levure : 20 g</p>
@@ -187,12 +207,14 @@
 
     <section id="choux" data-poids="15">
       <h2>Pâte à choux</h2>
-      <p class="aide">1 chou : 15 g, mélange espagnol : QS</p>
+      <p class="gris">1 chou : 15 g</p>
+      <p class="gris">Mélange espagnol : QS</p>
+      <p>&nbsp;</p>
       <label for="choux-nb">Nombre de choux</label>
       <input id="choux-nb" type="number" inputmode="numeric" min="0" placeholder="Ex : 100">
       <div class="resultat"></div>
       <details>
-        <summary>Recette de base : 705 g</summary>
+        <summary><h3>Recette de base : 705 g</h3></summary>
         <p data-nom="Eau" data-qte="250">Eau : 250 g</p>
         <p data-nom="Beurre" data-qte="100">Beurre : 100 g</p>
         <p data-nom="Sel" data-qte="5">Sel : 5 g</p>
@@ -203,12 +225,14 @@
 
     <section id="galette6" data-poids="370">
       <h2>Galette des rois 6 pers.</h2>
-      <p class="aide">1 galette : 370 g, toujours un nombre pair</p>
+      <p class="gris">1 galette : 370 g</p>
+      <p class="gris">Toujours un nombre pair</p>
+      <p>&nbsp;</p>
       <label for="galette6-nb">Nombre de galettes</label>
       <input id="galette6-nb" type="number" inputmode="numeric" min="0" step="2" placeholder="Ex : 10">
       <div class="resultat"></div>
       <details>
-        <summary>Recette de base : 370 g</summary>
+        <summary><h3>Recette de base : 370 g</h3></summary>
         <p data-nom="Beurre de tourage" data-qte="125">Beurre de tourage : 125 g</p>
         <p data-nom="Farine T45" data-qte="160">Farine T45 : 160 g</p>
         <p data-nom="Eau" data-qte="80">Eau : 80 g</p>
@@ -218,12 +242,14 @@
 
     <section id="galette8" data-poids="485">
       <h2>Galette des rois 8 pers.</h2>
-      <p class="aide">1 galette : 485 g, toujours un nombre pair</p>
+      <p class="gris">1 galette : 485 g</p>
+      <p class="gris">Toujours un nombre pair</p>
+      <p>&nbsp;</p>
       <label for="galette8-nb">Nombre de galettes</label>
       <input id="galette8-nb" type="number" inputmode="numeric" min="0" step="2" placeholder="Ex : 10">
       <div class="resultat"></div>
       <details>
-        <summary>Recette de base : 485 g</summary>
+        <summary><h3>Recette de base : 485 g</h3></summary>
         <p data-nom="Beurre de tourage" data-qte="165">Beurre de tourage : 165 g</p>
         <p data-nom="Farine T45" data-qte="210">Farine T45 : 210 g</p>
         <p data-nom="Eau" data-qte="105">Eau : 105 g</p>
@@ -256,9 +282,9 @@
         let html = '';
         ingredients.forEach(i => {
           let qte = Math.round(total * i.dataset.qte / totalRecette);
-          html += '<p><span>' + i.dataset.nom + '</span><strong>' + formater(qte) + '</strong></p>';
+          html += '<p><span>' + i.dataset.nom + '</span><span>' + formater(qte) + '</span></p>';
         });
-        html += '<p class="total"><span>Total</span><strong>' + formater(total) + '</strong></p>';
+        html += '<p class="total"><span>Total</span><span>' + formater(total) + '</span></p>';
         resultat.innerHTML = html;
       });
     });
