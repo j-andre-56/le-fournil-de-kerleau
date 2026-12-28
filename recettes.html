@@ -10,16 +10,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
+
 <style>
+/*------------------ réglages ------------------*/
 :root {
 --fond: #F2E8CF;
 --noir: #000;
 --gris: rgba(0, 0, 0, .55);
 --ligne: 1.7em;
 }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { background: var(--fond); scroll-behavior: smooth; }
-::selection { background: var(--noir); color: var(--fond); }
+
+/*------------------ base ------------------*/
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+html {
+background: var(--fond);
+scroll-behavior: smooth;
+}
+::selection {
+background: var(--noir);
+color: var(--fond);
+}
 body {
 max-width: 56ch;
 margin: 0 auto;
@@ -27,14 +41,29 @@ padding: calc(var(--ligne) * 2) 4ch calc(var(--ligne) * 4);
 font: 13px/var(--ligne) 'Source Code Pro', ui-monospace, monospace;
 color: var(--noir);
 }
-a { color: inherit; text-decoration: none; }
+
+/*------------------ titres et texte ------------------*/
+h2, h3 {
+font: inherit;
+}
+h2 {
+color: var(--gris);
+}
+.gris {
+color: var(--gris);
+}
+
+/*------------------ liens ------------------*/
+a {
+color: inherit;
+text-decoration: none;
+}
 a:focus-visible, input:focus-visible, summary:focus-visible {
 outline: 2px solid var(--noir);
 outline-offset: 2px;
 }
-h2, h3 { font: inherit; }
-h2 { color: var(--gris); }
-.gris { color: var(--gris); }
+
+/*------------------ navigation ------------------*/
 nav {
 position: sticky;
 top: 0;
@@ -49,23 +78,47 @@ padding: 0 1ch;
 background: var(--noir);
 color: var(--fond);
 }
-nav a:active { background: var(--fond); color: var(--noir); }
+nav a:active {
+background: var(--fond);
+color: var(--noir);
+}
+
+/*------------------ recettes ------------------*/
 section {
 padding: var(--ligne) 0;
 scroll-margin-top: calc(var(--ligne) * 5);
 }
-details { margin-bottom: var(--ligne); }
-summary { cursor: pointer; list-style: none; }
-summary::-webkit-details-marker { display: none; }
+
+/*------------------ recette de base ------------------*/
+details {
+margin-bottom: 0;
+}
+summary {
+cursor: pointer;
+list-style: none;
+}
+summary::-webkit-details-marker {
+display: none;
+}
 summary h3 {
 display: flex;
 justify-content: space-between;
 padding-right: 2ch;
 }
-summary h3::after { content: ">"; }
-details[open] summary h3::after { transform: rotate(90deg); }
-details p { color: var(--gris); }
-label { display: block; }
+summary h3::after {
+content: ">";
+}
+details[open] summary h3::after {
+transform: rotate(90deg);
+}
+details p {
+color: var(--gris);
+}
+
+/*------------------ calculateur ------------------*/
+label {
+display: block;
+}
 input {
 display: block;
 width: 100%;
@@ -76,9 +129,18 @@ color: var(--fond);
 border: none;
 border-radius: 0;
 }
-input::placeholder { color: var(--fond); opacity: .55; }
-.resultat { margin-top: var(--ligne); }
-.resultat:empty { display: none; }
+input::placeholder {
+color: var(--fond);
+opacity: .55;
+}
+
+/*------------------ résultat ------------------*/
+.resultat {
+margin-top: var(--ligne);
+}
+.resultat:empty {
+display: none;
+}
 .resultat p {
 display: flex;
 justify-content: space-between;
@@ -90,17 +152,31 @@ padding-left: 2ch;
 background: var(--noir);
 color: var(--fond);
 }
+
+/*------------------ mobile ------------------*/
 @media (max-width: 600px) {
-body { padding-left: 2ch; padding-right: 2ch; }
+body {
+padding-left: 2ch;
+padding-right: 2ch;
 }
+}
+
+/*------------------ impression ------------------*/
 @media print {
-html { background: #fff; }
-nav, input, label, details { display: none; }
+html {
+background: #fff;
+}
+nav, input, label, details {
+display: none;
+}
 }
 </style>
 </head>
+
 <body>
+
 <a href="index.html">&lt; Accueil</a>
+
 <nav>
 <a href="#pain">Pain</a>
 <a href="#levain">Levain</a>
@@ -110,7 +186,9 @@ nav, input, label, details { display: none; }
 <a href="#galette6">Galette 6</a>
 <a href="#galette8">Galette 8</a>
 </nav>
+
 <main>
+
 <section id="pain" data-poids="1200">
 <h2>Pain de la semaine</h2>
 <p class="gris">1 pain : 1200 g de pâte</p>
@@ -125,6 +203,7 @@ nav, input, label, details { display: none; }
 <input id="pain-nb" type="number" inputmode="numeric" min="0" placeholder="Ex : 12">
 <div class="resultat"></div>
 </section>
+
 <section id="levain" data-poids="1">
 <h2>Rafraîchi levain</h2>
 <p class="gris">Quantité totale de levain voulu</p>
@@ -138,6 +217,7 @@ nav, input, label, details { display: none; }
 <input id="levain-g" type="number" inputmode="numeric" min="0" placeholder="Ex : 6000">
 <div class="resultat"></div>
 </section>
+
 <section id="focaccia" data-poids="1">
 <h2>Focaccia</h2>
 <p class="gris">1 bac gastro : 1100 g</p>
@@ -157,6 +237,7 @@ nav, input, label, details { display: none; }
 <input id="focaccia-g" type="number" inputmode="numeric" min="0" placeholder="Ex : 1100">
 <div class="resultat"></div>
 </section>
+
 <section id="pizzas" data-poids="210">
 <h2>Pizzas</h2>
 <p class="gris">1 pâton : 210 g</p>
@@ -172,6 +253,7 @@ nav, input, label, details { display: none; }
 <input id="pizzas-nb" type="number" inputmode="numeric" min="0" placeholder="Ex : 10">
 <div class="resultat"></div>
 </section>
+
 <section id="choux" data-poids="15">
 <h2>Pâte à choux</h2>
 <p class="gris">1 chou : 15 g</p>
@@ -188,6 +270,7 @@ nav, input, label, details { display: none; }
 <input id="choux-nb" type="number" inputmode="numeric" min="0" placeholder="Ex : 100">
 <div class="resultat"></div>
 </section>
+
 <section id="galette6" data-poids="370">
 <h2>Galette des rois 6 pers.</h2>
 <p class="gris">1 galette : 370 g</p>
@@ -203,6 +286,7 @@ nav, input, label, details { display: none; }
 <input id="galette6-nb" type="number" inputmode="numeric" min="0" step="2" placeholder="Ex : 10">
 <div class="resultat"></div>
 </section>
+
 <section id="galette8" data-poids="485">
 <h2>Galette des rois 8 pers.</h2>
 <p class="gris">1 galette : 485 g</p>
@@ -218,7 +302,9 @@ nav, input, label, details { display: none; }
 <input id="galette8-nb" type="number" inputmode="numeric" min="0" step="2" placeholder="Ex : 10">
 <div class="resultat"></div>
 </section>
+
 </main>
+
 <script>
 function formater(grammes) {
 if (grammes >= 1000) {
@@ -226,15 +312,20 @@ return (grammes / 1000).toFixed(3).replace('.', ',') + ' kg';
 }
 return grammes + ' g';
 }
+
 document.querySelectorAll('section').forEach(section => {
 let input = section.querySelector('input');
 let resultat = section.querySelector('.resultat');
 let ingredients = section.querySelectorAll('[data-qte]');
 let totalRecette = 0;
 ingredients.forEach(i => totalRecette += Number(i.dataset.qte));
+
 input.addEventListener('input', () => {
 let total = input.value * section.dataset.poids;
-if (!total) { resultat.innerHTML = ''; return; }
+if (!total) {
+resultat.innerHTML = '';
+return;
+}
 let html = '';
 ingredients.forEach(i => {
 let qte = Math.round(total * i.dataset.qte / totalRecette);
@@ -245,5 +336,6 @@ resultat.innerHTML = html;
 });
 });
 </script>
+
 </body>
 </html>
