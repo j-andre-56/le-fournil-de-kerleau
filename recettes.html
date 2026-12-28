@@ -77,10 +77,6 @@ content: ">";
 details[open] summary::after {
 transform: rotate(90deg);
 }
-label {
-display: block;
-height: var(--ligne);
-}
 input {
 display: block;
 width: 100%;
@@ -136,8 +132,7 @@ color: var(--fond);
 <p data-nom="Sel" data-qte="20">Sel : 20 g</p>
 <p data-nom="Levain" data-qte="500">Levain : 500 g</p>
 </details>
-<label for="pain-nb">Nombre de pains</label>
-<input id="pain-nb" type="number" inputmode="numeric" min="0" placeholder="Ex : 12">
+<input type="number" inputmode="numeric" min="0" placeholder="Nombre de pains, ex : 12" aria-label="Nombre de pains">
 <div class="resultat"></div>
 </section>
 <section id="levain" data-poids="1">
@@ -149,8 +144,7 @@ color: var(--fond);
 <p data-nom="Eau" data-qte="600">Eau : 600 g</p>
 <p data-nom="Souche" data-qte="600">Souche : 600 g</p>
 </details>
-<label for="levain-g">Levain en grammes</label>
-<input id="levain-g" type="number" inputmode="numeric" min="0" placeholder="Ex : 6000">
+<input type="number" inputmode="numeric" min="0" placeholder="Levain en grammes, ex : 6000" aria-label="Levain en grammes">
 <div class="resultat"></div>
 </section>
 <section id="focaccia" data-poids="1">
@@ -168,8 +162,7 @@ color: var(--fond);
 <p data-nom="Huile d'olive" data-qte="70">Huile d'olive : 70 g</p>
 <p data-nom="Bassinage" data-qte="180">Bassinage : 180 g</p>
 </details>
-<label for="focaccia-g">Pâte en grammes</label>
-<input id="focaccia-g" type="number" inputmode="numeric" min="0" placeholder="Ex : 1100">
+<input type="number" inputmode="numeric" min="0" placeholder="Pâte en grammes, ex : 1100" aria-label="Pâte en grammes">
 <div class="resultat"></div>
 </section>
 <section id="pizzas" data-poids="210">
@@ -183,8 +176,7 @@ color: var(--fond);
 <p data-nom="Eau" data-qte="630">Eau : 630 g</p>
 <p data-nom="Huile d'olive" data-qte="50">Huile d'olive : 50 g</p>
 </details>
-<label for="pizzas-nb">Nombre de pâtons</label>
-<input id="pizzas-nb" type="number" inputmode="numeric" min="0" placeholder="Ex : 10">
+<input type="number" inputmode="numeric" min="0" placeholder="Nombre de pâtons, ex : 10" aria-label="Nombre de pâtons">
 <div class="resultat"></div>
 </section>
 <section id="choux" data-poids="15">
@@ -199,8 +191,7 @@ color: var(--fond);
 <p data-nom="Farine T45" data-qte="150">Farine T45 : 150 g</p>
 <p data-nom="Œufs" data-qte="200">Œufs : 200 g (4 unités)</p>
 </details>
-<label for="choux-nb">Nombre de choux</label>
-<input id="choux-nb" type="number" inputmode="numeric" min="0" placeholder="Ex : 100">
+<input type="number" inputmode="numeric" min="0" placeholder="Nombre de choux, ex : 100" aria-label="Nombre de choux">
 <div class="resultat"></div>
 </section>
 <section id="galette6" data-poids="370">
@@ -214,8 +205,7 @@ color: var(--fond);
 <p data-nom="Eau" data-qte="80">Eau : 80 g</p>
 <p data-nom="Sel" data-qte="5">Sel : 5 g</p>
 </details>
-<label for="galette6-nb">Nombre de galettes</label>
-<input id="galette6-nb" type="number" inputmode="numeric" min="0" step="2" placeholder="Ex : 10">
+<input type="number" inputmode="numeric" min="0" step="2" placeholder="Nombre de galettes, ex : 10" aria-label="Nombre de galettes">
 <div class="resultat"></div>
 </section>
 <section id="galette8" data-poids="485">
@@ -229,8 +219,7 @@ color: var(--fond);
 <p data-nom="Eau" data-qte="105">Eau : 105 g</p>
 <p data-nom="Sel" data-qte="5">Sel : 5 g</p>
 </details>
-<label for="galette8-nb">Nombre de galettes</label>
-<input id="galette8-nb" type="number" inputmode="numeric" min="0" step="2" placeholder="Ex : 10">
+<input type="number" inputmode="numeric" min="0" step="2" placeholder="Nombre de galettes, ex : 10" aria-label="Nombre de galettes">
 <div class="resultat"></div>
 </section>
 </main>
