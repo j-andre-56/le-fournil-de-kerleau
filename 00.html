@@ -94,6 +94,20 @@
       color: var(--fond);
       opacity: .55;
     }
+    button {
+      display: block;
+      width: 100%;
+      height: calc(var(--ligne) * 2);
+      margin-top: var(--ligne);
+      padding: 0 2ch;
+      font: inherit;
+      text-align: left;
+      background: var(--noir);
+      color: var(--fond);
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+    }
     .resultat {
       margin-top: var(--ligne);
     }
@@ -125,6 +139,8 @@
     <a href="#galette8">Galette 8</a>
     <a href="#pousse">Pousse</a>
   </nav>
+
+  <button type="button" id="reset">Reset</button>
 
   <main>
 
@@ -328,6 +344,23 @@
       input.addEventListener('input', calculerPousse);
     });
     calculerPousse();
+  </script>
+
+  <script>
+    // Reset : vide tous les champs et referme les recettes
+    document.getElementById('reset').addEventListener('click', () => {
+      document.querySelectorAll('input').forEach(input => {
+        input.value = '';
+      });
+      document.querySelectorAll('section[data-poids] .resultat').forEach(resultat => {
+        resultat.innerHTML = '';
+      });
+      document.querySelectorAll('details').forEach(details => {
+        details.open = false;
+      });
+      calculerPousse();
+      window.scrollTo(0, 0);
+    });
   </script>
 
 </body>
