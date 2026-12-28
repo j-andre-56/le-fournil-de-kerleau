@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
 
   <style>
-    /* réglages */
+    /*------------------ réglages ------------------*/
     :root {
       --fond: #F2E8CF;
       --gris: rgba(0, 0, 0, .55);
@@ -21,7 +21,7 @@
       --colonne: 2ch;
     }
 
-    /* base */
+    /*------------------ base ------------------*/
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { background: var(--fond); }
     body {
@@ -38,7 +38,7 @@
       border-left: 1px solid var(--gris);
     }
 
-    /* logo */
+    /*------------------ logo ------------------*/
     header {
       position: fixed;
       top: var(--ligne);
@@ -56,7 +56,7 @@
       header img { animation: none; }
     }
 
-    /* titres et texte */
+    /*------------------ titres et texte ------------------*/
     h1, h2, h3 { font: inherit; }
     h1, h2 {
       position: relative;
@@ -73,11 +73,11 @@
     h3, a { padding-left: var(--colonne); }
     p { padding-left: calc(var(--colonne) * 2); }
 
-    /* liens */
+    /*------------------ liens ------------------*/
     a { display: block; color: inherit; text-decoration: none; }
     a:focus-visible, summary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 
-    /* bouton whatsapp */
+    /*------------------ bouton whatsapp ------------------*/
     .whatsapp {
       position: fixed;
       right: 2ch;
@@ -95,7 +95,7 @@
       fill: currentColor;
     }
 
-    /* fabrications dépliantes */
+    /*------------------ fabrications dépliantes ------------------*/
     summary { cursor: pointer; list-style: none; }
     summary h3 {
       display: flex;
@@ -104,7 +104,7 @@
     summary h3::after { content: ">"; }
     details[open] summary h3::after { transform: rotate(90deg); }
 
-    /* mobile */
+    /*------------------ mobile ------------------*/
     @media (max-width: 600px) {
       :root { --colonne: 1ch; }
       body {
