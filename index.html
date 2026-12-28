@@ -95,24 +95,24 @@
       fill: currentColor;
     }
 
-    /*------------------ carré recettes ------------------*/
-    .carre {
+    /*------------------ zéro recettes ------------------*/
+    .zero {
       position: fixed;
-      left: calc(5ch - var(--ligne) / 2);
+      left: 0;
+      width: 5ch;
       top: var(--ligne);
-      width: calc(var(--ligne) / 2);
-      height: calc(var(--ligne) / 2);
       padding: 0;
-      background: var(--gris);
-      transition: transform .4s, background .4s;
+      text-align: right;
+      color: var(--gris);
+      transition: transform .4s, color .4s;
     }
-    .carre:hover,
-    .carre:focus-visible {
-      transform: rotate(45deg);
-      background: #000;
+    .zero:hover,
+    .zero:focus-visible {
+      transform: translateX(1ch);
+      color: #000;
     }
     @media (prefers-reduced-motion: reduce) {
-      .carre { transition: none; }
+      .zero { transition: none; }
     }
 
     /*------------------ fabrications dépliantes ------------------*/
@@ -136,7 +136,7 @@
         left: -6ch;
         width: 3ch;
       }
-      .carre { left: calc(3ch - var(--ligne) / 2); }
+      .zero { width: 3ch; }
     }
   </style>
 </head>
@@ -152,7 +152,7 @@
     Commande WhatsApp
   </a>
 
-  <a class="carre" href="recettes.html" aria-label="Recettes"></a>
+  <a class="zero" href="recettes.html" aria-label="Recettes">00</a>
 
   <main>
 
