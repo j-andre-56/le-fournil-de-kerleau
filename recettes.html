@@ -51,17 +51,19 @@ padding: var(--ligne) 0;
 background: var(--fond);
 }
 nav a {
+height: var(--ligne);
 padding: 0 1ch;
 background: var(--noir);
 color: var(--fond);
 }
 section {
 padding: var(--ligne) 0;
-scroll-margin-top: calc(var(--ligne) * 5);
+scroll-margin-top: calc(var(--ligne) * 4);
 }
 summary {
 display: flex;
 justify-content: space-between;
+height: var(--ligne);
 padding-right: 2ch;
 cursor: pointer;
 list-style: none;
@@ -75,10 +77,15 @@ content: ">";
 details[open] summary::after {
 transform: rotate(90deg);
 }
+label {
+display: block;
+height: var(--ligne);
+}
 input {
 display: block;
 width: 100%;
-padding: calc(var(--ligne) / 2) 2ch;
+height: calc(var(--ligne) * 2);
+padding: 0 2ch;
 font: inherit;
 background: var(--noir);
 color: var(--fond);
@@ -97,6 +104,7 @@ margin-top: var(--ligne);
 display: flex;
 justify-content: space-between;
 gap: 2ch;
+height: var(--ligne);
 padding-right: 2ch;
 }
 .resultat .total {
