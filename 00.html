@@ -1,261 +1,151 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>le fournil de kerléau - recettes</title>
-  <meta name="theme-color" content="#F2E8CF">
-  <link rel="icon" href="assets/le-fournil-de-kerleau-logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --fond: #F2E8CF;
-      --gris: rgba(0, 0, 0, .55);
-      --ligne: 1.7em;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { background: var(--fond); }
-    body {
-      max-width: 56ch;
-      padding: calc(var(--ligne) * 2) 2ch calc(var(--ligne) * 4);
-      font: 13px/var(--ligne) 'Source Code Pro', ui-monospace, monospace;
-    }
-    h2 { font: inherit; }
-    h2, .gris { color: var(--gris); }
-    a { color: inherit; text-decoration: none; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recettes</title>
+<style>
+  :root {
+    --fond: #F2E8CF;
+    --ligne: 1.7em;
+  }
+    * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: calc(var(--ligne) * 3) 2ch var(--ligne);
+    background: var(--fond);
+    font: 16px/var(--ligne) ui-monospace, monospace;
+  }
+  h1, h2, p { margin: 0; font-size: 1em; }
 
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1ch;
-      padding: var(--ligne) 0;
-    }
-    nav a, nav button, input {
-      height: var(--ligne);
-      padding: 0 2ch;
-      font: inherit;
-      background: #000;
-      color: var(--fond);
-      border: none;
-      border-radius: 0;
-    }
-    nav a, nav button { padding: 0 1ch; cursor: pointer; }
+  /* Menu en calque par-dessus le texte */
+  nav {
+    position: fixed;
+    top: var(--ligne);
+    left: 2ch;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1ch;
+  }
+  nav a, nav button, input {
+    border: 0;
+    padding: 0 2ch;
+    background: #000;
+    color: var(--fond);
+    font: inherit;
+    line-height: var(--ligne);
+    text-decoration: none;
+    cursor: pointer;
+  }
 
-    section { padding: var(--ligne) 0; }
-    input {
-      display: block;
-      max-width: 100%;
-      margin-top: var(--ligne);
-      outline: none;
-    }
-    input::placeholder { color: var(--fond); opacity: .55; }
-
-    .resultat {
-      width: max-content;
-      max-width: 100%;
-      margin-top: var(--ligne);
-    }
-    .resultat p {
-      display: flex;
-      justify-content: space-between;
-      gap: 2ch;
-      height: var(--ligne);
-    }
-  </style>
+  section {
+    padding: var(--ligne) 0;
+    scroll-margin-top: calc(var(--ligne) * 3);
+  }
+  input {
+    display: block;
+    max-width: 100%;
+    margin-top: var(--ligne);
+    outline: none;
+    cursor: text;
+  }
+  input::placeholder { color: var(--fond); }
+  .resultat {
+    margin-top: var(--ligne);
+    white-space: pre-line;
+  }
+</style>
 </head>
 <body>
 
-  <a href="index.html">&lt; Accueil</a>
+<nav>
+  <a href="#pain">Pain</a>
+  <a href="#pizza">Pizza</a>
+  <a href="#pousse">Pousse</a>
+  <button id="reset">Reset</button>
+</nav>
 
-  <nav>
-    <a href="#pain">Pain</a>
-    <a href="#levain">Levain</a>
-    <a href="#focaccia">Focaccia</a>
-    <a href="#pizzas">Pizzas</a>
-    <a href="#choux">Choux</a>
-    <a href="#pousse">Pousse</a>
-    <button type="button" id="reset">Reset</button>
-  </nav>
+<section id="pain">
+  <h2>Pain de campagne</h2>
+  <input id="pain-farine" type="number" inputmode="decimal" placeholder="Farine en g : ex 1000">
+  <input id="pain-eau" type="number" inputmode="decimal" placeholder="Hydratation en % : ex 65">
+  <input id="pain-sel" type="number" inputmode="decimal" placeholder="Sel en % : ex 2">
+  <input id="pain-levain" type="number" inputmode="decimal" placeholder="Levain en % : ex 20">
+  <p class="resultat" id="pain-resultat"></p>
+</section>
 
-  <main>
+<section id="pizza">
+  <h2>Pâte à pizza</h2>
+  <input id="pizza-farine" type="number" inputmode="decimal" placeholder="Farine en g : ex 500">
+  <input id="pizza-eau" type="number" inputmode="decimal" placeholder="Hydratation en % : ex 62">
+  <input id="pizza-sel" type="number" inputmode="decimal" placeholder="Sel en % : ex 2.5">
+  <input id="pizza-levure" type="number" inputmode="decimal" placeholder="Levure en % : ex 0.5">
+  <p class="resultat" id="pizza-resultat"></p>
+</section>
 
-    <section id="pain" data-poids="1200">
-      <h2>Pain de la semaine</h2>
-      <p class="gris">1 pain : 1200 g de pâte</p>
-      <p>Recette de base : 2340 g</p>
-      <p class="gris" data-nom="Farine T80" data-qte="1000">Farine T80 : 1000 g</p>
-      <p class="gris" data-nom="Eau" data-qte="820">Eau : 820 g</p>
-      <p class="gris" data-nom="Sel" data-qte="20">Sel : 20 g</p>
-      <p class="gris" data-nom="Levain" data-qte="500">Levain : 500 g</p>
-      <input style="width: calc(23ch + 4ch)" type="number" inputmode="numeric" min="0" placeholder="Nombre de pains : ex 13" aria-label="Nombre de pains">
-      <div class="resultat"></div>
-    </section>
+<section id="pousse">
+  <h2>Pousse</h2>
+  <input id="pousse-depart" type="time" placeholder="00:00" aria-label="Heure de sortie de pétrissage">
+  <input id="pousse-duree" type="number" inputmode="decimal" placeholder="Durée en h : ex 4">
+  <p class="resultat" id="pousse-resultat"></p>
+</section>
 
-    <section id="levain" data-poids="1">
-      <h2>Rafraîchi levain</h2>
-      <p class="gris">Quantité totale de levain voulu</p>
-      <p>Recette de base : 2200 g</p>
-      <p class="gris" data-nom="Farine T80" data-qte="1000">Farine T80 : 1000 g</p>
-      <p class="gris" data-nom="Eau" data-qte="600">Eau : 600 g</p>
-      <p class="gris" data-nom="Souche" data-qte="600">Souche : 600 g</p>
-      <input style="width: calc(32ch + 4ch)" type="number" inputmode="numeric" min="0" placeholder="Poids total recherché : ex 6000g" aria-label="Poids total recherché">
-      <div class="resultat"></div>
-    </section>
+<script>
+  // Largeur des champs : celle du libellé
+  document.querySelectorAll('input[placeholder]').forEach(input => {
+    input.style.width = (input.placeholder.length + 4) + 'ch';
+  });
 
-    <section id="focaccia" data-poids="1">
-      <h2>Focaccia</h2>
-      <p class="gris">1 bac gastro : 1100 g</p>
-      <p class="gris">2 pers : 250 g</p>
-      <p>Recette de base : 2070 g</p>
-      <p class="gris" data-nom="Farine T65" data-qte="880">Farine T65 : 880 g</p>
-      <p class="gris" data-nom="Blé noir" data-qte="120">Blé noir : 120 g</p>
-      <p class="gris" data-nom="Pomme de terre" data-qte="300">Pomme de terre : 300 g</p>
-      <p class="gris" data-nom="Sel" data-qte="20">Sel : 20 g</p>
-      <p class="gris" data-nom="Levure" data-qte="20">Levure : 20 g</p>
-      <p class="gris" data-nom="Eau" data-qte="480">Eau : 480 g</p>
-      <p class="gris" data-nom="Huile d'olive" data-qte="70">Huile d'olive : 70 g</p>
-      <p class="gris" data-nom="Bassinage" data-qte="180">Bassinage : 180 g</p>
-      <input style="width: calc(26ch + 4ch)" type="number" inputmode="numeric" min="0" placeholder="Pâte en grammes, ex : 1100" aria-label="Pâte en grammes">
-      <div class="resultat"></div>
-    </section>
+  // Valeur d'un champ, ou valeur par défaut si vide
+  function valeur(id, defaut) {
+    let v = parseFloat(document.getElementById(id).value);
+    return isNaN(v) ? defaut : v;
+  }
+  function nombre(n) {
+    return Math.round(n * 10) / 10;
+  }
 
-    <section id="pizzas" data-poids="210">
-      <h2>Pizzas</h2>
-      <p class="gris">1 pâton : 210 g</p>
-      <p>Recette de base : 1723 g</p>
-      <p class="gris" data-nom="Farine T65" data-qte="1000">Farine T65 : 1000 g</p>
-      <p class="gris" data-nom="Sel" data-qte="23">Sel : 23 g</p>
-      <p class="gris" data-nom="Levure" data-qte="20">Levure : 20 g</p>
-      <p class="gris" data-nom="Eau" data-qte="630">Eau : 630 g</p>
-      <p class="gris" data-nom="Huile d'olive" data-qte="50">Huile d'olive : 50 g</p>
-      <input style="width: calc(25ch + 4ch)" type="number" inputmode="numeric" min="0" placeholder="Nombre de pâtons, ex : 10" aria-label="Nombre de pâtons">
-      <div class="resultat"></div>
-    </section>
+  function pain() {
+    let farine = valeur('pain-farine', 1000);
+    document.getElementById('pain-resultat').textContent =
+      'Farine : ' + nombre(farine) + ' g\n' +
+      'Eau : ' + nombre(farine * valeur('pain-eau', 65) / 100) + ' g\n' +
+      'Sel : ' + nombre(farine * valeur('pain-sel', 2) / 100) + ' g\n' +
+      'Levain : ' + nombre(farine * valeur('pain-levain', 20) / 100) + ' g';
+  }
 
-    <section id="choux" data-poids="15">
-      <h2>Pâte à choux</h2>
-      <p class="gris">1 chou : 15 g</p>
-      <p class="gris">Mélange espagnol : QS</p>
-      <p>Recette de base : 705 g</p>
-      <p class="gris" data-nom="Eau" data-qte="250">Eau : 250 g</p>
-      <p class="gris" data-nom="Beurre" data-qte="100">Beurre : 100 g</p>
-      <p class="gris" data-nom="Sel" data-qte="5">Sel : 5 g</p>
-      <p class="gris" data-nom="Farine T45" data-qte="150">Farine T45 : 150 g</p>
-      <p class="gris" data-nom="Œufs" data-qte="200">Œufs : 200 g (4 unités)</p>
-      <input style="width: calc(25ch + 4ch)" type="number" inputmode="numeric" min="0" placeholder="Nombre de choux, ex : 100" aria-label="Nombre de choux">
-      <div class="resultat"></div>
-    </section>
+  function pizza() {
+    let farine = valeur('pizza-farine', 500);
+    document.getElementById('pizza-resultat').textContent =
+      'Farine : ' + nombre(farine) + ' g\n' +
+      'Eau : ' + nombre(farine * valeur('pizza-eau', 62) / 100) + ' g\n' +
+      'Sel : ' + nombre(farine * valeur('pizza-sel', 2.5) / 100) + ' g\n' +
+      'Levure : ' + nombre(farine * valeur('pizza-levure', 0.5) / 100) + ' g';
+  }
 
-    <section id="pousse">
-      <h2>Pousse</h2>
-      <p class="gris">Estimation, à confirmer à l'œil</p>
-      <input style="width: calc(27ch + 4ch)" type="number" inputmode="decimal" id="pousse-pate" step="0.5" placeholder="Température de pâte : ex 24" aria-label="Température de pâte">
-      <input style="width: calc(30ch + 4ch)" type="number" inputmode="decimal" id="pousse-exterieur" step="0.5" placeholder="Température extérieure : ex 17" aria-label="Température extérieure">
-      <input style="width: calc(19ch + 4ch)" type="number" inputmode="decimal" id="pousse-levain" step="5" placeholder="Levain en % : ex 50" aria-label="Levain en pourcent">
-      <input style="width: calc(32ch + 4ch)" type="number" inputmode="decimal" id="pousse-coefficient" step="0.1" placeholder="Coefficient de mon levain : ex 2" aria-label="Coefficient de mon levain">
-      <input style="width: calc(5ch + 4ch)" type="time" id="pousse-depart" aria-label="Heure de sortie de pétrissage">
-      <div class="resultat" id="resultatPousse"></div>
-    </section>
-
-  </main>
-
-  <script>
-    // Recettes : mise à l'échelle selon la quantité demandée
-    function formater(g) {
-      return g >= 1000 ? (g / 1000).toFixed(3).replace('.', ',') + ' kg' : g + ' g';
+  function pousse() {
+    let depart = document.getElementById('pousse-depart').value;
+    let texte = 'Fin de pousse : --:--';
+    if (depart) {
+      let [h, m] = depart.split(':').map(Number);
+      let fin = new Date(0, 0, 0, h, m + valeur('pousse-duree', 4) * 60);
+      texte = 'Fin de pousse : ' +
+        String(fin.getHours()).padStart(2, '0') + ':' +
+        String(fin.getMinutes()).padStart(2, '0');
     }
+    document.getElementById('pousse-resultat').textContent = texte;
+  }
 
-    document.querySelectorAll('section[data-poids]').forEach(section => {
-      let input = section.querySelector('input');
-      let resultat = section.querySelector('.resultat');
-      let ingredients = section.querySelectorAll('[data-qte]');
-      let totalRecette = 0;
-      ingredients.forEach(i => totalRecette += Number(i.dataset.qte));
-
-      input.addEventListener('input', () => {
-        let total = input.value * section.dataset.poids;
-        let html = '';
-        if (total > 0) {
-          ingredients.forEach(i => {
-            let qte = Math.round(total * i.dataset.qte / totalRecette);
-            html += '<p><span>' + i.dataset.nom + '</span><span>' + formater(qte) + '</span></p>';
-          });
-          html += '<p><span>Total</span><span>' + formater(total) + '</span></p>';
-        }
-        resultat.innerHTML = html;
-      });
-    });
-  </script>
-
-  <script>
-    // Pousse : modèle classique multiplié par le coefficient du levain
-    function formaterDuree(heures) {
-      let h = Math.floor(heures);
-      let m = Math.round((heures - h) * 60);
-      if (m === 60) { h++; m = 0; }
-      return h + 'h' + String(m).padStart(2, '0');
-    }
-
-    function calculerPousse() {
-      let pate = parseFloat(document.getElementById('pousse-pate').value);
-      let exterieur = parseFloat(document.getElementById('pousse-exterieur').value);
-      let levain = parseFloat(document.getElementById('pousse-levain').value);
-      let coefficient = parseFloat(document.getElementById('pousse-coefficient').value);
-      let depart = document.getElementById('pousse-depart').value;
-      let resultat = document.getElementById('resultatPousse');
-
-      if (isNaN(pate)) pate = 24;
-      if (isNaN(exterieur)) exterieur = 17;
-      if (isNaN(levain)) levain = 50;
-      if (isNaN(coefficient)) coefficient = 2;
-
-      if (levain <= 0 || coefficient <= 0) {
-        resultat.innerHTML = '';
-        return;
-      }
-
-      let tEff = (pate + 2 * exterieur) / 3;
-      let classique = 5.6 * Math.sqrt(20 / levain) * Math.pow(2, (22 - tEff) / 8);
-      let estime = classique * coefficient;
-
-      let html = '<p><span>Température vécue</span><span>' + tEff.toFixed(1).replace('.', ',') + ' °C</span></p>';
-      html += '<p><span>Temps classique</span><span>' + formaterDuree(classique) + '</span></p>';
-      html += '<p><span>Ton temps estimé</span><span>' + formaterDuree(estime) + '</span></p>';
-
-      if (depart) {
-        let parties = depart.split(':').map(Number);
-        let fin = new Date();
-        fin.setHours(parties[0], parties[1] + Math.round(estime * 60), 0, 0);
-        html += '<p><span>Mise au four vers</span><span>'
-          + String(fin.getHours()).padStart(2, '0') + 'h'
-          + String(fin.getMinutes()).padStart(2, '0') + '</span></p>';
-      }
-
-      resultat.innerHTML = html;
-    }
-
-    document.querySelectorAll('#pousse input').forEach(input => {
-      input.addEventListener('input', calculerPousse);
-    });
-    calculerPousse();
-  </script>
-
-  <script>
-    // Reset : vide tous les champs
-    document.getElementById('reset').addEventListener('click', () => {
-      document.querySelectorAll('input').forEach(input => {
-        input.value = '';
-      });
-      document.querySelectorAll('section[data-poids] .resultat').forEach(resultat => {
-        resultat.innerHTML = '';
-      });
-      calculerPousse();
-      window.scrollTo(0, 0);
-    });
-  </script>
+  function calculer() { pain(); pizza(); pousse(); }
+  document.querySelectorAll('input').forEach(input =>
+    input.addEventListener('input', calculer));
+  document.getElementById('reset').addEventListener('click', () => {
+    document.querySelectorAll('input').forEach(input => input.value = '');
+    calculer();
+  });
+  calculer();
+</script>
 
 </body>
 </html>
