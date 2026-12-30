@@ -60,7 +60,7 @@
     input {
       display: block;
       max-width: 100%;
-      height: calc(var(--ligne) * 2);
+      height: var(--ligne);
       margin-top: var(--ligne);
       padding: 0 2ch;
       font: inherit;
@@ -83,11 +83,6 @@
       gap: 2ch;
       height: var(--ligne);
     }
-    .resultat .total {
-      padding-left: 2ch;
-      background: var(--noir);
-      color: var(--fond);
-    }
   </style>
 </head>
 <body>
@@ -100,8 +95,6 @@
     <a href="#focaccia">Focaccia</a>
     <a href="#pizzas">Pizzas</a>
     <a href="#choux">Choux</a>
-    <a href="#galette6">Galette 6</a>
-    <a href="#galette8">Galette 8</a>
     <a href="#pousse">Pousse</a>
     <button type="button" id="reset">Reset</button>
   </nav>
@@ -219,7 +212,7 @@
             let qte = Math.round(total * i.dataset.qte / totalRecette);
             html += '<p><span>' + i.dataset.nom + '</span><span>' + formater(qte) + '</span></p>';
           });
-          html += '<p class="total"><span>Total</span><span>' + formater(total) + '</span></p>';
+          html += '<p><span>Total</span><span>' + formater(total) + '</span></p>';
         }
         resultat.innerHTML = html;
       });
@@ -259,7 +252,7 @@
 
       let html = '<p><span>Température vécue</span><span>' + tEff.toFixed(1).replace('.', ',') + ' °C</span></p>';
       html += '<p><span>Temps classique</span><span>' + formaterDuree(classique) + '</span></p>';
-      html += '<p class="total"><span>Ton temps estimé</span><span>' + formaterDuree(estime) + '</span></p>';
+      html += '<p><span>Ton temps estimé</span><span>' + formaterDuree(estime) + '</span></p>';
 
       if (depart) {
         let parties = depart.split(':').map(Number);
