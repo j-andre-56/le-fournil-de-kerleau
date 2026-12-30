@@ -59,7 +59,7 @@
 
     input {
       display: block;
-      width: 100%;
+      max-width: 100%;
       height: calc(var(--ligne) * 2);
       margin-top: var(--ligne);
       padding: 0 2ch;
@@ -72,7 +72,11 @@
     }
     input::placeholder { color: var(--fond); opacity: .55; }
 
-    .resultat { margin-top: var(--ligne); }
+    .resultat {
+      width: max-content;
+      max-width: 100%;
+      margin-top: var(--ligne);
+    }
     .resultat p {
       display: flex;
       justify-content: space-between;
@@ -114,7 +118,7 @@
         <p data-nom="Sel" data-qte="20">Sel : 20 g</p>
         <p data-nom="Levain" data-qte="500">Levain : 500 g</p>
       </details>
-      <input type="number" inputmode="numeric" min="0" placeholder="Nombre de pains : ex 13" aria-label="Nombre de pains">
+      <input style="width: calc(23ch + 4ch)" type="number" inputmode="numeric" min="0" placeholder="Nombre de pains : ex 13" aria-label="Nombre de pains">
       <div class="resultat"></div>
     </section>
 
@@ -127,7 +131,7 @@
         <p data-nom="Eau" data-qte="600">Eau : 600 g</p>
         <p data-nom="Souche" data-qte="600">Souche : 600 g</p>
       </details>
-      <input type="number" inputmode="numeric" min="0" placeholder="Poids total recherché : ex 6000g" aria-label="Poids total recherché">
+      <input style="width: calc(32ch + 4ch)" type="number" inputmode="numeric" min="0" placeholder="Poids total recherché : ex 6000g" aria-label="Poids total recherché">
       <div class="resultat"></div>
     </section>
 
@@ -146,7 +150,7 @@
         <p data-nom="Huile d'olive" data-qte="70">Huile d'olive : 70 g</p>
         <p data-nom="Bassinage" data-qte="180">Bassinage : 180 g</p>
       </details>
-      <input type="number" inputmode="numeric" min="0" placeholder="Pâte en grammes, ex : 1100" aria-label="Pâte en grammes">
+      <input style="width: calc(26ch + 4ch)" type="number" inputmode="numeric" min="0" placeholder="Pâte en grammes, ex : 1100" aria-label="Pâte en grammes">
       <div class="resultat"></div>
     </section>
 
@@ -161,7 +165,7 @@
         <p data-nom="Eau" data-qte="630">Eau : 630 g</p>
         <p data-nom="Huile d'olive" data-qte="50">Huile d'olive : 50 g</p>
       </details>
-      <input type="number" inputmode="numeric" min="0" placeholder="Nombre de pâtons, ex : 10" aria-label="Nombre de pâtons">
+      <input style="width: calc(25ch + 4ch)" type="number" inputmode="numeric" min="0" placeholder="Nombre de pâtons, ex : 10" aria-label="Nombre de pâtons">
       <div class="resultat"></div>
     </section>
 
@@ -177,48 +181,18 @@
         <p data-nom="Farine T45" data-qte="150">Farine T45 : 150 g</p>
         <p data-nom="Œufs" data-qte="200">Œufs : 200 g (4 unités)</p>
       </details>
-      <input type="number" inputmode="numeric" min="0" placeholder="Nombre de choux, ex : 100" aria-label="Nombre de choux">
-      <div class="resultat"></div>
-    </section>
-
-    <section id="galette6" data-poids="370">
-      <h2>Galette des rois 6 pers.</h2>
-      <p class="gris">1 galette : 370 g</p>
-      <p class="gris">Toujours un nombre pair</p>
-      <details>
-        <summary>Recette de base : 370 g</summary>
-        <p data-nom="Beurre de tourage" data-qte="125">Beurre de tourage : 125 g</p>
-        <p data-nom="Farine T45" data-qte="160">Farine T45 : 160 g</p>
-        <p data-nom="Eau" data-qte="80">Eau : 80 g</p>
-        <p data-nom="Sel" data-qte="5">Sel : 5 g</p>
-      </details>
-      <input type="number" inputmode="numeric" min="0" step="2" placeholder="Nombre de galettes, ex : 10" aria-label="Nombre de galettes">
-      <div class="resultat"></div>
-    </section>
-
-    <section id="galette8" data-poids="485">
-      <h2>Galette des rois 8 pers.</h2>
-      <p class="gris">1 galette : 485 g</p>
-      <p class="gris">Toujours un nombre pair</p>
-      <details>
-        <summary>Recette de base : 485 g</summary>
-        <p data-nom="Beurre de tourage" data-qte="165">Beurre de tourage : 165 g</p>
-        <p data-nom="Farine T45" data-qte="210">Farine T45 : 210 g</p>
-        <p data-nom="Eau" data-qte="105">Eau : 105 g</p>
-        <p data-nom="Sel" data-qte="5">Sel : 5 g</p>
-      </details>
-      <input type="number" inputmode="numeric" min="0" step="2" placeholder="Nombre de galettes, ex : 10" aria-label="Nombre de galettes">
+      <input style="width: calc(25ch + 4ch)" type="number" inputmode="numeric" min="0" placeholder="Nombre de choux, ex : 100" aria-label="Nombre de choux">
       <div class="resultat"></div>
     </section>
 
     <section id="pousse">
       <h2>Pousse</h2>
       <p class="gris">Estimation, à confirmer à l'œil</p>
-      <input type="number" inputmode="decimal" id="pousse-pate" step="0.5" placeholder="Température de pâte : ex 24" aria-label="Température de pâte">
-      <input type="number" inputmode="decimal" id="pousse-exterieur" step="0.5" placeholder="Température extérieure : ex 17" aria-label="Température extérieure">
-      <input type="number" inputmode="decimal" id="pousse-levain" step="5" placeholder="Levain en % : ex 50" aria-label="Levain en pourcent">
-      <input type="number" inputmode="decimal" id="pousse-coefficient" step="0.1" placeholder="Coefficient de mon levain : ex 2" aria-label="Coefficient de mon levain">
-      <input type="time" id="pousse-depart" aria-label="Heure de sortie de pétrissage">
+      <input style="width: calc(27ch + 4ch)" type="number" inputmode="decimal" id="pousse-pate" step="0.5" placeholder="Température de pâte : ex 24" aria-label="Température de pâte">
+      <input style="width: calc(30ch + 4ch)" type="number" inputmode="decimal" id="pousse-exterieur" step="0.5" placeholder="Température extérieure : ex 17" aria-label="Température extérieure">
+      <input style="width: calc(19ch + 4ch)" type="number" inputmode="decimal" id="pousse-levain" step="5" placeholder="Levain en % : ex 50" aria-label="Levain en pourcent">
+      <input style="width: calc(32ch + 4ch)" type="number" inputmode="decimal" id="pousse-coefficient" step="0.1" placeholder="Coefficient de mon levain : ex 2" aria-label="Coefficient de mon levain">
+      <input style="width: calc(5ch + 4ch)" type="time" id="pousse-depart" aria-label="Heure de sortie de pétrissage">
       <div class="resultat" id="resultatPousse"></div>
     </section>
 
