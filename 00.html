@@ -54,7 +54,7 @@
       outline: none;
     }
     input::placeholder { color: var(--fond); opacity: .55; }
-    select { width: 30ch; }
+    select { width: 32ch; }
 
     .resultat {
       width: max-content;
@@ -147,21 +147,21 @@
       <div class="resultat"></div>
     </section>
 
-<section id="tb">
-  <h2>Température de base</h2>
-  <p class="gris">Eau à calculer pour la pâte visée</p>
-  <input type="number" inputmode="decimal" id="tb-visee" step="0.5" placeholder="Pâte visée °C : ex 24" aria-label="Pâte visée">
-  <input type="number" inputmode="decimal" id="tb-farine" step="0.5" placeholder="Farine °C : ex 17" aria-label="Température de la farine">
-  <input type="number" inputmode="decimal" id="tb-hydratation" step="1" placeholder="Hydratation % : ex 82" aria-label="Hydratation">
-  <input type="number" inputmode="decimal" id="tb-levain" step="5" placeholder="Levain % : ex 50" aria-label="Levain en pourcent">
-  <input type="number" inputmode="decimal" id="tb-levain-temp" step="0.5" placeholder="Levain °C : ex 17" aria-label="Température du levain">
-  <select id="tb-chauffe" aria-label="Type de pétrissage">
-    <option value="1">Pétrissage main : +1 °C</option>
-    <option value="3">Pétrissage lent : +3 °C</option>
-    <option value="6">Pétrissage amélioré : +6 °C</option>
-  </select>
-  <div class="resultat" id="resultatTB"></div>
-</section>
+    <section id="tb">
+      <h2>Température de base</h2>
+      <p class="gris">Eau à calculer pour la pâte visée</p>
+      <input type="number" inputmode="decimal" id="tb-visee" step="0.5" placeholder="Pâte visée °C : ex 24" aria-label="Pâte visée">
+      <input type="number" inputmode="decimal" id="tb-farine" step="0.5" placeholder="Farine °C : ex 17" aria-label="Température de la farine">
+      <input type="number" inputmode="decimal" id="tb-hydratation" step="1" placeholder="Hydratation % : ex 82" aria-label="Hydratation">
+      <input type="number" inputmode="decimal" id="tb-levain" step="5" placeholder="Levain % : ex 50" aria-label="Levain en pourcent">
+      <input type="number" inputmode="decimal" id="tb-levain-temp" step="0.5" placeholder="Levain °C : ex 17" aria-label="Température du levain">
+      <select id="tb-chauffe" aria-label="Type de pétrissage">
+        <option value="1">Pétrissage main : +1 °C</option>
+        <option value="3">Pétrissage lent : +3 °C</option>
+        <option value="6">Pétrissage amélioré : +6 °C</option>
+      </select>
+      <div class="resultat" id="resultatTB"></div>
+    </section>
 
     <section id="pousse">
       <h2>Pousse</h2>
@@ -272,37 +272,37 @@
     calculerPousse();
   </script>
 
-<script>
-  // TB : température d'eau par moyenne pondérée des masses
-  function calculerTB() {
-    let visee = valeur('tb-visee', 24);
-    let farine = valeur('tb-farine', 17);
-    let hydratation = valeur('tb-hydratation', 82);
-    let levain = valeur('tb-levain', 50);
-    let levainTemp = valeur('tb-levain-temp', 17);
-    let chauffe = parseFloat(document.getElementById('tb-chauffe').value);
-    let resultat = document.getElementById('resultatTB');
+  <script>
+    // TB : température d'eau par moyenne pondérée des masses
+    function calculerTB() {
+      let visee = valeur('tb-visee', 24);
+      let farine = valeur('tb-farine', 17);
+      let hydratation = valeur('tb-hydratation', 82);
+      let levain = valeur('tb-levain', 50);
+      let levainTemp = valeur('tb-levain-temp', 17);
+      let chauffe = parseFloat(document.getElementById('tb-chauffe').value);
+      let resultat = document.getElementById('resultatTB');
 
-    if (hydratation <= 0) {
-      resultat.innerHTML = '';
-      return;
+      if (hydratation <= 0) {
+        resultat.innerHTML = '';
+        return;
+      }
+
+      let eau = ((visee - chauffe) * (100 + hydratation + levain)
+        - 100 * farine - levain * levainTemp) / hydratation;
+
+      let html = '<p><span>Eau</span><span>'
+        + eau.toFixed(1).replace('.', ',') + ' °C</span></p>';
+      if (eau < 2) html += '<p class="gris">Eau glacée, voire glace pilée</p>';
+      if (eau > 40) html += '<p class="gris">Attention, chaud pour le levain</p>';
+      resultat.innerHTML = html;
     }
 
-    let eau = ((visee - chauffe) * (100 + hydratation + levain)
-      - 100 * farine - levain * levainTemp) / hydratation;
-
-    let html = '<p><span>Eau</span><span>'
-      + eau.toFixed(1).replace('.', ',') + ' °C</span></p>';
-    if (eau < 2) html += '<p class="gris">Eau glacée, voire glace pilée</p>';
-    if (eau > 40) html += '<p class="gris">Attention, chaud pour le levain</p>';
-    resultat.innerHTML = html;
-  }
-
-  document.querySelectorAll('#tb input, #tb select').forEach(champ => {
-    champ.addEventListener('input', calculerTB);
-  });
-  calculerTB();
-</script>
+    document.querySelectorAll('#tb input, #tb select').forEach(champ => {
+      champ.addEventListener('input', calculerTB);
+    });
+    calculerTB();
+  </script>
 
   <script>
     // Reset : vide tous les champs, chaque calculateur se recalcule
@@ -311,6 +311,9 @@
         input.value = '';
         input.dispatchEvent(new Event('input'));
       });
+      let chauffe = document.getElementById('tb-chauffe');
+      chauffe.value = '1';
+      chauffe.dispatchEvent(new Event('input'));
       window.scrollTo(0, 0);
     });
   </script>
