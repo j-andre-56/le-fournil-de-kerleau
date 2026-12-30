@@ -45,12 +45,13 @@
     nav a, nav button { padding: 0 1ch; cursor: pointer; }
 
     section { padding: var(--ligne) 0; }
-    input {
-      display: block;
-      max-width: 100%;
-      margin-top: var(--ligne);
-      outline: none;
-    }
+     input {
+     display: block;
+     height: calc(var(--ligne) * 2);
+     max-width: 100%;
+     margin-top: var(--ligne);
+     outline: none;
+}
     input::placeholder { color: var(--fond); opacity: .55; }
 
     .resultat {
@@ -86,10 +87,10 @@
       <h2>Pain de la semaine</h2>
       <p class="gris">1 pain : 1200 g de pâte</p>
       <p>Recette de base : 2340 g</p>
-      <p class="gris" data-nom="Farine T80" data-qte="1000">Farine T80 : 1000 g</p>
-      <p class="gris" data-nom="Eau" data-qte="820">Eau : 820 g</p>
-      <p class="gris" data-nom="Sel" data-qte="20">Sel : 20 g</p>
-      <p class="gris" data-nom="Levain" data-qte="500">Levain : 500 g</p>
+      <p class="gris ing">Farine T80 : 1000 g</p>
+      <p class="gris ing">Eau : 820 g</p>
+      <p class="gris ing">Sel : 20 g</p>
+      <p class="gris ing">Levain : 500 g</p>
       <input type="number" inputmode="numeric" min="0" placeholder="Nombre de pains : ex 13" aria-label="Nombre de pains">
       <div class="resultat"></div>
     </section>
@@ -98,9 +99,9 @@
       <h2>Rafraîchi levain</h2>
       <p class="gris">Quantité totale de levain voulu</p>
       <p>Recette de base : 2200 g</p>
-      <p class="gris" data-nom="Farine T80" data-qte="1000">Farine T80 : 1000 g</p>
-      <p class="gris" data-nom="Eau" data-qte="600">Eau : 600 g</p>
-      <p class="gris" data-nom="Souche" data-qte="600">Souche : 600 g</p>
+      <p class="gris ing">Farine T80 : 1000 g</p>
+      <p class="gris ing">Eau : 600 g</p>
+      <p class="gris ing">Souche : 600 g</p>
       <input type="number" inputmode="numeric" min="0" placeholder="Poids total recherché : ex 6000g" aria-label="Poids total recherché">
       <div class="resultat"></div>
     </section>
@@ -110,14 +111,14 @@
       <p class="gris">1 bac gastro : 1100 g</p>
       <p class="gris">2 pers : 250 g</p>
       <p>Recette de base : 2070 g</p>
-      <p class="gris" data-nom="Farine T65" data-qte="880">Farine T65 : 880 g</p>
-      <p class="gris" data-nom="Blé noir" data-qte="120">Blé noir : 120 g</p>
-      <p class="gris" data-nom="Pomme de terre" data-qte="300">Pomme de terre : 300 g</p>
-      <p class="gris" data-nom="Sel" data-qte="20">Sel : 20 g</p>
-      <p class="gris" data-nom="Levure" data-qte="20">Levure : 20 g</p>
-      <p class="gris" data-nom="Eau" data-qte="480">Eau : 480 g</p>
-      <p class="gris" data-nom="Huile d'olive" data-qte="70">Huile d'olive : 70 g</p>
-      <p class="gris" data-nom="Bassinage" data-qte="180">Bassinage : 180 g</p>
+      <p class="gris ing">Farine T65 : 880 g</p>
+      <p class="gris ing">Blé noir : 120 g</p>
+      <p class="gris ing">Pomme de terre : 300 g</p>
+      <p class="gris ing">Sel : 20 g</p>
+      <p class="gris ing">Levure : 20 g</p>
+      <p class="gris ing">Eau : 480 g</p>
+      <p class="gris ing">Huile d'olive : 70 g</p>
+      <p class="gris ing">Bassinage : 180 g</p>
       <input type="number" inputmode="numeric" min="0" placeholder="Pâte en grammes, ex : 1100" aria-label="Pâte en grammes">
       <div class="resultat"></div>
     </section>
@@ -126,11 +127,11 @@
       <h2>Pizzas</h2>
       <p class="gris">1 pâton : 210 g</p>
       <p>Recette de base : 1723 g</p>
-      <p class="gris" data-nom="Farine T65" data-qte="1000">Farine T65 : 1000 g</p>
-      <p class="gris" data-nom="Sel" data-qte="23">Sel : 23 g</p>
-      <p class="gris" data-nom="Levure" data-qte="20">Levure : 20 g</p>
-      <p class="gris" data-nom="Eau" data-qte="630">Eau : 630 g</p>
-      <p class="gris" data-nom="Huile d'olive" data-qte="50">Huile d'olive : 50 g</p>
+      <p class="gris ing">Farine T65 : 1000 g</p>
+      <p class="gris ing">Sel : 23 g</p>
+      <p class="gris ing">Levure : 20 g</p>
+      <p class="gris ing">Eau : 630 g</p>
+      <p class="gris ing">Huile d'olive : 50 g</p>
       <input type="number" inputmode="numeric" min="0" placeholder="Nombre de pâtons, ex : 10" aria-label="Nombre de pâtons">
       <div class="resultat"></div>
     </section>
@@ -140,11 +141,11 @@
       <p class="gris">1 chou : 15 g</p>
       <p class="gris">Mélange espagnol : QS</p>
       <p>Recette de base : 705 g</p>
-      <p class="gris" data-nom="Eau" data-qte="250">Eau : 250 g</p>
-      <p class="gris" data-nom="Beurre" data-qte="100">Beurre : 100 g</p>
-      <p class="gris" data-nom="Sel" data-qte="5">Sel : 5 g</p>
-      <p class="gris" data-nom="Farine T45" data-qte="150">Farine T45 : 150 g</p>
-      <p class="gris" data-nom="Œufs" data-qte="200">Œufs : 200 g (4 unités)</p>
+      <p class="gris ing">Eau : 250 g</p>
+      <p class="gris ing">Beurre : 100 g</p>
+      <p class="gris ing">Sel : 5 g</p>
+      <p class="gris ing">Farine T45 : 150 g</p>
+      <p class="gris ing">Œufs : 200 g (4 unités)</p>
       <input type="number" inputmode="numeric" min="0" placeholder="Nombre de choux, ex : 100" aria-label="Nombre de choux">
       <div class="resultat"></div>
     </section>
@@ -171,6 +172,7 @@
 
   <script>
     // Recettes : mise à l'échelle selon la quantité demandée
+    // Les ingrédients sont lus dans le texte : "Nom : quantité g"
     function formater(g) {
       return g >= 1000 ? (g / 1000).toFixed(3).replace('.', ',') + ' kg' : g + ' g';
     }
@@ -178,17 +180,23 @@
     document.querySelectorAll('section[data-poids]').forEach(section => {
       let input = section.querySelector('input');
       let resultat = section.querySelector('.resultat');
-      let ingredients = section.querySelectorAll('[data-qte]');
+      let ingredients = [];
       let totalRecette = 0;
-      ingredients.forEach(i => totalRecette += Number(i.dataset.qte));
+
+      section.querySelectorAll('.ing').forEach(ligne => {
+        let parties = ligne.textContent.split(':');
+        let qte = parseFloat(parties[1]);
+        ingredients.push({ nom: parties[0].trim(), qte: qte });
+        totalRecette += qte;
+      });
 
       input.addEventListener('input', () => {
         let total = input.value * section.dataset.poids;
         let html = '';
         if (total > 0) {
           ingredients.forEach(i => {
-            let qte = Math.round(total * i.dataset.qte / totalRecette);
-            html += '<p><span>' + i.dataset.nom + '</span><span>' + formater(qte) + '</span></p>';
+            let qte = Math.round(total * i.qte / totalRecette);
+            html += '<p><span>' + i.nom + '</span><span>' + formater(qte) + '</span></p>';
           });
           html += '<p><span>Total</span><span>' + formater(total) + '</span></p>';
         }
@@ -206,18 +214,19 @@
       return h + 'h' + String(m).padStart(2, '0');
     }
 
+    // Valeur d'un champ, ou valeur par défaut si vide
+    function valeur(id, defaut) {
+      let v = parseFloat(document.getElementById(id).value);
+      return isNaN(v) ? defaut : v;
+    }
+
     function calculerPousse() {
-      let pate = parseFloat(document.getElementById('pousse-pate').value);
-      let exterieur = parseFloat(document.getElementById('pousse-exterieur').value);
-      let levain = parseFloat(document.getElementById('pousse-levain').value);
-      let coefficient = parseFloat(document.getElementById('pousse-coefficient').value);
+      let pate = valeur('pousse-pate', 24);
+      let exterieur = valeur('pousse-exterieur', 17);
+      let levain = valeur('pousse-levain', 50);
+      let coefficient = valeur('pousse-coefficient', 2);
       let depart = document.getElementById('pousse-depart').value;
       let resultat = document.getElementById('resultatPousse');
-
-      if (isNaN(pate)) pate = 24;
-      if (isNaN(exterieur)) exterieur = 17;
-      if (isNaN(levain)) levain = 50;
-      if (isNaN(coefficient)) coefficient = 2;
 
       if (levain <= 0 || coefficient <= 0) {
         resultat.innerHTML = '';
@@ -251,15 +260,12 @@
   </script>
 
   <script>
-    // Reset : vide tous les champs
+    // Reset : vide tous les champs, chaque calculateur se recalcule
     document.getElementById('reset').addEventListener('click', () => {
       document.querySelectorAll('input').forEach(input => {
         input.value = '';
+        input.dispatchEvent(new Event('input'));
       });
-      document.querySelectorAll('section[data-poids] .resultat').forEach(resultat => {
-        resultat.innerHTML = '';
-      });
-      calculerPousse();
       window.scrollTo(0, 0);
     });
   </script>
