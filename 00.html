@@ -226,6 +226,23 @@
     });
   </script>
 
+<script>
+// Ta recette : 600 g de souche, 1000 g de type 80, 600 g d'eau
+    const souche = document.getElementById('souche');
+
+    function calculerRafraichi() {
+      const reste = Math.max(0, Number(souche.value) || 0);
+      const farine = reste * 1000 / 600;
+
+      document.getElementById('r-farine').textContent = Math.round(farine) + ' g';
+      document.getElementById('r-eau').textContent = Math.round(reste) + ' g';
+      document.getElementById('r-total').textContent = Math.round(reste + farine + reste) + ' g';
+    }
+
+    souche.addEventListener('input', calculerRafraichi);
+    calculerRafraichi();
+</script>
+
   <script>
     // Pousse : modèle classique multiplié par le coefficient du levain
     function formaterDuree(heures) {
