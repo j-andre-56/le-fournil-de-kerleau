@@ -27,6 +27,7 @@
     h2, .gris { color: var(--gris); }
     a { color: inherit; text-decoration: none; }
 
+    /* Menu et champs : blocs noirs */
     nav {
       display: flex;
       flex-wrap: wrap;
@@ -34,7 +35,6 @@
       padding: var(--ligne) 0;
     }
     nav a, nav button, input, select {
-      height: var(--ligne);
       padding: 0 2ch;
       font: inherit;
       background: #000;
@@ -42,10 +42,11 @@
       border: none;
       border-radius: 0;
     }
-    nav a, nav button { padding: 0 1ch; cursor: pointer; }
-
-    section { padding: var(--ligne) 0; }
-    main p { padding-left: 2ch; }
+    nav a, nav button {
+      height: var(--ligne);
+      padding: 0 1ch;
+      cursor: pointer;
+    }
     input, select {
       display: block;
       height: calc(var(--ligne) * 2);
@@ -56,6 +57,9 @@
     input::placeholder { color: var(--fond); opacity: .55; }
     select { width: 21ch; }
 
+    /* Sections et résultats */
+    section { padding: var(--ligne) 0; }
+    main p { padding-left: 2ch; }
     .resultat {
       width: max-content;
       max-width: 100%;
@@ -86,6 +90,7 @@
 
   <main>
 
+    <!-- Pain de la semaine -->
     <section id="painsemaine" data-poids="1200">
       <h2>Pain semaine > 1 pâton : 1200 g</h2>
       <p>Recette de base : 2340 g</p>
@@ -97,6 +102,7 @@
       <div class="resultat"></div>
     </section>
 
+    <!-- Rafraîchi levain, à partir du poids total -->
     <section id="levain" data-poids="1">
       <h2>Rafraîchi levain</h2>
       <p>Recette de base : 2200 g</p>
@@ -107,14 +113,15 @@
       <div class="resultat"></div>
     </section>
 
-<section>
+    <!-- Rafraîchi levain suite, à partir de la souche restante -->
+    <section id="levain-suite">
       <h2>Rafraîchi levain suite</h2>
-      <label>Souche (g) <input type="number" inputmode="decimal" id="souche" value="150"></label>
-      <p class="sortie">Type 80 <span id="r-farine">-- g</span></p>
-      <p class="sortie">Hydra. <span id="r-eau">-- g</span></p>
-      <p class="sortie">Total <span id="r-total" aria-live="polite">-- g</span></p>
+      <p class="gris">À partir de la souche restante</p>
+      <input type="number" inputmode="decimal" id="souche" placeholder="Souche restante g : ex 150" aria-label="Souche restante en grammes">
+      <div class="resultat" id="resultatRafraichi"></div>
     </section>
 
+    <!-- Focaccia -->
     <section id="focaccia" data-poids="1">
       <h2>Focaccia > 1 bac gastro : 1100 g</h2>
       <p>Recette de base : 2070 g</p>
@@ -130,6 +137,7 @@
       <div class="resultat"></div>
     </section>
 
+    <!-- Pizzas -->
     <section id="pizzas" data-poids="210">
       <h2>Pizzas > 1 pâton : 210 g</h2>
       <p>Recette de base : 1723 g</p>
@@ -142,6 +150,7 @@
       <div class="resultat"></div>
     </section>
 
+    <!-- Pâte à choux -->
     <section id="choux" data-poids="15">
       <h2>Pâte à choux > 1 chou : 15 g</h2>
       <p>Recette de base : 705 g</p>
@@ -155,6 +164,7 @@
       <div class="resultat"></div>
     </section>
 
+    <!-- Température de base -->
     <section id="tb">
       <h2>Température de base</h2>
       <p class="gris">Eau à calculer pour la pâte visée</p>
@@ -171,6 +181,7 @@
       <div class="resultat" id="resultatTB"></div>
     </section>
 
+    <!-- Pousse -->
     <section id="pousse">
       <h2>Pousse</h2>
       <p class="gris">Estimation, à confirmer à l'œil</p>
@@ -178,34 +189,48 @@
       <input type="number" inputmode="decimal" id="pousse-exterieur" step="0.5" placeholder="Température extérieure : ex 17" aria-label="Température extérieure">
       <input type="number" inputmode="decimal" id="pousse-levain" step="5" placeholder="Levain en % : ex 50" aria-label="Levain en pourcent">
       <input type="number" inputmode="decimal" id="pousse-coefficient" step="0.1" placeholder="Coefficient de mon levain : ex 2" aria-label="Coefficient de mon levain">
-      <input type="time" id="pousse-depart" placeholder="00:00" aria-label="Heure de sortie de pétrissage">
+      <input type="time" id="pousse-depart" aria-label="Heure de sortie de pétrissage">
       <div class="resultat" id="resultatPousse"></div>
     </section>
 
   </main>
 
   <script>
+    // ---------- Utilitaires ----------
+
     // Largeur des champs : celle du libellé
     document.querySelectorAll('input[placeholder]').forEach(input => {
       input.style.width = (input.placeholder.length + 4) + 'ch';
     });
-  </script>
 
-  <script>
-    // Recettes : mise à l'échelle selon la quantité demandée
-    // Les ingrédients sont lus dans le texte : "Nom : quantité g"
+    // Poids en g, ou en kg à partir de 1000 g
     function formater(g) {
       return g >= 1000 ? (g / 1000).toFixed(3).replace('.', ',') + ' kg' : g + ' g';
     }
 
+    // Valeur d'un champ, ou valeur par défaut si vide
+    function valeur(id, defaut) {
+      let v = parseFloat(document.getElementById(id).value);
+      return isNaN(v) ? defaut : v;
+    }
+
+    // Une ligne de résultat : libellé à gauche, valeur à droite
+    function ligne(libelle, texte) {
+      return '<p><span>' + libelle + '</span><span>' + texte + '</span></p>';
+    }
+
+    // ---------- 1. Recettes ----------
+    // Mise à l'échelle selon la quantité demandée.
+    // Les ingrédients sont lus dans le texte : "Nom : quantité g"
+    // data-poids = poids d'une unité (pâton, chou), 1 si on saisit des grammes.
     document.querySelectorAll('section[data-poids]').forEach(section => {
       let input = section.querySelector('input');
       let resultat = section.querySelector('.resultat');
       let ingredients = [];
       let totalRecette = 0;
 
-      section.querySelectorAll('.ing').forEach(ligne => {
-        let parties = ligne.textContent.split(':');
+      section.querySelectorAll('.ing').forEach(l => {
+        let parties = l.textContent.split(':');
         let qte = parseFloat(parties[1]);
         ingredients.push({ nom: parties[0].trim(), qte: qte });
         totalRecette += qte;
@@ -217,45 +242,66 @@
         if (total > 0) {
           ingredients.forEach(i => {
             let qte = Math.round(total * i.qte / totalRecette);
-            html += '<p><span>' + i.nom + '</span><span>' + formater(qte) + '</span></p>';
+            html += ligne(i.nom, formater(qte));
           });
-          html += '<p><span>Total</span><span>' + formater(total) + '</span></p>';
+          html += ligne('Total', formater(total));
         }
         resultat.innerHTML = html;
       });
     });
-  </script>
 
-<script>
-// Ta recette : 600 g de souche, 1000 g de type 80, 600 g d'eau
-    const souche = document.getElementById('souche');
-
+    // ---------- 2. Rafraîchi levain suite ----------
+    // Base : 600 g de souche, 1000 g de type 80, 600 g d'eau
     function calculerRafraichi() {
-      const reste = Math.max(0, Number(souche.value) || 0);
-      const farine = reste * 1000 / 600;
+      let reste = Math.max(0, valeur('souche', 150));
+      let farine = reste * 1000 / 600;
 
-      document.getElementById('r-farine').textContent = Math.round(farine) + ' g';
-      document.getElementById('r-eau').textContent = Math.round(reste) + ' g';
-      document.getElementById('r-total').textContent = Math.round(reste + farine + reste) + ' g';
+      document.getElementById('resultatRafraichi').innerHTML =
+        ligne('Type 80', formater(Math.round(farine)))
+        + ligne('Eau', formater(Math.round(reste)))
+        + ligne('Total', formater(Math.round(reste + farine + reste)));
     }
 
-    souche.addEventListener('input', calculerRafraichi);
+    document.getElementById('souche').addEventListener('input', calculerRafraichi);
     calculerRafraichi();
-</script>
 
-  <script>
-    // Pousse : modèle classique multiplié par le coefficient du levain
+    // ---------- 3. Température de base ----------
+    // Température d'eau par moyenne pondérée des masses
+    function calculerTB() {
+      let visee = valeur('tb-visee', 24);
+      let farine = valeur('tb-farine', 17);
+      let hydratation = valeur('tb-hydratation', 82);
+      let levain = valeur('tb-levain', 50);
+      let levainTemp = valeur('tb-levain-temp', 17);
+      let chauffe = parseFloat(document.getElementById('tb-chauffe').value);
+      let resultat = document.getElementById('resultatTB');
+
+      if (hydratation <= 0) {
+        resultat.innerHTML = '';
+        return;
+      }
+
+      let eau = ((visee - chauffe) * (100 + hydratation + levain)
+        - 100 * farine - levain * levainTemp) / hydratation;
+
+      let html = ligne('Eau', eau.toFixed(1).replace('.', ',') + ' °C');
+      if (eau < 2) html += '<p class="gris">Eau glacée, voire glace pilée</p>';
+      if (eau > 40) html += '<p class="gris">Attention, chaud pour le levain</p>';
+      resultat.innerHTML = html;
+    }
+
+    document.querySelectorAll('#tb input, #tb select').forEach(champ => {
+      champ.addEventListener('input', calculerTB);
+    });
+    calculerTB();
+
+    // ---------- 4. Pousse ----------
+    // Modèle classique multiplié par le coefficient du levain
     function formaterDuree(heures) {
       let h = Math.floor(heures);
       let m = Math.round((heures - h) * 60);
       if (m === 60) { h++; m = 0; }
       return h + 'h' + String(m).padStart(2, '0');
-    }
-
-    // Valeur d'un champ, ou valeur par défaut si vide
-    function valeur(id, defaut) {
-      let v = parseFloat(document.getElementById(id).value);
-      return isNaN(v) ? defaut : v;
     }
 
     function calculerPousse() {
@@ -275,17 +321,17 @@
       let classique = 5.6 * Math.sqrt(20 / levain) * Math.pow(2, (22 - tEff) / 8);
       let estime = classique * coefficient;
 
-      let html = '<p><span>Température vécue</span><span>' + tEff.toFixed(1).replace('.', ',') + ' °C</span></p>';
-      html += '<p><span>Temps classique</span><span>' + formaterDuree(classique) + '</span></p>';
-      html += '<p><span>Ton temps estimé</span><span>' + formaterDuree(estime) + '</span></p>';
+      let html = ligne('Température vécue', tEff.toFixed(1).replace('.', ',') + ' °C');
+      html += ligne('Temps classique', formaterDuree(classique));
+      html += ligne('Ton temps estimé', formaterDuree(estime));
 
       if (depart) {
         let parties = depart.split(':').map(Number);
         let fin = new Date();
         fin.setHours(parties[0], parties[1] + Math.round(estime * 60), 0, 0);
-        html += '<p><span>Mise au four vers</span><span>'
-          + String(fin.getHours()).padStart(2, '0') + 'h'
-          + String(fin.getMinutes()).padStart(2, '0') + '</span></p>';
+        html += ligne('Mise au four vers',
+          String(fin.getHours()).padStart(2, '0') + 'h'
+          + String(fin.getMinutes()).padStart(2, '0'));
       }
 
       resultat.innerHTML = html;
@@ -295,50 +341,18 @@
       input.addEventListener('input', calculerPousse);
     });
     calculerPousse();
-  </script>
 
-  <script>
-    // TB : température d'eau par moyenne pondérée des masses
-    function calculerTB() {
-      let visee = valeur('tb-visee', 24);
-      let farine = valeur('tb-farine', 17);
-      let hydratation = valeur('tb-hydratation', 82);
-      let levain = valeur('tb-levain', 50);
-      let levainTemp = valeur('tb-levain-temp', 17);
-      let chauffe = parseFloat(document.getElementById('tb-chauffe').value);
-      let resultat = document.getElementById('resultatTB');
-
-      if (hydratation <= 0) {
-        resultat.innerHTML = '';
-        return;
-      }
-
-      let eau = ((visee - chauffe) * (100 + hydratation + levain)
-        - 100 * farine - levain * levainTemp) / hydratation;
-
-      let html = '<p><span>Eau</span><span>'
-        + eau.toFixed(1).replace('.', ',') + ' °C</span></p>';
-      if (eau < 2) html += '<p class="gris">Eau glacée, voire glace pilée</p>';
-      if (eau > 40) html += '<p class="gris">Attention, chaud pour le levain</p>';
-      resultat.innerHTML = html;
-    }
-
-    document.querySelectorAll('#tb input, #tb select').forEach(champ => {
-      champ.addEventListener('input', calculerTB);
-    });
-    calculerTB();
-  </script>
-
-  <script>
-    // Reset : vide tous les champs, chaque calculateur se recalcule
+    // ---------- 5. Reset ----------
+    // Vide tous les champs, chaque calculateur se recalcule
     document.getElementById('reset').addEventListener('click', () => {
       document.querySelectorAll('input').forEach(input => {
         input.value = '';
         input.dispatchEvent(new Event('input'));
       });
-      let chauffe = document.getElementById('tb-chauffe');
-      chauffe.value = '1';
-      chauffe.dispatchEvent(new Event('input'));
+      document.querySelectorAll('select').forEach(select => {
+        select.selectedIndex = 0;
+        select.dispatchEvent(new Event('input'));
+      });
       window.scrollTo(0, 0);
     });
   </script>
