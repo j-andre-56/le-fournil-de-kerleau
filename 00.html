@@ -50,8 +50,9 @@
     input, select {
       display: block;
       height: calc(var(--ligne) * 2);
-      max-width: 100%;
+      max-width: calc(100% - 2ch);
       margin-top: var(--ligne);
+      margin-left: 2ch;
       outline: none;
     }
     input::placeholder { color: var(--fond); opacity: .55; }
